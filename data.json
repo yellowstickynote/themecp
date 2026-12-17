@@ -1,0 +1,47 @@
+{
+ "handle": "lkitni",
+ "users": {
+  "lkitni": {
+   "level": 20,
+   "history": [],
+   "round": {
+    "level": 20,
+    "topic": null,
+    "hard": false,
+    "start": 1797504735,
+    "end": 1797508335,
+    "solved": [
+     "1321A",
+     "2020A"
+    ],
+    "problems": [
+     {
+      "contestId": 2020,
+      "index": "A",
+      "rating": 800,
+      "name": "Find Minimum Operations"
+     },
+     {
+      "contestId": 1321,
+      "index": "A",
+      "rating": 900,
+      "name": "Contest for Robots"
+     },
+     {
+      "contestId": 1237,
+      "index": "B",
+      "rating": 1300,
+      "name": "Balanced Tunnel"
+     },
+     {
+      "contestId": 1633,
+      "index": "D",
+      "rating": 1600,
+      "name": "Make Them Equal"
+     }
+    ],
+    "ending": false
+   }
+  }
+ }
+}

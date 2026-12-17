@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ThemeCP</title>
+<style>
+:root{color-scheme:dark;--bg:#282828;--panel:#3c3836;--line:#504945;--fg:#ebdbb2;--dim:#a89984;--accent:#fabd2f;--accent-ink:#282828;--link:#83a598;--ok:#b8bb26;--up:#8ec07c;--bad:#fb4934}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#fbf1c7;--panel:#ebdbb2;--line:#d5c4a1;--fg:#3c3836;--dim:#665c54;--accent:#af3a03;--accent-ink:#fbf1c7;--link:#076678;--ok:#79740e;--up:#427b58;--bad:#9d0006}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-monospace,"JetBrains Mono","Fira Code",SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{border-bottom:1px solid var(--line)}
+nav{max-width:48rem;margin:auto;padding:.9rem 1rem;display:flex;gap:1.5rem;align-items:baseline;flex-wrap:wrap}
+nav b{margin-right:auto;font-size:1.1rem;color:var(--accent)}
+nav a{color:var(--dim);text-decoration:none;border-bottom:2px solid transparent}
+nav a[aria-current=page]{color:var(--fg);border-color:var(--accent)}
+main{max-width:48rem;margin:auto;padding:1.5rem 1rem 3rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1.25rem;margin-bottom:1rem}
+.narrow{max-width:34rem}
+label{display:block;margin-bottom:.9rem}
+label small,.dim{color:var(--dim)}
+input:not([type=checkbox]),select{display:block;width:100%;margin-top:.25rem;padding:.5rem;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:3px}
+input[type=checkbox]{accent-color:var(--accent)}
+button{font:inherit;padding:.5rem 1rem;border:1px solid var(--accent);border-radius:3px;background:none;color:var(--accent);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink)}
+button:disabled{opacity:.5;cursor:default}
+#clock{font-size:3.5rem;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+ul.plain{list-style:none;padding:0;margin:1rem 0}
+ul.plain li{display:flex;justify-content:space-between;padding:.6rem 0;border-top:1px solid var(--line)}
+.ok{color:var(--ok)} .up{color:var(--up)} .bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.4rem .75rem .4rem 0;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:normal}
+.num{text-align:right}
+details.card>summary{cursor:pointer}
+details[open]>summary{margin-bottom:.6rem}
+h2{margin:0 0 .6rem;font-size:1.1rem}
+</style></head><body>
+<header><nav>
+<b>ThemeCP</b>
+<a href="#play" id="n-play">Play</a>
+<a href="#history" id="n-history">History</a>
+<a href="#upsolve" id="n-upsolve">Upsolve<span id="badge"></span></a>
+</nav></header>
+<main>
+<p id="msg" role="status"></p>
+
+<div id="v-play">
+<section class="card narrow" id="setup">
+<label>Codeforces handle<input id="handle" autocomplete="off"></label>
+<label>Level <small>(blank: picked from your rating)</small><input id="level" type="number" min="1"></label>
+<label>Time in minutes<input id="time" type="number" min="1" value="60"></label>
+<label>Topic<select id="topic"></select></label>
+<label><input id="hard" type="checkbox"> Hardcore: any wrong submission ends the round</label>
+<button id="start" class="primary">Start round</button>
+</section>
+<section class="card narrow" id="round" hidden>
+<div id="clock"></div><div id="info"></div>
+<ul id="list" class="plain"></ul>
+<button id="check">Check submissions</button> <button id="end">End round</button>
+</section>
+<section class="card narrow" id="result" hidden></section>
+</div>
+
+<div id="v-history" hidden></div>
+<div id="v-upsolve" hidden></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=(t,bad)=>{$("msg").textContent=t;$("msg").className=bad?"bad":""};
+const when=t=>new Date(t*1000).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
+
+async function api(path,body){
+  const res=await fetch(path,body===undefined?undefined:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  let data={};try{data=await res.json()}catch{}
+  if(!res.ok) throw Error(data.error||"Request failed.");
+  return data;
+}
+
+// ---------- play ----------
+let ready=false,wasRound=false;
+function render(s){
+  if(!ready){
+    for(const [v,t] of [["none","None (any topic)"],["random","Random theme"],...s.topics.map(t=>[t,t])]) $("topic").add(new Option(t,v));
+    $("handle").value=s.handle||"";if(s.level) $("level").value=s.level;ready=true;
+  }
+  $("badge").textContent=s.todo?` (${s.todo})`:"";
+  const r=s.round,l=s.last;
+  if(wasRound&&!r&&s.level) $("level").value=s.level;  // round just ended: next level
+  wasRound=!!r;
+  $("setup").hidden=!!r;$("round").hidden=!r;$("result").hidden=!l;
+  if(r){
+    $("clock").textContent=`${Math.floor(r.left/60)}:${String(r.left%60).padStart(2,"0")}`;
+    $("info").textContent=`Level ${r.level}. Theme: ${r.topic||"none"}.${r.hard?" Hardcore mode.":""}`;
+    $("list").innerHTML=r.problems.map((p,i)=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener">Problem ${"ABCD"[i]}</a><span class="ok">${p.solved?"Solved":""}</span></li>`).join("");
+  }
+  if(l) $("result").innerHTML=`<h2>${l.busted?"Wrong submission, round over":"Round over"}</h2><p>${l.solved}/4 solved. Level ${l.from} is now ${l.to}.</p>`+(l.upsolve?`<p><a href="${esc(l.upsolve)}" target="_blank" rel="noopener">Upsolve the easiest one you missed</a></p>`:"");
+}
+async function call(path,body){
+  try{render(await api(path,body));if(body!==undefined) say("")}catch(e){say(e.message,true)}
+}
+$("start").onclick=async()=>{
+  $("start").disabled=true;say("Picking problems…");
+  await call("/api/start",{handle:$("handle").value,level:$("level").value,minutes:$("time").value,topic:$("topic").value,hard:$("hard").checked});
+  $("start").disabled=false;
+};
+$("handle").onchange=async()=>{
+  try{const d=await api("/api/level?handle="+encodeURIComponent($("handle").value.trim()));$("level").value=d.level||""}catch{}
+};
+$("check").onclick=()=>call("/api/check",{});
+$("end").onclick=()=>{if(confirm("End the round now? Unsolved problems count as missed.")) call("/api/end",{})};
+
+// ---------- history ----------
+async function showHistory(){
+  const box=$("v-history");
+  try{
+    const rounds=(await api("/api/history")).rounds;
+    if(!rounds.length){box.innerHTML=`<p class="dim">No rounds yet. Finished rounds show up here.</p>`;return}
+    const ak=rounds.filter(r=>r.solved===4).length;
+    box.innerHTML=`<p>${plural(rounds.length,"round")} played, ${ak} with all four solved.</p>`+rounds.map((r,i)=>{
+      const head=[when(r.start),`level ${r.level}${r.to?` to ${r.to}`:""}`,`${r.solved}/4 solved`];
+      if(r.hard) head.push(r.busted?"hardcore, ended on a wrong submission":"hardcore");
+      const rows=r.problems.map(p=>{
+        const [cls,label]=p.solved?["ok","Solved"]:p.upsolved?["up","Upsolved"]:["bad","Unsolved"];
+        return `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td class="num">${p.rating}</td><td class="${cls}">${label}</td></tr>`;
+      }).join("");
+      return `<details class="card"${i<3?" open":""}><summary>${esc(head.join(", "))}</summary>
+        <p class="dim">${r.minutes} minutes. Theme: ${esc(r.topic||"none")}.</p>
+        <table><tr><th>Problem</th><th class="num">Rating</th><th>Status</th></tr>${rows}</table></details>`;
+    }).join("");
+  }catch(e){say(e.message,true)}
+}
+
+// ---------- upsolve ----------
+let lastUp={todo:[],done:0,checked:null},upBusy=false;
+function drawUpsolve(checking){
+  const d=lastUp,t=d.todo;
+  let h=`<p>${t.length?`${plural(t.length,"problem")} left to upsolve.`:"Nothing left to upsolve."}${d.done?` ${d.done} already upsolved.`:""}</p>`;
+  h+=`<p><button id="recheck"${checking?" disabled":""}>${checking?"Checking Codeforces…":"Check Codeforces for new solves"}</button> ${d.checked?`<span class="dim">Last checked ${when(d.checked)}.</span>`:""}</p>`;
+  if(t.length) h+=`<div class="card"><table><tr><th>Problem</th><th class="num">Rating</th><th>Missed in</th></tr>`+t.map(p=>
+    `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td class="num">${p.rating}</td><td class="dim">${when(p.start)}, level ${p.level}</td></tr>`).join("")+`</table></div>`;
+  else if(!d.checked) h+=`<p class="dim">Problems you miss in a round show up here until you solve them on Codeforces.</p>`;
+  $("v-upsolve").innerHTML=h;
+  $("recheck").onclick=refreshUpsolve;
+}
+async function refreshUpsolve(){
+  if(upBusy) return;
+  upBusy=true;drawUpsolve(true);
+  try{lastUp=await api("/api/upsolve/refresh",{});say("")}catch(e){say(e.message,true)}
+  drawUpsolve(false);upBusy=false;
+}
+async function showUpsolve(){
+  try{lastUp=await api("/api/upsolve")}catch(e){say(e.message,true);return}
+  drawUpsolve(false);
+  refreshUpsolve();
+}
+
+// ---------- pages ----------
+const views=["play","history","upsolve"];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"play";
+  for(const n of views){
+    $("v-"+n).hidden=n!==v;
+    n===v?$("n-"+n).setAttribute("aria-current","page"):$("n-"+n).removeAttribute("aria-current");
+  }
+  say("");
+  if(v==="history") showHistory();
+  if(v==="upsolve") showUpsolve();
+}
+addEventListener("hashchange",route);
+async function poll(){await call("/api/state");setTimeout(poll,1000)}
+route();poll();
+</script></body></html>
