@@ -3,7 +3,8 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data.json"
+DB = ROOT / "themecp.db"
+OLD_DATA = ROOT / "data.json"  # before SQLite; moved into DB on first start
 STATIC = ROOT / "static"
 PORT = 8000
 

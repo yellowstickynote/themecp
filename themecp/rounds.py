@@ -3,35 +3,36 @@ import random
 import re
 import time
 
-from . import config, rating
+from . import config, rating, store
 from .cf import api, key, problem_meta, problemset
 from .judge import judge, total_penalty
-from .store import current_user, load, lock, save
+
+
+def logged_in():
+    handle = store.session_handle()
+    if not handle:
+        raise ValueError("Log in first.")
+    return handle
 
 
 def login(body):
     handle = str(body.get("handle", "")).strip()
     if not re.fullmatch(r"[\w.-]{1,24}", handle):
         raise ValueError("Enter a valid handle.")
-    with lock:
-        data = load()
-        if data["handle"]:
+    with store.lock:
+        if store.session_handle():
             raise ValueError("Log out first.")
         info = api(f"user.info?handles={handle}")[0]  # fails if Codeforces has no such user
-        handle = info["handle"]  # Codeforces' own spelling
-        user = data["users"].setdefault(handle.lower(), {"level": None, "history": []})
-        user.setdefault("first_rating", info.get("rating"))  # starts the estimate if there's no round yet
-        data["handle"] = handle
-        save(data)
+        # Codeforces' own spelling; first_rating starts the estimate if there's no round yet
+        store.set_session(store.add_user(info["handle"], info.get("rating")))
 
 
 def logout():
-    with lock:
-        data = load()
-        if current_user(data).get("round"):
+    with store.lock:
+        handle = store.session_handle()
+        if handle and store.open_round(handle):
             raise ValueError("Finish or end the round before logging out.")
-        data["handle"] = None
-        save(data)
+        store.set_session(None)
 
 
 def pick(pool, level, choice):
@@ -55,14 +56,11 @@ def start(body):
     mins = float(body.get("minutes") or 60)
     if not 0 < mins <= 600:
         raise ValueError("Time must be between 1 and 600 minutes.")
-    with lock:
-        data = load()
-        handle = data["handle"]
-        if not handle:
-            raise ValueError("Log in first.")
-        if any(u.get("round") for u in data["users"].values()):
+    with store.lock:
+        handle = logged_in()
+        if store.open_round():
             raise ValueError("A round is already open.")
-        user = data["users"].setdefault(handle.lower(), {"level": None, "history": []})
+        user = store.get_user(handle)
         info = api(f"user.info?handles={handle}")[0]
         level = int(body.get("level") or user["level"] or 0)
         source = "typed" if body.get("level") else "saved" if level else "rating"
@@ -71,102 +69,73 @@ def start(body):
         level = min(config.TOP, level)
         # Skip anything you've submitted to, and anything an earlier round already used.
         seen = {key(s["problem"]) for s in api(f"user.status?handle={handle}")}
-        seen |= {key(p) for r in user.get("history", []) for p in r["problems"]}
+        seen |= store.used_problems(handle)
         pool = [p for p in problemset()
                 if p.get("contestId", 0) >= 1000 and "*special" not in p["tags"]
                 and key(p) not in seen]
         choice = body.get("topic", "none")
         topic, picked = pick(pool, level, choice)
         now = int(time.time())
-        user["level"] = level
-        user["round"] = {
-            "level": level, "topic": topic, "hard": bool(body.get("hard")),
-            "start": now, "end": now + round(mins * 60), "solved": [],
-            "minutes": mins, "topic_choice": choice, "level_source": source,
+        store.save_round({
+            "handle": handle, "level": level, "topic": topic, "hard": bool(body.get("hard")),
+            "start": now, "end": now + round(mins * 60), "minutes": mins,
+            "topic_choice": choice, "level_source": source,
             "cf_rating": info.get("rating"), "cf_max_rating": info.get("maxRating"),
             "cf_rank": info.get("rank"),
-            "problems": [problem_meta(p, i) for i, p in enumerate(picked)]}
-        save(data)
+            "problems": [problem_meta(p, i) for i, p in enumerate(picked)]})
+        store.update_user(handle, level=level)
 
 
 def check(force=False):
     """Judges the open round, and closes it when time is up, all four are solved,
     a hardcore round gets a wrong answer, or force (ending it early)."""
-    with lock:
-        data = load()
-        handle = data["handle"]
-        user = current_user(data)
-        rnd = user.get("round")
+    with store.lock:
+        handle = store.session_handle()
+        rnd = handle and store.open_round(handle)
         if not rnd:
             return
-        force = force or rnd.get("ending", False)
+        force = force or rnd["ending"]
         solved, pending, busted, stats, log = judge(rnd, api(f"user.status?handle={handle}&from=1&count=100"))
-        rnd["solved"], rnd["stats"], rnd["submissions"], rnd["ending"] = sorted(solved), stats, log, force
-        over = force or time.time() >= rnd["end"] or len(solved) == 4 or busted
-        if over and not pending:
-            rnd["finished"] = int(time.time())
-            rnd["ended_by"] = ("busted" if busted else "all solved" if len(solved) == 4
-                               else "ended early" if force and time.time() < rnd["end"] else "time")
-            rnd["penalty"] = total_penalty(rnd)
-            old = user["level"]
-            if not rnd["hard"]:  # hardcore rounds are for practice: level and rating stay put
-                user["level"] = min(config.TOP, old + 1) if len(solved) == 4 else max(1, old - 1)
-            missed = [p for p in rnd["problems"] if key(p) not in solved]
-            user["history"].append({**rnd, "busted": busted, "to": user["level"]})
-            rating.replay_estimates(user)
-            done = user["history"][-1]
-            user["last"] = {"solved": len(solved), "from": old, "to": user["level"],
-                            "busted": busted, "hard": rnd["hard"], "upsolve": missed[0] if missed else None,
-                            "penalty": total_penalty(rnd), "performance": done.get("performance"),
-                            "estimate_before": done.get("estimate_before"),
-                            "estimate_after": done.get("estimate_after")}
-            user["round"] = None
-        save(data)
+        rnd.update(solved=sorted(solved), stats=stats, submissions=log, ending=force)
+        if (force or time.time() >= rnd["end"] or len(solved) == 4 or busted) and not pending:
+            close(rnd, busted)
+        store.save_round(rnd)
+        if rnd.get("finished"):
+            replay(handle)
+
+
+def close(rnd, busted):
+    rnd["finished"] = int(time.time())
+    rnd["busted"] = busted
+    rnd["ended_by"] = ("busted" if busted else "all solved" if len(rnd["solved"]) == 4
+                       else "ended early" if rnd["ending"] and rnd["finished"] < rnd["end"] else "time")
+    rnd["penalty"] = total_penalty(rnd)
+    rnd["to"] = rnd["level"]
+    if not rnd["hard"]:  # hardcore rounds are for practice: level and rating stay put
+        up = len(rnd["solved"]) == 4
+        rnd["to"] = min(config.TOP, rnd["level"] + 1) if up else max(1, rnd["level"] - 1)
+        store.update_user(rnd["handle"], level=rnd["to"])
+
+
+def replay(handle):
+    """Recomputes a user's rating estimates; run after a round or after tuning rating.py."""
+    with store.lock:
+        user = {"history": store.finished_rounds(handle),
+                "first_rating": store.get_user(handle)["first_rating"]}
+        rating.replay_estimates(user)
+        store.save_estimates(handle, user["history"], user["estimate"])
 
 
 def refresh_upsolved():
     """Marks missed problems as upsolved once Codeforces shows an accepted submission for them."""
-    with lock:
-        data = load()
-        user = current_user(data)
-        if not user:
-            return
+    with store.lock:
+        handle = logged_in()
         accepted = {}  # problem -> time of the first accept
-        for s in api(f'user.status?handle={data["handle"]}'):
+        for s in api(f"user.status?handle={handle}"):
             if s.get("verdict") == "OK":
                 k = key(s["problem"])
                 accepted[k] = min(accepted.get(k, s["creationTimeSeconds"]), s["creationTimeSeconds"])
-        done = user.setdefault("upsolved", {})
-        for r in user.get("history", []):
-            for p in r["problems"]:
-                if key(p) not in r["solved"] and key(p) in accepted:
-                    done.setdefault(key(p), accepted[key(p)])
-        user["upsolve_checked"] = int(time.time())
-        save(data)
-
-
-def backfill():
-    """Adds the metadata and submission logs to rounds saved before they were collected.
-    Keeps each round's recorded outcome (solved, level change); only adds detail."""
-    with lock:
-        data = load()
-        handle, user = data["handle"], current_user(data)
-        if not user:
-            raise SystemExit("No rounds to backfill.")
-        by_key = {key(p): p for p in problemset()}
-        subs = api(f"user.status?handle={handle}")
-        changes = api(f"user.rating?handle={handle}")
-        rounds = user.get("history", []) + ([user["round"]] if user.get("round") else [])
-        for r in rounds:
-            r["problems"] = [{**problem_meta(by_key.get(key(p), p), i), **p}
-                             for i, p in enumerate(r["problems"])]
-            _, _, _, r["stats"], r["submissions"] = judge(r, subs)
-            r.setdefault("minutes", (r["end"] - r["start"]) / 60)
-            if "cf_rating" not in r:
-                before = [c["newRating"] for c in changes if c["ratingUpdateTimeSeconds"] <= r["start"]]
-                r["cf_rating"] = before[-1] if before else None
-            if r is not user.get("round"):
-                r.setdefault("penalty", total_penalty(r))
-        rating.replay_estimates(user)
-        save(data)
-        print(f"Backfilled {len(rounds)} rounds for {handle}.")
+        store.add_upsolves(handle, [(p["contestId"], p["index"], accepted[key(p)])
+                                    for r in store.finished_rounds(handle) for p in r["problems"]
+                                    if key(p) not in r["solved"] and key(p) in accepted])
+        store.update_user(handle, upsolve_checked=int(time.time()))
