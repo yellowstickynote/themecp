@@ -160,7 +160,7 @@ def refresh_upsolved():
         save(data)
 
 def url(p):
-    return f'https://codeforces.com/problemset/problem/{p["contestId"]}/{p["index"]}'
+    return f'https://codeforces.com/contest/{p["contestId"]}/problem/{p["index"]}'
 
 def name(p):
     return p.get("name") or f'{p["contestId"]}{p["index"]}'  # rounds saved before names were stored
