@@ -176,10 +176,6 @@ def init():
 
 # ---------- users and session ----------
 
-def empty():
-    with db() as c:
-        return c.execute("SELECT count(*) FROM users").fetchone()[0] == 0
-
 
 def session_handle():
     with db() as c:

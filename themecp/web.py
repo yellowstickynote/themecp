@@ -8,6 +8,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import config, rounds, views
 
+PAGES = {"/": ("index.html", "text/html"), "/static/style.css": ("style.css", "text/css"),
+         "/static/app.js": ("app.js", "text/javascript")}
 GETS = {"/api/state": views.play, "/api/history": views.history,
         "/api/upsolve": views.upsolve, "/api/profile": views.profile}
 # POST path -> (action taking the request body, view sent back)
@@ -39,8 +41,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.local():
             self.send(403, {})
-        elif self.path == "/":
-            self.send(200, (config.STATIC / "index.html").read_bytes(), "text/html")
+        elif self.path in PAGES:
+            name, kind = PAGES[self.path]
+            self.send(200, (config.STATIC / name).read_bytes(), kind)
         elif self.path in GETS:
             self.send(200, GETS[self.path]())
         else:

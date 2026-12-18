@@ -64,7 +64,7 @@ def replay_estimates(user):
                 r.pop(k, None)
             continue
         if "stats" not in r:
-            continue  # saved before submissions were logged
+            continue  # never judged
         r["estimate_before"] = round(estimate)
         r["performance"] = performance(r, estimate)
         estimate += UPDATE_SHARE * (r["performance"] - estimate)

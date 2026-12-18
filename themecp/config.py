@@ -4,7 +4,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "themecp.db"
-OLD_DATA = ROOT / "data.json"  # before SQLite; moved into DB on first start
 STATIC = ROOT / "static"
 PORT = 8000
 

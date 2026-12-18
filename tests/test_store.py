@@ -46,7 +46,6 @@ class StoreTest(TempDB):
         self.assertEqual([r["to"] for r in store.finished_rounds("Tester")], [4])
 
     def test_session_and_users(self):
-        self.assertTrue(store.empty())
         self.assertEqual(store.add_user("Tester", 1500), "Tester")
         self.assertEqual(store.add_user("TESTER", 1700), "Tester")  # keeps the first spelling
         store.set_session("Tester")

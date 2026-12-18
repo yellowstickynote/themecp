@@ -3,12 +3,10 @@
       python server.py --replay   recomputes rating estimates, after tuning themecp/rating.py"""
 import sys
 
-from themecp import config, migrate, rounds, store, web
+from themecp import rounds, store, web
 
 if __name__ == "__main__":
     store.init()
-    if config.OLD_DATA.exists() and store.empty():
-        migrate.from_json()
     if sys.argv[1:] == ["--replay"]:
         handle = store.session_handle() or sys.exit("Log in first.")
         rounds.replay(handle)
