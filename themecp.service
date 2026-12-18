@@ -1,0 +1,17 @@
+# ThemeCP as a systemd user service: starts when you log in, restarts if it crashes.
+#   install:  cp themecp.service ~/.config/systemd/user/ && systemctl --user enable --now themecp
+#   logs:     journalctl --user -u themecp -f
+#   after a code change:  systemctl --user restart themecp
+[Unit]
+Description=ThemeCP practice server (http://127.0.0.1:8000)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/work/themecp
+ExecStart=/usr/bin/python3 server.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

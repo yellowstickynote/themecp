@@ -14,6 +14,15 @@ python -m unittest         # tests
 python analyze.py          # rebuild levels.csv from real Codeforces rounds
 ```
 
+To keep it running in the background, starting when you log in, install it as a
+systemd user service:
+
+```sh
+cp themecp.service ~/.config/systemd/user/ && systemctl --user enable --now themecp
+systemctl --user restart themecp   # after changing the code
+journalctl --user -u themecp -f    # logs
+```
+
 ## How a round works
 
 - Log in with your Codeforces handle. It stays until you log out.
