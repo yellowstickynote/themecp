@@ -24,7 +24,8 @@ main{max-width:90rem;margin:auto;padding:1.5rem}
 label{display:block;margin-bottom:.9rem}
 label small,.dim{color:var(--dim)}
 input,select{display:block;width:100%;margin-top:.25rem;padding:.5rem;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:3px}
-button{font:inherit;padding:.5rem 1rem;border:1px solid var(--accent);border-radius:3px;background:none;color:var(--accent);cursor:pointer}
+button,.button{font:inherit;padding:.5rem 1rem;border:1px solid var(--accent);border-radius:3px;background:none;color:var(--accent);cursor:pointer}
+.button{display:inline-block;text-decoration:none}
 button.primary{background:var(--accent);color:var(--accent-ink)}
 button.hard{border-color:var(--bad);color:var(--bad)}
 button:disabled{opacity:.5;cursor:default}

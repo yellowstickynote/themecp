@@ -48,10 +48,9 @@ def play():
                                       **problem_stats(stats.get(key(p)))} for p in rnd["problems"]]}
     elif rounds:
         last = rounds[-1]
-        missed = [p for p in last["problems"] if key(p) not in last["solved"]]
         out["last"] = {"solved": len(last["solved"]), "from": last["level"], "to": last["to"],
                        "busted": last["busted"], "hard": last["hard"], "penalty": last["penalty"],
-                       "upsolve": url(missed[0]) if missed else None, "performance": last["performance"],
+                       "performance": last["performance"],
                        "estimate_before": last["estimate_before"], "estimate_after": last["estimate_after"]}
     return out
 

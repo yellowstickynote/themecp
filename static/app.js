@@ -54,7 +54,7 @@ function render(s){
     $("list").innerHTML=r.problems.map((p,i)=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener">Problem ${"ABCD"[i]}</a><span>${pen(p)} <span class="ok">${p.solved?"Solved":""}</span></span></li>`).join("");
   }
   if(l) $("result").innerHTML=`<h2>${l.busted?"Wrong submission, round over":"Round over"}</h2><p>${l.solved}/4 solved${l.penalty!=null?`, penalty ${l.penalty}`:""}. ${l.hard?" Hardcore round: level and rating unchanged.":` Level ${l.from} is now ${l.to}.`}</p>`+
-    (l.performance!=null?`<p>Performance ${rc(l.performance)}. Estimated rating ${delta(l.estimate_before,l.estimate_after)}.</p>`:"")+(l.upsolve?`<p><a href="${esc(l.upsolve)}" target="_blank" rel="noopener">Upsolve the easiest one you missed</a></p>`:"");
+    (l.performance!=null?`<p>Performance ${rc(l.performance)}. Estimated rating ${delta(l.estimate_before,l.estimate_after)}.</p>`:"")+(l.solved<4?`<p><a class="button" href="#upsolve">Upsolve</a></p>`:"");
 }
 async function call(path,body){
   try{render(await api(path,body));if(body!==undefined) say("")}catch(e){say(e.message,true)}
