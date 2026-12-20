@@ -41,8 +41,8 @@ Put a `roadmap.json` next to `server.py` and a Roadmap page appears. It shows on
 step, the current unit, a note for next time and all units with their progress. You
 tick everything by hand; solves aren't looked up. Your `roadmap.json` isn't committed.
 
-[`roadmap.acpc-2027.json`](roadmap.acpc-2027.json) is a ready one: 26 units towards ACPC 2027, from January
-to November. To use it: `cp roadmap.acpc-2027.json roadmap.json`. To write your own:
+[ROADMAP.md](ROADMAP.md) is a ready one to read: 26 units towards ACPC 2027, from January to November.
+[`roadmap.acpc-2027.json`](roadmap.acpc-2027.json) is the same for the app. To use it: `cp roadmap.acpc-2027.json roadmap.json`. To write your own:
 
 ```json
 {"units": [{"n": 1, "title": "Binary search", "block": "A. Basics", "why": "Comes up everywhere.",
