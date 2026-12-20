@@ -1,20 +1,26 @@
 """Estimates a rating from rounds. Pure functions: no network, no storage.
 
-Each problem is an Elo opponent rated at its Codeforces rating: someone rated r solves
-a problem rated r with probability 1/2. Solving faster than REFERENCE_MINUTES beats a
-stronger opponent: every halving of the time adds SPEED_POINTS, up to MAX_SPEED_POINTS,
-so blitzing an easy problem never turns it into a strong opponent.
+A round's performance has three parts:
+  solves  each problem is an Elo opponent at its Codeforces rating; this is the rating
+          that best explains which ones you solved
+  speed   a bonus for solving faster than contestants of your rating typically do, or a
+          malus for slower. Twice as fast (or slow) counts in full, beyond that no more
+  wrongs  the same for wrong answers: fewer than typical adds, more subtracts
+Speed and wrongs count most on problems that are an even match for you, and hardly at
+all on ones far below you. Both average out to about zero for a typical contestant.
+
+The numbers were measured in December 2026 on 42,500 results from 17 rated Codeforces
+rounds: problems A to D, cut to the first hour, against the rating change Codeforces gave.
 """
 import math
 
 from .cf import key
-from .judge import WRONG_PENALTY
 
-SPEED_POINTS = 100       # rating points per doubling of speed; guess, tune on logged rounds
-MAX_SPEED_POINTS = 300
-REFERENCE_MINUTES = 30   # about what a contestant spends on a problem at their own rating
-PRIOR_GAMES = 1          # imaginary draws against your current estimate; keeps 4/4 and 0/4 finite
-UPDATE_SHARE = 0.25      # how far the estimate moves toward a round's performance
+SPEED_POINTS = 100       # for solving an even match twice as fast as typical
+WRONG_POINTS = 40        # per wrong answer more or fewer than typical, on an even match
+MAX_WRONG = 8            # wrong answers beyond this don't count further
+PRIOR_GAMES = 2          # imaginary draws against your current estimate; keeps 4/4 and 0/4 finite
+UPDATE_SHARE = 0.25      # how far the estimate moves toward a performance; Codeforces: about 0.24
 DEFAULT_RATING = 1400
 
 
@@ -22,34 +28,51 @@ def win_chance(rating, opponent):
     return 1 / (1 + 10 ** ((opponent - rating) / 400))
 
 
-def opponents(rnd):
-    """-> [(effective rating, won)] for each problem of a judged round."""
-    out = []
-    accepts = [st["accept_s"] for st in rnd["stats"].values() if st.get("accept_s") is not None]
-    left = (rnd["end"] - rnd["start"] - max(accepts, default=0)) / 60  # after the last accept
-    for p in rnd["problems"]:
-        st = rnd["stats"].get(key(p), {})
-        if st.get("accept_s") is not None:
-            # time on this problem: since the previous accept, plus 20 minutes per wrong answer
-            minutes, won = st["spent_s"] / 60 + WRONG_PENALTY * st["wrong"], True
-        else:
-            minutes, won = left, False  # failed in the time that was left for it
-        boost = SPEED_POINTS * math.log2(REFERENCE_MINUTES / max(1, minutes))
-        out.append((p["rating"] + max(-MAX_SPEED_POINTS, min(MAX_SPEED_POINTS, boost)), won))
-    return out
+def typical_minutes(problem, rating, round_minutes):
+    """Median time contestants of this rating spend on a problem they do solve."""
+    minutes = (32.4 * 2 ** ((0.268 * (problem - 1500) - 0.166 * (rating - 1500)) / 100)
+               * (round_minutes / 60) ** 0.165)
+    return min(max(1, minutes), round_minutes * 2 / 3)  # the fit means nothing far outside its data
 
 
-def performance(rnd, prior):
-    """The rating that best explains the round: expected wins equal actual wins.
-    Expected wins only grow with the rating, so a bisection finds it."""
-    games = opponents(rnd)
-    target = sum(won for _, won in games) + PRIOR_GAMES / 2
+def typical_wrongs(problem):
+    """Mean wrong answers before the accept; hardly depends on the contestant."""
+    return max(0, 0.38 + 0.035 * (problem - 1500) / 100)
+
+
+def solve_rating(rnd, prior):
+    """The rating whose expected solves equal the actual ones, with the imaginary draws.
+    Expected solves only grow with the rating, so a bisection finds it."""
+    solved = sum(st.get("accept_s") is not None for st in rnd["stats"].values())
+    target = solved + PRIOR_GAMES / 2
     lo, hi = -1000.0, 6000.0
     for _ in range(60):
         mid = (lo + hi) / 2
-        expected = sum(win_chance(mid, r) for r, _ in games) + PRIOR_GAMES * win_chance(mid, prior)
+        expected = (sum(win_chance(mid, p["rating"]) for p in rnd["problems"])
+                    + PRIOR_GAMES * win_chance(mid, prior))
         lo, hi = (mid, hi) if expected < target else (lo, mid)
-    return round((lo + hi) / 2)
+    return (lo + hi) / 2
+
+
+def breakdown(rnd, prior):
+    """-> {"solves", "speed", "wrongs"}: whole points that add up to the performance."""
+    round_minutes = (rnd["end"] - rnd["start"]) / 60
+    speed = wrongs = 0
+    for p in rnd["problems"]:
+        st = rnd["stats"].get(key(p), {})
+        if st.get("accept_s") is None:
+            continue  # already counted as a loss
+        chance = win_chance(prior, p["rating"])
+        match = 4 * chance * (1 - chance)  # 1 for an even match, near 0 for a foregone one
+        minutes = max(1, st["spent_s"] / 60)
+        doublings = math.log2(typical_minutes(p["rating"], prior, round_minutes) / minutes)
+        speed += SPEED_POINTS * match * max(-1, min(1, doublings))
+        wrongs += WRONG_POINTS * match * (typical_wrongs(p["rating"]) - min(st["wrong"], MAX_WRONG))
+    return {"solves": round(solve_rating(rnd, prior)), "speed": round(speed), "wrongs": round(wrongs)}
+
+
+def performance(rnd, prior):
+    return sum(breakdown(rnd, prior).values())
 
 
 def replay_estimates(user):
@@ -66,7 +89,7 @@ def replay_estimates(user):
         if "stats" not in r:
             continue  # never judged
         r["estimate_before"] = round(estimate)
-        r["performance"] = performance(r, estimate)
+        r["performance"] = performance(r, r["estimate_before"])
         estimate += UPDATE_SHARE * (r["performance"] - estimate)
         r["estimate_after"] = round(estimate)
     user["estimate"] = round(estimate)

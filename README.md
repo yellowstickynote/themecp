@@ -37,11 +37,19 @@ journalctl --user -u themecp -f    # logs
 
 ## Estimated rating
 
-Each problem is treated as an Elo opponent rated at its Codeforces rating, made
-stronger the faster you solve it (capped) and weaker per wrong answer. A round's
-performance is the rating that best explains its results; your estimate then moves
-a quarter of the way toward it. The constants at the top of `themecp/rating.py`
-are educated guesses, meant to be tuned on your own rounds.
+A round's performance has three parts, shown on the result card and when you hover a
+performance in the history:
+
+- **Solves:** each problem is an Elo opponent at its Codeforces rating. This is the
+  rating that best explains which ones you solved.
+- **Speed:** a bonus for solving faster than contestants of your rating typically do,
+  or a malus for slower: up to 100 points for twice as fast or twice as slow.
+- **Wrong answers:** 40 points per wrong answer more or fewer than typical.
+
+Speed and wrong answers count in full on a problem that is an even match for you, and
+hardly at all on one far below you. Your estimate then moves a quarter of the way
+toward the performance. The numbers in `themecp/rating.py` were measured on 42,500
+results from 17 rated Codeforces rounds.
 
 ## Data
 

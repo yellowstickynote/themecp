@@ -16,6 +16,9 @@ const hc=(h,n)=>`<span class="handle${n==null?"":` rt-${rank(n)[2]}`}">${esc(h)}
 // a rating change, from muted near 0 to full green (gain) or red (loss) at ±80 and beyond
 const change=d=>`<span style="color:color-mix(in oklab,var(--${d>=0?"ok":"bad"}) ${Math.round(30+70*Math.min(1,Math.abs(d)/80))}%,var(--dim))">${d>=0?"+":"−"}${Math.abs(d)}</span>`;
 const delta=(a,b)=>`${rc(a)} → ${rc(b)} (${change(b-a)})`;
+const signed=n=>`${n<0?"−":"+"}${Math.abs(n)}`;
+// what a performance is made of, e.g. "1758 for solves, +100 speed, −8 wrong answers"
+const parts=p=>p?`${p.solves} for solves, ${signed(p.speed)} speed, ${signed(p.wrongs)} wrong answers`:"";
 const shortDelta=(a,b)=>`${rc(a)}→${rc(b)} ${change(b-a)}`;
 const day=t=>new Date(t*1000).toLocaleDateString(undefined,{dateStyle:"medium"});
 const shortDay=t=>new Date(t*1000).toLocaleDateString(undefined,{month:"short",day:"numeric"});
@@ -54,7 +57,7 @@ function render(s){
     $("list").innerHTML=r.problems.map((p,i)=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener">Problem ${"ABCD"[i]}</a><span>${pen(p)} <span class="ok">${p.solved?"Solved":""}</span></span></li>`).join("");
   }
   if(l) $("result").innerHTML=`<h2>${l.busted?"Wrong submission, round over":"Round over"}</h2><p>${l.solved}/4 solved${l.penalty!=null?`, penalty ${l.penalty}`:""}. ${l.hard?" Hardcore round: level and rating unchanged.":` Level ${l.from} is now ${l.to}.`}</p>`+
-    (l.performance!=null?`<p>Performance ${rc(l.performance)}. Estimated rating ${delta(l.estimate_before,l.estimate_after)}.</p>`:"")+(l.solved<4?`<p><a class="button" href="#upsolve">Upsolve</a></p>`:"");
+    (l.performance!=null?`<p>Performance ${rc(l.performance)} <span class="dim">(${parts(l.parts)})</span>. Estimated rating ${delta(l.estimate_before,l.estimate_after)}.</p>`:"")+(l.solved<4?`<p><a class="button" href="#upsolve">Upsolve</a></p>`:"");
 }
 async function call(path,body){
   try{render(await api(path,body));if(body!==undefined) say("")}catch(e){say(e.message,true)}
@@ -90,15 +93,16 @@ async function showHistory(){
         const tip=[`${"ABCD"[i]}. ${p.name}`,label];
         if(p.solved) tip.push(`penalty ${p.penalty} (${plural(p.wrong,"wrong")}, ${p.time} min)`);
         else if(p.wrong) tip.push(plural(p.wrong,"wrong"));
+        if(p.typical!=null) tip.push(`took ${p.spent} min, typical at your rating ${p.typical}`);
         return `<a class="pb" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(tip.join(" · "))}"><b class="${cls}">${mark}</b>${rc(p.rating)}</a>`;
       }).join("");
       const notes=[r.topic,r.hard&&(r.busted?"hardcore, busted":"hardcore")].filter(Boolean);
       return `<tr><td title="${esc(`${when(r.start)}, ${r.minutes} minutes`)}">${shortDay(r.start)}${notes.length?` <span class="dim">${esc(notes.join(", "))}</span>`:""}</td>
         <td>${r.level}${r.to&&!r.hard?`→${r.to}`:""}</td><td>${probs}</td><td class="num">${r.solved}/4</td>
-        <td class="num">${r.penalty??"–"}</td><td class="num">${rc(r.performance)}</td>
+        <td class="num">${r.penalty??"–"}</td><td class="num" title="${parts(r.parts)}">${r.performance==null?"–":`<span class="rt-${rank(r.performance)[2]}">${r.performance}</span>`}</td>
         <td>${r.estimate_after!=null?shortDelta(r.estimate_before,r.estimate_after):"–"}</td></tr>`;
     }).join("");
-    box.innerHTML=`<p>${plural(rounds.length,"round")} played, ${ak} with all four solved. <span class="dim">Hardcore rounds don't count toward level or rating.</span> <span class="dim">Hover a problem for its name and penalty, a date for the time.</span></p>
+    box.innerHTML=`<p>${plural(rounds.length,"round")} played, ${ak} with all four solved. <span class="dim">Hardcore rounds don't count toward level or rating.</span> <span class="dim">Hover a problem for its name, penalty and pace, a performance for its parts, a date for the time.</span></p>
       <div class="card scroll"><table class="compact"><tr><th>Date</th><th>Level</th><th>Problems</th><th class="num">Solved</th>
       <th class="num">Pen.</th><th class="num">Perf.</th><th>Rating</th></tr>${rows}</table></div>`;
   }catch(e){say(e.message,true)}

@@ -51,9 +51,26 @@ class RatingTest(unittest.TestCase):
         self.assertGreater(fast, slow)
         self.assertGreater(fast, sloppy)
 
-    def test_speed_bonus_is_capped(self):
-        rnd = played([800, 900, 1000, 1100], {0: (1, 0)})
-        self.assertEqual(rating.opponents(rnd)[0], (800 + rating.MAX_SPEED_POINTS, True))
+    def test_typical_pace_earns_no_speed_bonus(self):
+        typical = rating.typical_minutes(1500, 1500, 60)
+        rnd = played([1500, 2500, 2500, 2500], {0: (typical, 0)})
+        self.assertEqual(rating.breakdown(rnd, 1500)["speed"], 0)
+
+    def test_twice_as_fast_is_the_full_bonus_and_twice_as_slow_the_full_malus(self):
+        def speed(minute):
+            return rating.breakdown(played([1500, 2500, 2500, 2500], {0: (minute, 0)}, minutes=120), 1500)["speed"]
+        typical = rating.typical_minutes(1500, 1500, 120)
+        self.assertEqual(speed(typical / 2), rating.SPEED_POINTS)
+        self.assertEqual(speed(typical / 10), rating.SPEED_POINTS)
+        self.assertEqual(speed(typical * 2), -rating.SPEED_POINTS)
+
+    def test_blitzing_an_easy_problem_is_worth_almost_nothing(self):
+        rnd = played([800, 2500, 2500, 2500], {0: (1, 0)})
+        self.assertLess(rating.breakdown(rnd, 1650)["speed"], 5)
+
+    def test_parts_add_up_to_the_performance(self):
+        rnd = played([1200, 1400, 1600, 1800], {0: (5, 1), 1: (25, 3)})
+        self.assertEqual(sum(rating.breakdown(rnd, 1500).values()), rating.performance(rnd, 1500))
 
     def test_replay_moves_part_way_and_skips_hardcore(self):
         good = played([1200, 1400, 1600, 1800], {0: (5, 0), 1: (12, 0), 2: (25, 0), 3: (40, 0)})

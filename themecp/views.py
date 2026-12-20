@@ -1,7 +1,7 @@
 """The JSON each page reads."""
 import time
 
-from . import config, store
+from . import config, rating, store
 from .cf import key, url
 from .judge import penalty, total_penalty
 
@@ -29,6 +29,19 @@ def problem_stats(st):
     return {"wrong": st["wrong"], "time": st["time"], "penalty": penalty(st)}
 
 
+def performance_parts(r):
+    """What the performance is made of; None for rounds without one, such as hardcore."""
+    return rating.breakdown(r, r["estimate_before"]) if r["performance"] is not None else None
+
+
+def pace(r, p):
+    """Minutes spent on a solved problem, and what is typical at your rating then."""
+    if key(p) not in r["solved"] or r["estimate_before"] is None:
+        return {"spent": None, "typical": None}
+    typical = rating.typical_minutes(p["rating"], r["estimate_before"], (r["end"] - r["start"]) / 60)
+    return {"spent": round(r["stats"][key(p)]["spent_s"] / 60), "typical": round(typical)}
+
+
 def play():
     """What the play page sees. Ratings and names of an open round are never sent."""
     handle = store.session_handle()
@@ -50,7 +63,7 @@ def play():
         last = rounds[-1]
         out["last"] = {"solved": len(last["solved"]), "from": last["level"], "to": last["to"],
                        "busted": last["busted"], "hard": last["hard"], "penalty": last["penalty"],
-                       "performance": last["performance"],
+                       "performance": last["performance"], "parts": performance_parts(last),
                        "estimate_before": last["estimate_before"], "estimate_after": last["estimate_after"]}
     return out
 
@@ -64,10 +77,11 @@ def history():
         "start": r["start"], "minutes": round((r["end"] - r["start"]) / 60),
         "level": r["level"], "to": r["to"], "topic": r["topic"], "hard": r["hard"],
         "busted": r["busted"], "solved": len(r["solved"]), "penalty": r["penalty"],
-        "performance": r["performance"], "estimate_before": r["estimate_before"],
+        "performance": r["performance"], "parts": performance_parts(r),
+        "estimate_before": r["estimate_before"],
         "estimate_after": r["estimate_after"],
         "problems": [{"url": url(p), "name": p["name"], "rating": p["rating"],
-                      "solved": key(p) in r["solved"], "upsolved": key(p) in done,
+                      "solved": key(p) in r["solved"], "upsolved": key(p) in done, **pace(r, p),
                       **problem_stats(r.get("stats", {}).get(key(p)))}
                      for p in r["problems"]]} for r in reversed(store.finished_rounds(handle))]}
 
