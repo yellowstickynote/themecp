@@ -6,19 +6,21 @@ import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import config, rounds, views
+from . import config, roadmap, rounds, views
 
 PAGES = {"/": ("index.html", "text/html"), "/static/style.css": ("style.css", "text/css"),
          "/static/app.js": ("app.js", "text/javascript")}
 GETS = {"/api/state": views.play, "/api/history": views.history,
-        "/api/upsolve": views.upsolve, "/api/profile": views.profile}
+        "/api/upsolve": views.upsolve, "/api/profile": views.profile,
+        "/api/roadmap": roadmap.view}
 # POST path -> (action taking the request body, view sent back)
 POSTS = {"/api/start": (rounds.start, views.play),
          "/api/login": (rounds.login, views.play),
          "/api/logout": (lambda body: rounds.logout(), views.play),
          "/api/check": (lambda body: rounds.check(), views.play),
          "/api/end": (lambda body: rounds.check(force=True), views.play),
-         "/api/upsolve/refresh": (lambda body: rounds.refresh_upsolved(), views.upsolve)}
+         "/api/upsolve/refresh": (lambda body: rounds.refresh_upsolved(), views.upsolve),
+         **{"/api/roadmap/" + name: (action, roadmap.view) for name, action in roadmap.ACTIONS.items()}}
 DISCONNECTS = (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)
 
 

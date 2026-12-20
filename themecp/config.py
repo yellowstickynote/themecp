@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "themecp.db"
+ROADMAP = ROOT / "roadmap.json"  # optional; the Roadmap page is hidden without it
 STATIC = ROOT / "static"
 PORT = 8000
 

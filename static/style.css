@@ -50,3 +50,21 @@ table.compact td,table.compact th{padding:.35rem 1rem .35rem 0;white-space:nowra
 .stats div{display:flex;flex-direction:column}.stats dt{color:var(--dim);font-size:.85rem}.stats dd{margin:0;font-size:1.15rem}
 .rank{font-size:1rem;margin:0}.big{font-size:1.8rem;margin:.1rem 0 .5rem}
 svg text{fill:var(--dim);font:12px "JetBrains Mono",ui-monospace,monospace}
+/* roadmap */
+input[type=checkbox]{display:inline-block;width:1.05rem;height:1.05rem;margin:0;padding:0;vertical-align:-.15rem;accent-color:var(--accent)}
+.ticks{margin:.35rem 0;display:flex;flex-wrap:wrap;gap:.2rem 1.25rem}
+label.tick{margin:0}
+label.note{margin-bottom:1rem}
+.next{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-left:4px solid var(--accent);padding:.4rem 0 .4rem 1rem;margin-bottom:1rem}
+tr.done td:nth-child(2){color:var(--dim)}
+button.small{padding:.1rem .5rem;font-size:.8rem;border-color:var(--line);color:var(--dim);white-space:nowrap}
+button.small:hover{color:var(--fg)}
+form.add{display:flex;gap:.6rem;margin:1rem 0}
+form.add input{margin:0}
+form.add input[name=name]{max-width:18rem}
+.block{margin:1.4rem 0 .5rem}.block:first-child{margin-top:0}
+details{border-top:1px solid var(--line)}
+summary{display:flex;gap:1rem;padding:.5rem 0;cursor:pointer}
+summary::before{content:"▸";color:var(--dim)}details[open] summary::before{content:"▾"}
+summary .t{flex:1}summary .num{min-width:5rem}
+.now{color:var(--accent)}

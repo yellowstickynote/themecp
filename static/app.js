@@ -41,8 +41,9 @@ function render(s){
     shownHandle=s.handle;
     $("level").value=s.level||"";
     for(const n of ["profile","history","upsolve"]) $("n-"+n).hidden=!s.handle;
-    if(!s.handle&&location.hash&&location.hash!=="#play") location.hash="#play";
+    if(!s.handle&&location.hash&&!["#play","#roadmap"].includes(location.hash)) location.hash="#play";
   }
+  $("n-roadmap").hidden=!s.roadmap;
   $("who").hidden=!s.handle;
   if(s.handle) $("who").innerHTML=`${hc(s.handle,s.estimate)}${s.estimate?` ${rc(s.estimate)}`:""} <button id="logout">Log out</button>`;
   $("badge").textContent=s.todo?` (${s.todo})`:"";
@@ -184,8 +185,86 @@ async function showUpsolve(){
   refreshUpsolve();
 }
 
+// ---------- roadmap ----------
+let road=null;
+const openUnits=new Set();  // unit numbers unfolded in the list, kept across redraws
+const dm=s=>new Date(s+"T00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const daysTo=(a,b)=>Math.round((new Date(b+"T00:00")-new Date(a+"T00:00"))/864e5);
+const link=p=>p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name);
+const size=p=>p.rating?rc(p.rating):p.level?`<span class="dim">${esc(p.level)}</span>`:"";
+const tickBox=p=>`<input type="checkbox" data-tick="${esc(p.id)}" aria-label="${esc(p.name)}"${p.done?" checked":""}>`;
+function unitBody(u){
+  const sites={};
+  for(const r of u.reading) (sites[r.site]??=[]).push(`<label class="tick">${tickBox(r)} ${link(r)}</label>`);
+  const row=p=>`<tr${p.done?' class="done"':""}><td>${tickBox(p)}</td>
+    <td>${p.own?`<span class="dim">Added by you</span>`:`${esc(p.variation)}<br><span class="dim">${esc(p.sign)}</span>`}</td>
+    <td>${link(p)}${p.before?` <span class="dim" title="Solved before the roadmap started. Redo it only if you can't say how.">solved before</span>`:""}</td><td class="num">${size(p)}</td>
+    <td class="num"><button class="small" data-move="${esc(p.id)}" data-core="${p.core?0:1}">${p.core?"Make optional":"Make core"}</button>${p.own?` <button class="small" data-remove="${esc(p.id)}">Remove</button>`:""}</td></tr>`;
+  const group=(title,ps)=>ps.length?`<tr><th></th><th>${title}</th><th>Problem</th><th class="num">Rating</th><th></th></tr>${ps.map(row).join("")}`:"";
+  return `<p>${esc(u.why)}</p>
+    ${Object.entries(sites).map(([s,l])=>`<p class="ticks"><span class="dim">${esc(s)}</span>${l.join("")}</p>`).join("")}
+    <div class="scroll"><table>${group("Core: what to recognise",u.problems.filter(p=>p.core))}${group("Optional",u.problems.filter(p=>!p.core))}</table></div>
+    ${u.tasks.map(t=>`<p class="ticks"><label class="tick">${tickBox(t)} ${esc(t.name)}</label></p>`).join("")}
+    <form class="add" data-add="${esc(u.title)}"><input name="url" placeholder="Link to a problem to add" aria-label="Link"><input name="name" placeholder="Its name" aria-label="Name"><button>Add</button></form>
+    <p class="buttons">${u.n!==road.current?`<button data-choose="${esc(u.title)}">Work on this unit</button>`:""}
+    <button data-skip="${esc(u.title)}" data-on="${u.status==="skipped"?0:1}">${u.status==="skipped"?"Reopen this unit":"Skip this unit"}</button></p>`;
+}
+function nextStep(s){
+  const what={return:["Return problem, topic hidden on purpose",`${link(s)} ${size(s)}`],read:["Read",`${link(s)} <span class="dim">${esc(s.site||"")}</span>`],
+    solve:["Solve",`${link(s)} ${size(s)}`],task:["Do",esc(s.name||"")],
+    unit:["Unit finished. Next",`${s.n}. ${esc(s.name||"")}`],end:["All done","Every unit is finished or skipped."]}[s.kind];
+  const button=s.kind==="unit"?`<button class="primary" data-choose="${esc(s.name)}">Start it</button>`:s.kind==="end"?"":`<button class="primary" data-tick="${esc(s.id)}">Done</button>`;
+  return `<div class="next"><div><span class="dim">${what[0]}</span><br><b>${what[1]}</b>${s.sign?`<br><span class="dim">${esc(s.sign)}</span>`:""}</div>${button}</div>`;
+}
+const unitState=u=>u.status==="done"?`<span class="ok">done</span>`:u.status==="skipped"?`<span class="dim">skipped</span>`:`${u.core_done}/${u.core_total}`;
+function drawRoadmap(){
+  const d=road;
+  if(!d.units.length){$("v-roadmap").innerHTML=`<p class="dim">No roadmap.json yet. The README says what goes in it.</p>`;return}
+  const u=d.units.find(x=>x.n===d.current),left=daysTo(d.today,u.end),gap=d.finished-d.planned;
+  const pace=d.today<d.starts?`The calendar starts on ${dm(d.starts)}.`:`${plural(d.finished,"unit")} finished, the calendar says ${d.planned}: ${gap>0?`<span class="ok">${gap} ahead</span>`:gap<0?`<span class="bad">${-gap} behind</span>`:`<span class="ok">on track</span>`}.`;
+  const days=u.status!=="open"?"":d.today<u.start?`planned for ${dm(u.start)} to ${dm(u.end)}`:left<0?`planned until ${dm(u.end)}`:left===0?"last day":`${plural(left,"day")} left`;
+  let block="",list="";
+  for(const x of d.units){
+    if(x.block!==block){block=x.block;list+=`<h2 class="block">${esc(block)}</h2>`}
+    list+=`<details data-unit="${x.n}"${openUnits.has(x.n)?" open":""}><summary><span class="t">${x.n}. ${esc(x.title)}${x.n===d.current?` <span class="now">current</span>`:""}</span><span class="dim">${dm(x.start)} – ${dm(x.end)}</span><span class="num">${unitState(x)}</span></summary>${openUnits.has(x.n)?unitBody(x):""}</details>`;
+  }
+  $("v-roadmap").innerHTML=`<section class="card"><label class="note">Note for next time${d.note_at?` <small>written ${shortDay(d.note_at)}</small>`:""}<input id="note" maxlength="500" value="${esc(d.note||"")}" placeholder="Where you stopped, and what to try first"></label>
+      ${nextStep(d.next)}
+      ${d.returns.length>1?`<p>Other return problems waiting:</p>${d.returns.slice(1).map(r=>`<p class="ticks"><label class="tick">${tickBox(r)} ${link(r)} ${size(r)}</label></p>`).join("")}`:""}
+      <p class="dim">${pace}${d.pause?` Now on the calendar: ${esc(d.pause.title)}.`:""}${d.next_return?` Next return problem: ${dm(d.next_return)}.`:""}</p></section>
+    <section class="card"><h2>${u.n}. ${esc(u.title)} <span class="dim">${unitState(u)} ${days}</span></h2>${unitBody(u)}</section>
+    <section class="card units">${list}</section>`;
+}
+async function roadmapCall(action,body,redraw=true){
+  try{road=await api("/api/roadmap"+(action?"/"+action:""),body);say("");if(redraw) drawRoadmap();return true}
+  catch(e){say(e.message,true);if(redraw&&road) drawRoadmap();return false}
+}
+const showRoadmap=()=>roadmapCall("");
+$("v-roadmap").addEventListener("click",e=>{
+  const b=e.target.closest("button,input[type=checkbox]"),s=b&&b.dataset;
+  if(!b) return;
+  if(s.tick) roadmapCall("tick",{id:s.tick,done:b.type==="checkbox"?b.checked:true});
+  else if(s.move) roadmapCall("move",{id:s.move,core:s.core==="1"});
+  else if(s.remove) roadmapCall("remove",{id:s.remove});
+  else if(s.choose) roadmapCall("choose",{unit:s.choose}).then(ok=>ok&&scrollTo(0,0));
+  else if(s.skip) roadmapCall("skip",{unit:s.skip,skipped:s.on==="1"});
+});
+$("v-roadmap").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,body={unit:f.dataset.add,url:f.elements.url.value,name:f.elements.name.value};
+  try{road=await api("/api/roadmap/add",body);say("");drawRoadmap()}catch(x){say(x.message,true)}  // keeps what was typed
+});
+// No redraw: leaving the note by clicking a button must not replace that button mid-click.
+$("v-roadmap").addEventListener("change",e=>{if(e.target.id==="note") roadmapCall("note",{text:e.target.value},false)});
+$("v-roadmap").addEventListener("toggle",e=>{
+  const n=Number(e.target.dataset.unit),u=road.units.find(x=>x.n===n);
+  if(!u||e.target.open===openUnits.has(n)) return;
+  if(e.target.open){openUnits.add(n);e.target.insertAdjacentHTML("beforeend",unitBody(u))}
+  else{openUnits.delete(n);while(e.target.children.length>1) e.target.lastChild.remove()}
+},true);
+
 // ---------- pages ----------
-const views=["play","profile","history","upsolve"];
+const views=["play","roadmap","profile","history","upsolve"];
 function route(){
   const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"play";
   for(const n of views){
@@ -193,6 +272,7 @@ function route(){
     n===v?$("n-"+n).setAttribute("aria-current","page"):$("n-"+n).removeAttribute("aria-current");
   }
   say("");
+  if(v==="roadmap") showRoadmap();
   if(v==="history") showHistory();
   if(v==="profile") showProfile();
   if(v==="upsolve") showUpsolve();

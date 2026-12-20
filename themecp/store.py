@@ -117,6 +117,29 @@ CREATE TABLE IF NOT EXISTS upsolves (  -- missed problems later solved on Codefo
     solved_at  INTEGER NOT NULL,        -- time of the first accept
     PRIMARY KEY (handle, contest_id, idx)
 );
+-- Roadmap progress, ticked by hand. It belongs to the person, not to one handle.
+CREATE TABLE IF NOT EXISTS roadmap_items (
+    id   TEXT PRIMARY KEY,              -- cf:1117C, own:3, read:<link> or task:<text>
+    done INTEGER,                       -- NULL until ticked or unticked
+    at   INTEGER,                       -- when that was
+    core INTEGER                        -- NULL: as in roadmap.json
+);
+CREATE TABLE IF NOT EXISTS roadmap_skipped (
+    unit TEXT PRIMARY KEY,              -- the unit's title
+    at   INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS roadmap_added (  -- problems you added
+    id   INTEGER PRIMARY KEY AUTOINCREMENT,  -- never reused, so old ticks can't reappear
+    unit TEXT NOT NULL,
+    name TEXT NOT NULL,
+    url  TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS roadmap_state (  -- at most one row
+    id      INTEGER PRIMARY KEY CHECK (id = 1),
+    current TEXT,                       -- title of the unit you chose
+    note    TEXT,
+    note_at INTEGER
+);
 -- One row per problem attempted in a finished round, with everything about it. For analysis.
 CREATE VIEW IF NOT EXISTS results AS
 SELECT r.handle, r.id AS round_id, r.start_time, r.minutes, r.level, r.topic, r.hard,
@@ -350,3 +373,49 @@ def add_upsolves(handle, solved):
     with db() as c:
         c.executemany("INSERT OR IGNORE INTO upsolves VALUES (?, ?, ?, ?)",
                       [(handle, *s) for s in solved])
+
+
+# ---------- roadmap ----------
+
+def roadmap():
+    """All saved progress: ticks and moves by item id, skipped units, added problems, choice and note."""
+    with db() as c:
+        state = c.execute("SELECT current, note, note_at FROM roadmap_state").fetchone()
+        return {"items": {r["id"]: dict(r) for r in c.execute("SELECT * FROM roadmap_items")},
+                "skipped": {r["unit"] for r in c.execute("SELECT unit FROM roadmap_skipped")},
+                "added": [dict(r) for r in c.execute("SELECT * FROM roadmap_added ORDER BY id")],
+                **(dict(state) if state else {"current": None, "note": None, "note_at": None})}
+
+
+def save_roadmap_item(item, field, value, at=None):
+    assert field in ("done", "core")
+    with db() as c:
+        c.execute("INSERT OR IGNORE INTO roadmap_items (id) VALUES (?)", (item,))
+        c.execute(f"UPDATE roadmap_items SET {field} = ?, at = COALESCE(?, at) WHERE id = ?",
+                  (int(value), at, item))
+
+
+def skip_roadmap_unit(unit, skipped, at):
+    with db() as c:
+        if skipped:
+            c.execute("INSERT OR IGNORE INTO roadmap_skipped VALUES (?, ?)", (unit, at))
+        else:
+            c.execute("DELETE FROM roadmap_skipped WHERE unit = ?", (unit,))
+
+
+def save_roadmap_state(**fields):
+    assert set(fields) <= {"current", "note", "note_at"}
+    with db() as c:
+        c.execute("INSERT OR IGNORE INTO roadmap_state (id) VALUES (1)")
+        c.execute(f"UPDATE roadmap_state SET {', '.join(f'{k} = ?' for k in fields)}", tuple(fields.values()))
+
+
+def add_roadmap_problem(unit, name, url):
+    with db() as c:
+        c.execute("INSERT INTO roadmap_added (unit, name, url) VALUES (?, ?, ?)", (unit, name, url))
+
+
+def remove_roadmap_problem(number):
+    with db() as c:
+        c.execute("DELETE FROM roadmap_added WHERE id = ?", (number,))
+        c.execute("DELETE FROM roadmap_items WHERE id = ?", (f"own:{number}",))

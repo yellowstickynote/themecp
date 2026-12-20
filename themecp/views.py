@@ -46,7 +46,7 @@ def play():
     """What the play page sees. Ratings and names of an open round are never sent."""
     handle = store.session_handle()
     out = {"handle": handle, "level": None, "estimate": None, "round": None, "last": None,
-           "topics": config.TOPICS, "todo": 0}
+           "topics": config.TOPICS, "todo": 0, "roadmap": config.ROADMAP.exists()}
     if not handle:
         return out
     user, rnd = store.get_user(handle), store.open_round(handle)

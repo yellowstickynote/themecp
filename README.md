@@ -35,6 +35,30 @@ journalctl --user -u themecp -f    # logs
 - Hardcore rounds end on the first wrong answer and don't change your level,
   rating or stats.
 
+## Roadmap (optional)
+
+Put a `roadmap.json` next to `server.py` and a Roadmap page appears. It shows one next
+step, the current unit, a note for next time and all units with their progress. You
+tick everything by hand; solves aren't looked up. The file isn't committed:
+
+```json
+{"units": [{"n": 1, "title": "Binary search", "block": "A. Basics", "why": "Comes up everywhere.",
+            "start": "2027-01-04", "end": "2027-01-10", "tasks": ["Write the template"],
+            "links": {"Some site": [["Tutorial", "https://example.com/tutorial"]]},
+            "variations": [{"id": "cses:1085", "name": "Array Division", "url": "https://cses.fi/problemset/task/1085",
+                            "variation": "Smallest maximum", "sign": "How to recognise it",
+                            "core": true, "rating": null, "before": false}],
+            "returns": [{"id": "cf:847E", "name": "Packmen", "url": "https://codeforces.com/problemset/problem/847/E",
+                         "rating": 1800, "due": "2027-01-31", "weeks": 3}]}],
+ "pauses": [{"title": "Catch up", "start": "2027-01-11", "end": "2027-01-17"}]}
+```
+
+- A unit is done when its core problems are ticked. You can skip it, make a problem
+  core or optional, and add your own by link.
+- `before` marks problems solved earlier: they count until you untick them.
+- Return problems come back `weeks` after you finish the unit, without naming it. If you
+  started the unit but didn't finish it, they come on their `due` date.
+
 ## Estimated rating
 
 A round's performance has three parts, shown on the result card and when you hover a
@@ -80,6 +104,7 @@ comment on each column, is at the top of `themecp/store.py`.
 | `themecp/rating.py` | performance and rating estimate (pure) |
 | `themecp/store.py` | SQLite schema, reads and writes |
 | `themecp/rounds.py` | login, start, check, upsolve |
+| `themecp/roadmap.py` | the roadmap page: progress, next step, actions |
 | `themecp/views.py` | the JSON each page reads |
 | `themecp/web.py` | HTTP server and background judge |
 | `static/` | the page: HTML, CSS, JS |
