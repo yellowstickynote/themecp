@@ -193,16 +193,18 @@ const daysTo=(a,b)=>Math.round((new Date(b+"T00:00")-new Date(a+"T00:00"))/864e5
 const link=p=>p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name);
 const size=p=>p.rating?rc(p.rating):p.level?`<span class="dim">${esc(p.level)}</span>`:"";
 const tickBox=p=>`<input type="checkbox" data-tick="${esc(p.id)}" aria-label="${esc(p.name)}"${p.done?" checked":""}>`;
+const starBox=(p,what)=>`<button type="button" class="star${p.core?" on":""}" data-move="${esc(p.id)}" data-core="${p.core?0:1}" aria-pressed="${p.core}" aria-label="${what}: ${esc(p.name)}" title="${p.core?`${what}. Click to make it optional`:`Optional. Click to make it ${what.toLowerCase()}`}">${p.core?"★":"☆"}</button>`;
 function unitBody(u){
   const sites={};
-  for(const r of u.reading) (sites[r.site]??=[]).push(`<label class="tick">${tickBox(r)} ${link(r)}</label>`);
+  for(const r of u.reading) (sites[r.site]??=[]).push(`<span class="doc${r.core?"":" optional"}${r.done?" done":""}">${tickBox(r)} ${starBox(r,"Must read")} ${link(r)}</span>`);
   const row=p=>`<tr class="${p.core?"core":"optional"}${p.done?" done":""}"><td>${tickBox(p)}</td>
-    <td><button class="star" data-move="${esc(p.id)}" data-core="${p.core?0:1}" aria-pressed="${p.core}" aria-label="Core: ${esc(p.name)}" title="${p.core?"Core. Click to make it optional":"Optional. Click to make it core"}">${p.core?"★":"☆"}</button></td>
+    <td>${starBox(p,"Core")}</td>
     <td>${p.own?`<span class="dim">Added by you</span>`:`${esc(p.variation)}<br><span class="dim">${esc(p.sign)}</span>`}</td>
     <td>${link(p)}${p.before?` <span class="dim" title="Solved before the roadmap started. Redo it only if you can't say how.">solved before</span>`:""}</td><td class="num">${size(p)}</td>
     <td class="num">${p.own?`<button class="small" data-remove="${esc(p.id)}">Remove</button>`:""}</td></tr>`;
   const group=(title,ps)=>ps.length?`<tr class="group"><th></th><th></th><th>${title}</th><th>Problem</th><th class="num">Rating</th><th></th></tr>${ps.map(row).join("")}`:"";
   return `<p>${esc(u.why)}</p>
+    ${u.reading.length?`<p><b>Reading</b> <span class="dim">★ must read: ${u.docs_done}/${u.docs_total} &nbsp; ☆ optional</span></p>`:""}
     ${Object.entries(sites).map(([s,l])=>`<p class="ticks"><span class="dim">${esc(s)}</span>${l.join("")}</p>`).join("")}
     <div class="scroll"><table>${group("★ Core: needed to finish the unit",u.problems.filter(p=>p.core))}${group("☆ Optional: extra practice",u.problems.filter(p=>!p.core))}</table></div>
     ${u.tasks.map(t=>`<p class="ticks"><label class="tick">${tickBox(t)} ${esc(t.name)}</label></p>`).join("")}
@@ -217,17 +219,19 @@ function nextStep(s){
   const button=s.kind==="unit"?`<button class="primary" data-choose="${esc(s.name)}">Start it</button>`:s.kind==="end"?"":`<button class="primary" data-tick="${esc(s.id)}">Done</button>`;
   return `<div class="next"><div><span class="dim">${what[0]}</span><br><b>${what[1]}</b>${s.sign?`<br><span class="dim">${esc(s.sign)}</span>`:""}</div>${button}</div>`;
 }
-const unitState=u=>u.status==="done"?`<span class="ok">done</span>`:u.status==="skipped"?`<span class="dim">skipped</span>`:`<span title="Core problems solved">★ ${u.core_done}/${u.core_total}</span>`;
+const STAGES={new:"not started",started:"started",read:"read",done:"done",skipped:"skipped"};
+const pill=s=>`<span class="pill s-${s}">${STAGES[s]}</span>`;
+const unitState=u=>`${pill(u.stage)} <span class="count" title="Core problems solved">★ ${u.core_done}/${u.core_total}</span>`;
 function drawRoadmap(){
   const d=road;
   if(!d.units.length){$("v-roadmap").innerHTML=`<p class="dim">No roadmap.json yet. The README says what goes in it.</p>`;return}
   const u=d.units.find(x=>x.n===d.current),left=daysTo(d.today,u.end),gap=d.finished-d.planned;
   const pace=d.today<d.starts?`The calendar starts on ${dm(d.starts)}.`:`${plural(d.finished,"unit")} finished, the calendar says ${d.planned}: ${gap>0?`<span class="ok">${gap} ahead</span>`:gap<0?`<span class="bad">${-gap} behind</span>`:`<span class="ok">on track</span>`}.`;
   const days=u.status!=="open"?"":d.today<u.start?`planned for ${dm(u.start)} to ${dm(u.end)}`:left<0?`planned until ${dm(u.end)}`:left===0?"last day":`${plural(left,"day")} left`;
-  let block="",list="";
+  let block="",list=`<p class="legend">${Object.keys(STAGES).map(s=>`${pill(s)} ${d.units.filter(x=>x.stage===s).length}`).join(" &nbsp; ")}</p>`;
   for(const x of d.units){
     if(x.block!==block){block=x.block;list+=`<h2 class="block">${esc(block)}</h2>`}
-    list+=`<details data-unit="${x.n}"${openUnits.has(x.n)?" open":""}><summary><span class="t">${x.n}. ${esc(x.title)}${x.n===d.current?` <span class="now">current</span>`:""}</span><span class="dim">${dm(x.start)} – ${dm(x.end)}</span><span class="num">${unitState(x)}</span></summary>${openUnits.has(x.n)?unitBody(x):""}</details>`;
+    list+=`<details class="s-${x.stage}" data-unit="${x.n}"${openUnits.has(x.n)?" open":""}><summary><span class="t">${x.n}. ${esc(x.title)}${x.n===d.current?` <span class="now">current</span>`:""}</span><span class="dim">${dm(x.start)} – ${dm(x.end)}</span><span class="num">${unitState(x)}</span></summary>${openUnits.has(x.n)?unitBody(x):""}</details>`;
   }
   $("v-roadmap").innerHTML=`<section class="card"><label class="note">Note for next time${d.note_at?` <small>written ${shortDay(d.note_at)}</small>`:""}<input id="note" maxlength="500" value="${esc(d.note||"")}" placeholder="Where you stopped, and what to try first"></label>
       ${nextStep(d.next)}

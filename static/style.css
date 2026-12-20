@@ -59,7 +59,16 @@ label.note{margin-bottom:1rem}
 tr.done td:nth-child(3),tr.optional td:nth-child(3){color:var(--dim)}
 tr.group th{padding-top:1rem;color:var(--fg);font-weight:bold}
 button.star{padding:0 .2rem;border:0;font-size:1.3rem;line-height:1;color:var(--dim)}
-tr.core button.star{color:var(--accent)}
+button.star.on{color:var(--accent)}
+.doc{white-space:nowrap}.doc.optional a{color:var(--dim)}.doc.done a{text-decoration-style:dotted}
+/* unit stages: the color of the pill and of the row's edge */
+.s-new{--stage:var(--dim)}.s-started{--stage:var(--r-orange)}.s-read{--stage:var(--r-blue)}.s-done{--stage:var(--r-green)}.s-skipped{--stage:var(--r-violet)}
+.pill{display:inline-block;padding:0 .5rem;border:1px solid var(--stage);border-radius:3px;color:var(--stage);font-size:.85rem;font-weight:normal;white-space:nowrap}
+.pill.s-done,.pill.s-read{background:color-mix(in oklab,var(--stage) 12%,transparent)}
+.count{display:inline-block;min-width:4rem;white-space:nowrap}
+.units details{border-left:4px solid var(--stage);padding-left:.75rem}
+.units details.s-new{border-left-color:var(--line)}
+.units details.s-skipped summary .t{color:var(--dim)}
 button.small{padding:.1rem .5rem;font-size:.8rem;border-color:var(--line);color:var(--dim);white-space:nowrap}
 button.small:hover{color:var(--fg)}
 form.add{display:flex;gap:.6rem;margin:1rem 0}
@@ -69,5 +78,5 @@ form.add input[name=name]{max-width:18rem}
 details{border-top:1px solid var(--line)}
 summary{display:flex;gap:1rem;padding:.5rem 0;cursor:pointer}
 summary::before{content:"▸";color:var(--dim)}details[open] summary::before{content:"▾"}
-summary .t{flex:1}summary .num{min-width:5rem}
+summary .t{flex:1}summary .num{min-width:13rem}
 .now{color:var(--accent)}

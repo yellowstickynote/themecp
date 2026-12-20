@@ -55,6 +55,9 @@ tick everything by hand; solves aren't looked up. The file isn't committed:
 
 - A unit is done when its core problems (★) are ticked. You can skip it, click a star
   to make a problem core or optional (☆), and add your own by link.
+- The first site under `links` is starred (★, must read), and so is any link with `true` as a
+  third value. A unit counts as read once all its starred documents are ticked. Click a star to change it.
+- Colors: not started, started, read, done (core problems ticked) and skipped.
 - `before` marks problems solved earlier: they count until you untick them.
 - Return problems come back `weeks` after you finish the unit, without naming it. If you
   started the unit but didn't finish it, they come on their `due` date.

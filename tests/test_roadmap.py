@@ -51,6 +51,25 @@ class RoadmapTest(TempDB):
         self.assertEqual(steps, [("read", "read:https://example.com/read1"), ("solve", "cf:1A"), ("solve", "cf:1B"),
                                  ("read", "read:https://example.com/read2"), ("solve", "cf:2A")])
 
+    def test_a_unit_is_read_only_when_every_starred_document_is(self):
+        data = json.loads(json.dumps(DATA))
+        data["units"][0]["links"] = {"First": [["a", "https://e.com/a"], ["b", "https://e.com/b"]],
+                                     "Second": [["c", "https://e.com/c"], ["d", "https://e.com/d", True]]}
+        config.ROADMAP.write_text(json.dumps(data))
+        stage = lambda: self.see()["units"][0]["stage"]
+        self.assertEqual([r["core"] for r in self.see()["units"][0]["reading"]], [True, True, False, True])
+        self.assertEqual(stage(), "new")
+        self.tick("read:https://e.com/a")
+        self.assertEqual((stage(), self.see()["next"]["name"]), ("started", "b"))
+        self.tick("read:https://e.com/b")
+        self.assertEqual((stage(), self.see()["next"]["name"]), ("started", "d"))
+        roadmap.move({"id": "read:https://e.com/d", "core": False})
+        self.assertEqual((stage(), self.see()["next"]["kind"]), ("read", "solve"))
+        self.tick("cf:1A", "cf:1B")
+        self.assertEqual(stage(), "done")
+        roadmap.skip({"unit": "Unit 1", "skipped": True})
+        self.assertEqual(stage(), "skipped")
+
     def test_a_chosen_unit_stays_current_after_it_is_finished(self):
         roadmap.choose({"unit": "Unit 1"})
         self.tick("cf:1A", "cf:1B")

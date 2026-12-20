@@ -33,15 +33,25 @@ def build(data, saved, today):
             problems.append({**p, "core": p["core"] if core is None else bool(core),
                              "done": done(p["id"], p.get("before")),
                              "before": bool(p.get("before")) and items.get(p["id"], {}).get("done") is None})
-        reading = [{"id": "read:" + link, "site": site, "name": name, "url": link, "done": done("read:" + link)}
-                   for site, links in u["links"].items() for name, link in links]
+        reading = []
+        for n, (site, links) in enumerate(u["links"].items()):
+            for name, link, *star in links:  # the first site is starred, and any link ending in true
+                core = items.get("read:" + link, {}).get("core")
+                reading.append({"id": "read:" + link, "site": site, "name": name, "url": link,
+                                "core": n == 0 or any(star) if core is None else bool(core),
+                                "done": done("read:" + link)})
         tasks = [{"id": "task:" + t, "name": t, "done": done("task:" + t)} for t in u.get("tasks", [])]
         core = [p for p in problems if p["core"]]
         finished = bool(core) and all(p["done"] for p in core)
         status = "skipped" if u["title"] in skipped else "done" if finished else "open"
+        docs = [r for r in reading if r["core"]]
+        ticked = any(items.get(x["id"], {}).get("done") for x in problems + reading + tasks)
+        stage = (status if status != "open" else "read" if docs and all(r["done"] for r in docs)
+                 else "started" if ticked else "new")
         units.append({**{k: u[k] for k in ("n", "title", "block", "why", "start", "end")},
-                      "status": status, "problems": problems, "reading": reading, "tasks": tasks,
-                      "core_done": sum(p["done"] for p in core), "core_total": len(core)})
+                      "status": status, "stage": stage, "problems": problems, "reading": reading, "tasks": tasks,
+                      "core_done": sum(p["done"] for p in core), "core_total": len(core),
+                      "docs_done": sum(r["done"] for r in docs), "docs_total": len(docs)})
 
         # Return problems count from the day the unit was finished. A unit that was only started keeps
         # the planned dates; one that was skipped or never touched brings none back.
@@ -77,8 +87,9 @@ def next_step(units, unit, due):
     if due:
         return {"kind": "return", **due[0]}
     if unit["status"] == "open":
-        if unit["reading"] and not any(r["done"] for r in unit["reading"]):
-            return {"kind": "read", **unit["reading"][0]}
+        unread = [r for r in unit["reading"] if r["core"] and not r["done"]]
+        if unread:
+            return {"kind": "read", **unread[0]}
         left = [p for p in unit["problems"] if p["core"] and not p["done"]]
         if left:
             return {"kind": "solve", **left[0]}
@@ -109,7 +120,7 @@ def _item(i):
     known = {f'own:{a["id"]}' for a in store.roadmap()["added"]}
     for u in data["units"]:
         known |= {p["id"] for p in u["variations"] + u["returns"]} | {"task:" + t for t in u.get("tasks", [])}
-        known |= {"read:" + link for links in u["links"].values() for _, link in links}
+        known |= {"read:" + link for links in u["links"].values() for _, link, *_ in links}
     if i not in known:
         raise ValueError("No such item.")
     return i
