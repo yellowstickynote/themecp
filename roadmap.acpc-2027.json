@@ -1,0 +1,3614 @@
+{
+ "units": [
+  {
+   "n": 1,
+   "title": "Binary search on the answer",
+   "block": "A. First: what decides places at TCPC",
+   "start": "2027-01-04",
+   "end": "2027-01-10",
+   "why": "In all four TCPC editions, and it would have solved ACPC 2026 A.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Binary Search",
+      "https://usaco.guide/silver/binary-search"
+     ],
+     [
+      "Optimizing Unimodal Functions",
+      "https://usaco.guide/gold/ternary-search"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Binary Search",
+      "https://youkn0wwho.academy/topic-list/binary_search"
+     ],
+     [
+      "Ternary Search",
+      "https://youkn0wwho.academy/topic-list/ternary_search"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "ternary-search",
+      "https://cp-algorithms.com/num_methods/ternary_search.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Smallest maximum, largest minimum",
+     "sign": "\"Make the largest part as small as possible\"; a greedy pass checks one guess",
+     "core": true,
+     "id": "cses:1085",
+     "name": "Array Division",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1085"
+    },
+    {
+     "variation": "The check needs its own idea",
+     "sign": "\"What is the least time or cost?\" is hard, \"is x enough?\" is easier",
+     "core": true,
+     "id": "cf:1117C",
+     "name": "Magic Ship",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1117/C"
+    },
+    {
+     "variation": "k-th value without listing them",
+     "sign": "Far too many values; count how many are at most x",
+     "core": true,
+     "id": "cses:2422",
+     "name": "Multiplication Table",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2422"
+    },
+    {
+     "variation": "Medians: turn values into +1 and -1",
+     "sign": "\"Median at least x\" becomes \"sum at least 0\"",
+     "core": true,
+     "id": "cf:1486D",
+     "name": "Max Median",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1486/D"
+    },
+    {
+     "variation": "Take the best k, with k huge",
+     "sign": "Gains shrink steadily; search for the last gain you take",
+     "core": true,
+     "id": "cf:1996F",
+     "name": "Bomb",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1996/F"
+    },
+    {
+     "variation": "One valley: ternary search",
+     "sign": "The cost falls, then rises",
+     "core": true,
+     "id": "cf:439D",
+     "name": "Devu and his Brother",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/439/D"
+    },
+    {
+     "variation": "Averages: subtract the guess",
+     "sign": "\"Average at least x\"; works with a DP as the check",
+     "core": false,
+     "id": "ac:abc236_e",
+     "name": "Average and Median",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc236/tasks/abc236_e"
+    },
+    {
+     "variation": "Ternary search over real numbers",
+     "sign": "The value is the worst case of two opposite goals",
+     "core": false,
+     "id": "cf:578C",
+     "name": "Weakness and Poorness",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/578/C"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:847E",
+     "due": "2027-01-31",
+     "weeks": 3,
+     "name": "Packmen",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/847/E"
+    },
+    {
+     "id": "cf:1928D",
+     "due": "2027-03-07",
+     "weeks": 8,
+     "name": "Lonely Mountain Dungeons",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1928/D"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Prefix sums, two pointers, meet in the middle",
+   "block": "A. First: what decides places at TCPC",
+   "start": "2027-01-11",
+   "end": "2027-01-17",
+   "why": "TCPC 2024 G, H and I, which separated the teams.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Introduction to Prefix Sums",
+      "https://usaco.guide/silver/prefix-sums"
+     ],
+     [
+      "Two Pointers",
+      "https://usaco.guide/silver/two-pointers"
+     ],
+     [
+      "Sliding Window",
+      "https://usaco.guide/gold/sliding-window"
+     ],
+     [
+      "Meet In The Middle",
+      "https://usaco.guide/gold/meet-in-the-middle"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Two Pointers",
+      "https://youkn0wwho.academy/topic-list/two_pointers"
+     ],
+     [
+      "Meet in the Middle",
+      "https://youkn0wwho.academy/topic-list/meet_in_the_middle"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Equal prefixes",
+     "sign": "Count subarrays whose sum is 0, k or divisible by m: a map of prefix values",
+     "core": true,
+     "id": "cses:1662",
+     "name": "Subarray Divisibility",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1662"
+    },
+    {
+     "variation": "Window that only moves right",
+     "sign": "\"At most k different values\"; a longer window only gets worse",
+     "core": true,
+     "id": "cses:2428",
+     "name": "Distinct Values Subarrays II",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2428"
+    },
+    {
+     "variation": "Two pointers over sorted values",
+     "sign": "Cover every requirement with the smallest spread",
+     "core": true,
+     "id": "cf:1777C",
+     "name": "Quiz Master",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1777/C"
+    },
+    {
+     "variation": "Difference array",
+     "sign": "Many range updates, values read only at the end",
+     "core": true,
+     "id": "ac:abc260_e",
+     "name": "At Least One",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc260/tasks/abc260_e"
+    },
+    {
+     "variation": "Meet in the middle",
+     "sign": "n is about 30 to 40: too big for 2^n, fine for 2^(n/2)",
+     "core": true,
+     "id": "cf:888E",
+     "name": "Maximum Subsequence",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/888/E"
+    },
+    {
+     "variation": "Sort one side, search in it",
+     "sign": "\"Choose four values with sum x\"",
+     "core": false,
+     "id": "cses:1642",
+     "name": "Sum of Four Values",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1642"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cses:1076",
+     "due": "2027-02-07",
+     "weeks": 3,
+     "name": "Sliding Window Median",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1076"
+    },
+    {
+     "id": "cf:1006F",
+     "due": "2027-03-14",
+     "weeks": 8,
+     "name": "Xor-Paths",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1006/F"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Bits and XOR",
+   "block": "A. First: what decides places at TCPC",
+   "start": "2027-01-18",
+   "end": "2027-01-24",
+   "why": "In three of the four TCPC editions, and ACPC 2025 F.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Intro to Bitwise Operators",
+      "https://usaco.guide/silver/intro-bitwise"
+     ],
+     [
+      "XOR Basis",
+      "https://usaco.guide/adv/xor-basis"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Bit Manipulation",
+      "https://youkn0wwho.academy/topic-list/bit_manipulation"
+     ],
+     [
+      "The XOR Trick",
+      "https://youkn0wwho.academy/topic-list/the_xor_trick"
+     ],
+     [
+      "Vector Space and XOR Basis",
+      "https://youkn0wwho.academy/topic-list/basis_vector"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "bit-manipulation",
+      "https://cp-algorithms.com/algebra/bit-manipulation.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "One bit at a time",
+     "sign": "A sum over pairs or subarrays of XOR, AND or OR",
+     "core": true,
+     "id": "cf:1879D",
+     "name": "Sum of XOR Functions",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1879/D"
+    },
+    {
+     "variation": "Prefix XOR",
+     "sign": "XOR of a range; a repeated prefix means XOR 0",
+     "core": true,
+     "id": "cf:1847C",
+     "name": "Vampiric Powers, anyone?",
+     "rating": 1400,
+     "url": "https://codeforces.com/problemset/problem/1847/C"
+    },
+    {
+     "variation": "a + b = (a xor b) + 2 (a and b)",
+     "sign": "Sum and XOR are both given",
+     "core": true,
+     "id": "cf:1325D",
+     "name": "Ehab the Xorcist",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1325/D"
+    },
+    {
+     "variation": "Moving bits between numbers",
+     "sign": "An operation keeps the number of ones per bit: push them together",
+     "core": true,
+     "id": "cf:1368D",
+     "name": "AND, OR and square sum",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1368/D"
+    },
+    {
+     "variation": "Greedy from the top bit",
+     "sign": "Maximise an XOR, or the number of ones under a limit",
+     "core": true,
+     "id": "cf:484A",
+     "name": "Bits",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/484/A"
+    },
+    {
+     "variation": "XOR basis",
+     "sign": "\"Which values can a subset reach?\"",
+     "core": true,
+     "id": "ac:abc236_f",
+     "name": "Spices",
+     "rating": null,
+     "level": "hard",
+     "url": "https://atcoder.jp/contests/abc236/tasks/abc236_f"
+    },
+    {
+     "variation": "Parity vectors of primes",
+     "sign": "\"The product is a square\"",
+     "core": false,
+     "id": "cf:895C",
+     "name": "Square Subsets",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/895/C"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1732C1",
+     "due": "2027-02-14",
+     "weeks": 3,
+     "name": "Sheikh (Easy version)",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1732/C1"
+    },
+    {
+     "id": "cf:1017D",
+     "due": "2027-03-21",
+     "weeks": 8,
+     "name": "The Wu",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1017/D"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Primes, divisors, gcd, totient",
+   "block": "A. First: what decides places at TCPC",
+   "start": "2027-01-25",
+   "end": "2027-01-31",
+   "why": "Every year at ACPC, three of four TCPC editions.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Divisibility",
+      "https://usaco.guide/gold/divisibility"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Sieve, Prime Factorization and Divisors",
+      "https://youkn0wwho.academy/topic-list/sieve"
+     ],
+     [
+      "Number of Divisors / Sum of Divisors / Sigma Function",
+      "https://youkn0wwho.academy/topic-list/sigma_function"
+     ],
+     [
+      "Euler's Totient Function / Phi Function",
+      "https://youkn0wwho.academy/topic-list/eulers_totient_function"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "sieve-of-eratosthenes",
+      "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html"
+     ],
+     [
+      "phi-function",
+      "https://cp-algorithms.com/algebra/phi-function.html"
+     ],
+     [
+      "extended-euclid",
+      "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Sieve of smallest prime factors",
+     "sign": "Factorise very many numbers up to about 10^7",
+     "core": true,
+     "id": "cf:546D",
+     "name": "Soldier and Number Game",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/546/D"
+    },
+    {
+     "variation": "Loop over multiples",
+     "sign": "\"For every divisor\"; costs only n log n in total",
+     "core": true,
+     "id": "cses:1081",
+     "name": "Common Divisors",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1081"
+    },
+    {
+     "variation": "Each prime on its own",
+     "sign": "gcd takes the minimum exponent, lcm the maximum",
+     "core": true,
+     "id": "cf:1349A",
+     "name": "Orac and LCM",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/1349/A"
+    },
+    {
+     "variation": "Adding the same x to everything",
+     "sign": "gcd of differences doesn't change",
+     "core": true,
+     "id": "cf:1458A",
+     "name": "Row GCD",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/1458/A"
+    },
+    {
+     "variation": "Normal form",
+     "sign": "\"The product is a perfect k-th power\": reduce exponents modulo k",
+     "core": true,
+     "id": "cf:1225D",
+     "name": "Power Products",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1225/D"
+    },
+    {
+     "variation": "Counting coprime numbers",
+     "sign": "gcd(a + x, m) stays the same",
+     "core": true,
+     "id": "cf:1295D",
+     "name": "Same GCDs",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1295/D"
+    },
+    {
+     "variation": "Both gcd and lcm in one equation",
+     "sign": "Try all divisors, then count ways per prime",
+     "core": false,
+     "id": "cf:1499D",
+     "name": "The Number of Pairs",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1499/D"
+    },
+    {
+     "variation": "Linear congruence, extended Euclid",
+     "sign": "\"After how many steps is it at 0 modulo n?\"",
+     "core": false,
+     "id": "ac:abc186_e",
+     "name": "Throne",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc186/tasks/abc186_e"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:222C",
+     "due": "2027-02-21",
+     "weeks": 3,
+     "name": "Reducing Fractions",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/222/C"
+    },
+    {
+     "id": "cf:1731E",
+     "due": "2027-03-28",
+     "weeks": 8,
+     "name": "Graph Cost",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1731/E"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Tree basics",
+   "block": "A. First: what decides places at TCPC",
+   "start": "2027-02-01",
+   "end": "2027-02-07",
+   "why": "Every harder tree technique builds on this.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Introduction to Tree Algorithms",
+      "https://usaco.guide/silver/intro-tree"
+     ],
+     [
+      "Tree Diameter",
+      "https://usaco.guide/gold/tree-diameter"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Tree Diameter",
+      "https://youkn0wwho.academy/topic-list/tree_diameter"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Subtree sizes and depths",
+     "sign": "A value for every vertex from its children",
+     "core": true,
+     "id": "cses:1674",
+     "name": "Subordinates",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1674"
+    },
+    {
+     "variation": "Diameter with two searches",
+     "sign": "Longest path in a tree",
+     "core": true,
+     "id": "cses:1131",
+     "name": "Tree Diameter",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1131"
+    },
+    {
+     "variation": "The farthest vertex is an end of the diameter",
+     "sign": "\"For every vertex, how far is the farthest one?\"",
+     "core": true,
+     "id": "cf:1805D",
+     "name": "A Wide, Wide Graph",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1805/D"
+    },
+    {
+     "variation": "Each edge counts s * (n - s) times",
+     "sign": "A sum over all pairs of vertices",
+     "core": true,
+     "id": "cf:1401D",
+     "name": "Maximum Distributed Tree",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1401/D"
+    },
+    {
+     "variation": "Diameter plus one more vertex",
+     "sign": "Choose three vertices to cover the most edges",
+     "core": true,
+     "id": "cf:1294F",
+     "name": "Three Paths on a Tree",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1294/F"
+    },
+    {
+     "variation": "Centroid",
+     "sign": "Removing it leaves parts of at most n/2",
+     "core": false,
+     "id": "cses:2079",
+     "name": "Finding a Centroid",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2079"
+    },
+    {
+     "variation": "Chasing on a tree",
+     "sign": "Who wins depends on the diameter and the speeds",
+     "core": false,
+     "id": "cf:1404B",
+     "name": "Tree Tag",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1404/B"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:638C",
+     "due": "2027-02-28",
+     "weeks": 3,
+     "name": "Road Improvement",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/638/C"
+    },
+    {
+     "id": "cf:734E",
+     "due": "2027-04-04",
+     "weeks": 8,
+     "name": "Anton and Tree",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/734/E"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Disjoint sets (DSU)",
+   "block": "A. First: what decides places at TCPC",
+   "start": "2027-02-08",
+   "end": "2027-02-14",
+   "why": "In 75% of recent ACPC contests but only 15% of national ones: you won't meet it by accident.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Disjoint Set Union",
+      "https://usaco.guide/gold/dsu"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "DSU / Union Find",
+      "https://youkn0wwho.academy/topic-list/dsu"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "disjoint-set-union",
+      "https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Components as edges arrive",
+     "sign": "Only additions, and questions about component sizes",
+     "core": true,
+     "id": "cses:1676",
+     "name": "Road Construction",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1676"
+    },
+    {
+     "variation": "Sort edges and queries together",
+     "sign": "\"Using only edges up to w\"",
+     "core": true,
+     "id": "cf:1213G",
+     "name": "Path Queries",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1213/G"
+    },
+    {
+     "variation": "Deletions: go backwards",
+     "sign": "Edges disappear and all queries are known in advance",
+     "core": true,
+     "id": "ac:abc264_e",
+     "name": "Blackout 2",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc264/tasks/abc264_e"
+    },
+    {
+     "variation": "Parity: friends and enemies",
+     "sign": "Two sides, \"same\" or \"opposite\" statements",
+     "core": true,
+     "id": "cf:766D",
+     "name": "Mahmoud and a Dictionary",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/766/D"
+    },
+    {
+     "variation": "Weights: differences between elements",
+     "sign": "\"x is d more than y\"; look for a contradiction",
+     "core": true,
+     "id": "ac:arc090_b",
+     "name": "People on a Line",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/arc090/tasks/arc090_b"
+    },
+    {
+     "variation": "Jump to the next useful position",
+     "sign": "Each position stops mattering after a few changes",
+     "core": true,
+     "id": "cf:1791F",
+     "name": "Range Update Point Query",
+     "rating": 1500,
+     "url": "https://codeforces.com/problemset/problem/1791/F"
+    },
+    {
+     "variation": "Small to large",
+     "sign": "Merge sets and always move the smaller one",
+     "core": false,
+     "id": "ac:abc329_f",
+     "name": "Colored Ball",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc329/tasks/abc329_f"
+    },
+    {
+     "variation": "Undo and dynamic connectivity",
+     "sign": "Edges come and go, all known in advance",
+     "core": false,
+     "id": "cses:2133",
+     "name": "Dynamic Connectivity",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2133"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1468J",
+     "due": "2027-03-07",
+     "weeks": 3,
+     "name": "Road Reform",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1468/J"
+    },
+    {
+     "id": "cf:468B",
+     "due": "2027-04-11",
+     "weeks": 8,
+     "name": "Two Sets",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/468/B"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Tree DP and rerooting",
+   "block": "A. First: what decides places at TCPC",
+   "start": "2027-02-15",
+   "end": "2027-02-28",
+   "why": "TCPC 2026 M.",
+   "links": {
+    "USACO Guide": [
+     [
+      "DP on Trees - Introduction",
+      "https://usaco.guide/gold/dp-trees"
+     ],
+     [
+      "DP on Trees - Solving For All Roots",
+      "https://usaco.guide/gold/all-roots"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "DP on Trees and DAGs",
+      "https://youkn0wwho.academy/topic-list/dp_on_trees_and_dags"
+     ],
+     [
+      "Rerooting Technique",
+      "https://youkn0wwho.academy/topic-list/rerooting_technique"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Take the vertex or not",
+     "sign": "A choice at a vertex limits its children",
+     "core": true,
+     "id": "cses:1130",
+     "name": "Tree Matching",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1130"
+    },
+    {
+     "variation": "A few states per vertex",
+     "sign": "Only the extreme values can be best",
+     "core": true,
+     "id": "cf:1528A",
+     "name": "Parsa's Humongous Tree",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/1528/A"
+    },
+    {
+     "variation": "Best two children",
+     "sign": "The best path bends at some vertex",
+     "core": true,
+     "id": "cf:1083A",
+     "name": "The Fair Nut and the Best Path",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1083/A"
+    },
+    {
+     "variation": "Count vertices by depth",
+     "sign": "\"Pairs at distance exactly k\", with small k",
+     "core": true,
+     "id": "cf:161D",
+     "name": "Distance in Tree",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/161/D"
+    },
+    {
+     "variation": "Cut the tree into equal pieces",
+     "sign": "The sum or XOR of a piece is known beforehand",
+     "core": true,
+     "id": "cf:1592C",
+     "name": "Bakry and Partitioning",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1592/C"
+    },
+    {
+     "variation": "Rerooting",
+     "sign": "The same answer wanted for every root",
+     "core": true,
+     "id": "cses:1133",
+     "name": "Tree Distances II",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1133"
+    },
+    {
+     "variation": "Rerooting without undo",
+     "sign": "You can't divide out a child: prefix and suffix products",
+     "core": true,
+     "id": "ac:dp_v",
+     "name": "Subtree",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_v"
+    },
+    {
+     "variation": "Tree knapsack",
+     "sign": "\"Exactly k vertices in the subtree\"; n^2 in total",
+     "core": false,
+     "id": "ac:abc207_f",
+     "name": "Tree Patrolling",
+     "rating": null,
+     "level": "hard",
+     "url": "https://atcoder.jp/contests/abc207/tasks/abc207_f"
+    },
+    {
+     "variation": "Counting ways to cut",
+     "sign": "Each piece must satisfy a condition",
+     "core": false,
+     "id": "cf:461B",
+     "name": "Appleman and Tree",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/461/B"
+    },
+    {
+     "variation": "Each bit on a tree path",
+     "sign": "Sum of XOR over all paths",
+     "core": false,
+     "id": "cf:766E",
+     "name": "Mahmoud and a xor trip",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/766/E"
+    },
+    {
+     "variation": "Rerooting with sums",
+     "sign": "The score changes simply when the root moves one edge",
+     "core": false,
+     "id": "cf:1187E",
+     "name": "Tree Painting",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1187/E"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:2014F",
+     "due": "2027-03-21",
+     "weeks": 3,
+     "name": "Sheriff's Defense",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/2014/F"
+    },
+    {
+     "id": "cf:1324F",
+     "due": "2027-04-25",
+     "weeks": 8,
+     "name": "Maximum White Subtree",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1324/F"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Fenwick tree and offline queries",
+   "block": "B. Range and tree structures",
+   "start": "2027-03-01",
+   "end": "2027-03-14",
+   "why": "Offline queries came up in all four TCPC editions.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Point Update Range Sum",
+      "https://usaco.guide/gold/PURS"
+     ],
+     [
+      "Range Queries with Sweep Line",
+      "https://usaco.guide/plat/range-sweep"
+     ],
+     [
+      "Offline Deletion",
+      "https://usaco.guide/adv/offline-del"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "BIT / Fenwick Tree",
+      "https://youkn0wwho.academy/topic-list/bit"
+     ],
+     [
+      "Ordered Set",
+      "https://youkn0wwho.academy/topic-list/ordered_set"
+     ],
+     [
+      "Inversions",
+      "https://youkn0wwho.academy/topic-list/inversions"
+     ],
+     [
+      "Offline Queries",
+      "https://youkn0wwho.academy/topic-list/offline_queries"
+     ],
+     [
+      "Mo's Algorithm",
+      "https://youkn0wwho.academy/topic-list/mos_algorithm"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "fenwick",
+      "https://cp-algorithms.com/data_structures/fenwick.html"
+     ],
+     [
+      "sparse-table",
+      "https://cp-algorithms.com/data_structures/sparse-table.html"
+     ],
+     [
+      "sqrt-decomposition",
+      "https://cp-algorithms.com/data_structures/sqrt_decomposition.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Point update, range sum",
+     "sign": "Plain use",
+     "core": true,
+     "id": "cses:1648",
+     "name": "Dynamic Range Sum Queries",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1648"
+    },
+    {
+     "variation": "k-th smallest and rank",
+     "sign": "Values come and go: ordered set, or Fenwick over values",
+     "core": true,
+     "id": "cses:1144",
+     "name": "Salary Queries",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1144"
+    },
+    {
+     "variation": "Inversions",
+     "sign": "How many swaps of neighbours; parity of a permutation",
+     "core": true,
+     "id": "cf:911D",
+     "name": "Inversion Counting",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/911/D"
+    },
+    {
+     "variation": "Pairs i < j with a condition on prefix sums",
+     "sign": "\"How many subarrays have a sum below t?\"",
+     "core": true,
+     "id": "cf:1042D",
+     "name": "Petya and Array",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1042/D"
+    },
+    {
+     "variation": "Triples through the middle",
+     "sign": "Count smaller ones on the left times on the right",
+     "core": true,
+     "id": "cf:61E",
+     "name": "Enemy is weak",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/61/E"
+    },
+    {
+     "variation": "Compare counts from both sides",
+     "sign": "First compute a number per position, then count pairs",
+     "core": true,
+     "id": "cf:459D",
+     "name": "Pashmak and Parmida's problem",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/459/D"
+    },
+    {
+     "variation": "Sort queries by right end",
+     "sign": "Distinct values in a range",
+     "core": true,
+     "id": "cses:1734",
+     "name": "Distinct Values Queries",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1734"
+    },
+    {
+     "variation": "Closest equal pair",
+     "sign": "Only neighbouring equal values matter",
+     "core": true,
+     "id": "cf:522D",
+     "name": "Closest Equals",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/522/D"
+    },
+    {
+     "variation": "Cheapest rearrangement",
+     "sign": "Match the equal letters in order, then count inversions",
+     "core": false,
+     "id": "cf:1430E",
+     "name": "String Reversal",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1430/E"
+    },
+    {
+     "variation": "Mo's algorithm",
+     "sign": "Adding or removing one end is easy, merging isn't",
+     "core": false,
+     "id": "cf:220B",
+     "name": "Little Elephant and Array",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/220/B"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "ac:arc120_c",
+     "due": "2027-04-04",
+     "weeks": 3,
+     "name": "Swaps 2",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/arc120/tasks/arc120_c"
+    },
+    {
+     "id": "cf:961E",
+     "due": "2027-05-09",
+     "weeks": 8,
+     "name": "Tufurama",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/961/E"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Segment tree and lazy propagation",
+   "block": "B. Range and tree structures",
+   "start": "2027-03-15",
+   "end": "2027-03-28",
+   "why": "TCPC 2024 K and 2025 B; a base for what follows.",
+   "links": {
+    "USACO Guide": [
+     [
+      "More Applications of Segment Tree",
+      "https://usaco.guide/plat/segtree-ext"
+     ],
+     [
+      "Range Update Range Query",
+      "https://usaco.guide/plat/RURQ"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Segment Tree (Point Update Range Query)",
+      "https://youkn0wwho.academy/topic-list/segment_tree"
+     ],
+     [
+      "Segment Tree with Lazy Propagation",
+      "https://youkn0wwho.academy/topic-list/segment_tree_with_lazy_propagation"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "segment-tree",
+      "https://cp-algorithms.com/data_structures/segment_tree.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Minimum with updates",
+     "sign": "Plain use",
+     "core": true,
+     "id": "cses:1649",
+     "name": "Dynamic Range Minimum Queries",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1649"
+    },
+    {
+     "variation": "Nodes with prefix, suffix and best",
+     "sign": "Best subarray in a range, with updates",
+     "core": true,
+     "id": "cses:1190",
+     "name": "Subarray Sum Queries",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1190"
+    },
+    {
+     "variation": "Your own merge",
+     "sign": "Write down what two halves need to know about each other",
+     "core": true,
+     "id": "cf:380C",
+     "name": "Sereja and Brackets",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/380/C"
+    },
+    {
+     "variation": "Walk down the tree",
+     "sign": "\"First position with at least x\"",
+     "core": true,
+     "id": "cses:1143",
+     "name": "Hotel Queries",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1143"
+    },
+    {
+     "variation": "Lazy add and lazy set",
+     "sign": "Range updates and range questions",
+     "core": true,
+     "id": "cses:1735",
+     "name": "Range Updates and Sums",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1735"
+    },
+    {
+     "variation": "Updates that die out",
+     "sign": "Square root or number of divisors: each value changes only a few times",
+     "core": true,
+     "id": "cf:920F",
+     "name": "SUM and REPLACE",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/920/F"
+    },
+    {
+     "variation": "One tree per bit",
+     "sign": "Range XOR with range sum",
+     "core": true,
+     "id": "cf:242E",
+     "name": "XOR on Segment",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/242/E"
+    },
+    {
+     "variation": "Almost all divisible",
+     "sign": "Find whether at most one element breaks the rule",
+     "core": true,
+     "id": "cf:914D",
+     "name": "Bash and a Tough Math Puzzle",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/914/D"
+    },
+    {
+     "variation": "Build an array from range rules",
+     "sign": "Apply all rules, then check them",
+     "core": false,
+     "id": "cf:482B",
+     "name": "Interesting Array",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/482/B"
+    },
+    {
+     "variation": "Two lazy operations that mix",
+     "sign": "Multiply and add",
+     "core": false,
+     "id": "ac:practice2_k",
+     "name": "Range Affine Range Sum",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/practice2/tasks/practice2_k"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "ac:abc343_f",
+     "due": "2027-04-18",
+     "weeks": 3,
+     "name": "Second Largest Query",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc343/tasks/abc343_f"
+    },
+    {
+     "id": "cf:1555E",
+     "due": "2027-05-23",
+     "weeks": 8,
+     "name": "Boring Segments",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1555/E"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "LCA, binary lifting, Euler tour",
+   "block": "B. Range and tree structures",
+   "start": "2027-04-05",
+   "end": "2027-04-18",
+   "why": "TCPC 2025 D and 2026 L, and many hard ACPC tree problems.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Euler Tour Technique",
+      "https://usaco.guide/gold/tree-euler"
+     ],
+     [
+      "LCA with Euler Tour",
+      "https://usaco.guide/gold/lca-euler"
+     ],
+     [
+      "Binary Jumping",
+      "https://usaco.guide/plat/binary-jump"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Binary Lifting and LCA",
+      "https://youkn0wwho.academy/topic-list/binary_lifting_and_lca"
+     ],
+     [
+      "Euler Tour Technique",
+      "https://youkn0wwho.academy/topic-list/euler_tour_technique"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "lca",
+      "https://cp-algorithms.com/graph/lca.html"
+     ],
+     [
+      "lca-binary-lifting",
+      "https://cp-algorithms.com/graph/lca_binary_lifting.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Jump k steps up",
+     "sign": "Very many steps on a fixed \"next\"",
+     "core": true,
+     "id": "cses:1687",
+     "name": "Company Queries I",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1687"
+    },
+    {
+     "variation": "Distance between two vertices",
+     "sign": "depth(a) + depth(b) - 2 depth(lca)",
+     "core": true,
+     "id": "cses:1135",
+     "name": "Distance Queries",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1135"
+    },
+    {
+     "variation": "Shared part of two paths",
+     "sign": "Three vertices: combine the three distances",
+     "core": true,
+     "id": "cf:832D",
+     "name": "Misha, Grisha and Underground",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/832/D"
+    },
+    {
+     "variation": "Is a vertex on the path?",
+     "sign": "Distances add up exactly",
+     "core": true,
+     "id": "cf:1702G2",
+     "name": "Passable Paths (hard version)",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1702/G2"
+    },
+    {
+     "variation": "All of these near one root path",
+     "sign": "Replace each vertex by its parent, then compare with the deepest",
+     "core": true,
+     "id": "cf:1328E",
+     "name": "Tree Queries",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1328/E"
+    },
+    {
+     "variation": "A subtree is an interval",
+     "sign": "Update or sum a whole subtree",
+     "core": true,
+     "id": "cses:1137",
+     "name": "Subtree Queries",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1137"
+    },
+    {
+     "variation": "Subtree with lazy colours",
+     "sign": "Few colours fit in one 64-bit mask",
+     "core": true,
+     "id": "cf:620E",
+     "name": "New Year Tree",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/620/E"
+    },
+    {
+     "variation": "Add along paths, read once at the end",
+     "sign": "+1 at both ends, -2 at the LCA",
+     "core": true,
+     "id": "cf:191C",
+     "name": "Fools and Roads",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/191/C"
+    },
+    {
+     "variation": "Largest edge on a path",
+     "sign": "\"The best spanning tree that contains this edge\"",
+     "core": false,
+     "id": "cf:609E",
+     "name": "Minimum spanning tree for each edge",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/609/E"
+    },
+    {
+     "variation": "Same depth inside a subtree",
+     "sign": "Binary search in a list per depth",
+     "core": false,
+     "id": "cf:208E",
+     "name": "Blood Cousins",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/208/E"
+    },
+    {
+     "variation": "Lifting on an array",
+     "sign": "\"Next useful position\" followed many times",
+     "core": false,
+     "id": "cf:1142B",
+     "name": "Lynyrd Skynyrd",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1142/B"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:343D",
+     "due": "2027-05-09",
+     "weeks": 3,
+     "name": "Water Tree",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/343/D"
+    },
+    {
+     "id": "cf:519E",
+     "due": "2027-06-13",
+     "weeks": 8,
+     "name": "A and B and Lecture Rooms",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/519/E"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Graph search",
+   "block": "C. Graphs, the gap between national contests and ACPC",
+   "start": "2027-04-19",
+   "end": "2027-04-25",
+   "why": "Among the most common ACPC topics.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Shortest Paths with Unweighted Edges",
+      "https://usaco.guide/gold/unweighted-shortest-paths"
+     ],
+     [
+      "Topological Sort",
+      "https://usaco.guide/gold/toposort"
+     ],
+     [
+      "Introduction to Functional Graphs",
+      "https://usaco.guide/silver/func-graphs"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "0/1 BFS",
+      "https://youkn0wwho.academy/topic-list/0_1_bfs"
+     ],
+     [
+      "Topological Sorting",
+      "https://youkn0wwho.academy/topic-list/topological_sorting"
+     ],
+     [
+      "Cycle Detection",
+      "https://youkn0wwho.academy/topic-list/cycle_detection"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "01-bfs",
+      "https://cp-algorithms.com/graph/01_bfs.html"
+     ],
+     [
+      "topological-sort",
+      "https://cp-algorithms.com/graph/topological-sort.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Many starts at once",
+     "sign": "\"Distance to the nearest one of these\"",
+     "core": true,
+     "id": "cf:1272E",
+     "name": "Nearest Opposite Parity",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1272/E"
+    },
+    {
+     "variation": "0-1 BFS",
+     "sign": "Moves cost 0 or 1",
+     "core": true,
+     "id": "cf:1063B",
+     "name": "Labyrinth",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1063/B"
+    },
+    {
+     "variation": "Extra state in the vertex",
+     "sign": "A switch or a key changes what you can do: (vertex, state)",
+     "core": true,
+     "id": "ac:abc277_e",
+     "name": "Crystal Switches",
+     "rating": null,
+     "level": "easy",
+     "url": "https://atcoder.jp/contests/abc277/tasks/abc277_e"
+    },
+    {
+     "variation": "DP in topological order",
+     "sign": "Longest or best path without cycles",
+     "core": true,
+     "id": "cf:919D",
+     "name": "Substring",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/919/D"
+    },
+    {
+     "variation": "Direct edges along an order",
+     "sign": "\"Make it acyclic\"",
+     "core": true,
+     "id": "cf:1385E",
+     "name": "Directing Edges",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1385/E"
+    },
+    {
+     "variation": "One cycle with trees on it",
+     "sign": "n vertices and n edges",
+     "core": true,
+     "id": "cf:1454E",
+     "name": "Number of Simple Paths",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1454/E"
+    },
+    {
+     "variation": "Everyone has one next",
+     "sign": "Functional graph: tails and cycles",
+     "core": true,
+     "id": "cses:1751",
+     "name": "Planets Cycles",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1751"
+    },
+    {
+     "variation": "Two colours",
+     "sign": "Odd cycles make it impossible; multiply over components",
+     "core": false,
+     "id": "cf:1093D",
+     "name": "Beautiful Graph",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1093/D"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1651D",
+     "due": "2027-05-16",
+     "weeks": 3,
+     "name": "Nearest Excluded Points",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1651/D"
+    },
+    {
+     "id": "cf:510C",
+     "due": "2027-06-20",
+     "weeks": 8,
+     "name": "Fox And Names",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/510/C"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Shortest paths and spanning trees",
+   "block": "C. Graphs, the gap between national contests and ACPC",
+   "start": "2027-04-26",
+   "end": "2027-05-02",
+   "why": "Standard tools, quick to learn.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Shortest Paths with Non-Negative Edge Weights",
+      "https://usaco.guide/gold/shortest-paths"
+     ],
+     [
+      "Minimum Spanning Trees",
+      "https://usaco.guide/gold/mst"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Dijkstra's Algorithm",
+      "https://youkn0wwho.academy/topic-list/dijkstras_algorithm"
+     ],
+     [
+      "Floyd Warshall",
+      "https://youkn0wwho.academy/topic-list/floyd_warshall"
+     ],
+     [
+      "Minimum Spanning Tree (MST) - Prim's and Kruskal's",
+      "https://youkn0wwho.academy/topic-list/mst"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "dijkstra",
+      "https://cp-algorithms.com/graph/dijkstra.html"
+     ],
+     [
+      "mst-kruskal",
+      "https://cp-algorithms.com/graph/mst_kruskal.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Dijkstra with a coupon",
+     "sign": "One special move, used at most once",
+     "core": true,
+     "id": "cses:1195",
+     "name": "Flight Discount",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1195"
+    },
+    {
+     "variation": "Dijkstra with the thing you carry",
+     "sign": "The cost of an edge depends on an earlier choice",
+     "core": true,
+     "id": "cf:1915G",
+     "name": "Bicycles",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1915/G"
+    },
+    {
+     "variation": "Floyd, adding vertices one by one",
+     "sign": "Vertices are deleted: go backwards",
+     "core": true,
+     "id": "cf:295B",
+     "name": "Greg and Graph",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/295/B"
+    },
+    {
+     "variation": "One new edge",
+     "sign": "Every distance improves only through it",
+     "core": true,
+     "id": "cf:25C",
+     "name": "Roads in Berland",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/25/C"
+    },
+    {
+     "variation": "Which edges are needed?",
+     "sign": "An edge can go if another way is no longer",
+     "core": true,
+     "id": "ac:abc243_e",
+     "name": "Edge Deletion",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc243/tasks/abc243_e"
+    },
+    {
+     "variation": "Spanning tree with too many edges",
+     "sign": "The edges come from a rule: take the cheap ones first",
+     "core": true,
+     "id": "cf:1513D",
+     "name": "GCD and MST",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1513/D"
+    },
+    {
+     "variation": "Spanning tree bit by bit",
+     "sign": "Minimise an OR",
+     "core": false,
+     "id": "cf:1624G",
+     "name": "MinOr Tree",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1624/G"
+    },
+    {
+     "variation": "Counting shortest paths",
+     "sign": "Remove extra edges that aren't needed",
+     "core": false,
+     "id": "cf:449B",
+     "name": "Jzzhu and Cities",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/449/B"
+    },
+    {
+     "variation": "Dijkstra over sets",
+     "sign": "At most about 10 symptoms or switches",
+     "core": false,
+     "id": "cf:1846G",
+     "name": "Rudolf and CodeVid-23",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1846/G"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:2014E",
+     "due": "2027-05-23",
+     "weeks": 3,
+     "name": "Rendez-vous de Marian et Robin",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/2014/E"
+    },
+    {
+     "id": "cf:1857G",
+     "due": "2027-06-27",
+     "weeks": 8,
+     "name": "Counting Graphs",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1857/G"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Bridges, components, 2-SAT",
+   "block": "C. Graphs, the gap between national contests and ACPC",
+   "start": "2027-05-03",
+   "end": "2027-05-16",
+   "why": "ACPC 2026 I and H; ACPC keeps coming back to it.",
+   "links": {
+    "USACO Guide": [
+     [
+      "BCCs and 2CCs",
+      "https://usaco.guide/adv/BCC-2CC"
+     ],
+     [
+      "Strongly Connected Components",
+      "https://usaco.guide/adv/SCC"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Articulation Bridges and Bridge Tree",
+      "https://youkn0wwho.academy/topic-list/articulation_bridges_and_bridge_tree"
+     ],
+     [
+      "Articulation Points and Block Cut Tree",
+      "https://youkn0wwho.academy/topic-list/articulation_points"
+     ],
+     [
+      "Strongly Connected Components (SCC)",
+      "https://youkn0wwho.academy/topic-list/scc"
+     ],
+     [
+      "2-SAT",
+      "https://youkn0wwho.academy/topic-list/2_sat"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "bridge-searching",
+      "https://cp-algorithms.com/graph/bridge-searching.html"
+     ],
+     [
+      "cutpoints",
+      "https://cp-algorithms.com/graph/cutpoints.html"
+     ],
+     [
+      "strongly-connected-components",
+      "https://cp-algorithms.com/graph/strongly-connected-components.html"
+     ],
+     [
+      "2-sat",
+      "https://cp-algorithms.com/graph/2SAT.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Bridges",
+     "sign": "\"Which road can't be lost?\"",
+     "core": true,
+     "id": "cses:2076",
+     "name": "Necessary Roads",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2076"
+    },
+    {
+     "variation": "Articulation points",
+     "sign": "\"Which city can't be lost?\"",
+     "core": true,
+     "id": "cses:2077",
+     "name": "Necessary Cities",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2077"
+    },
+    {
+     "variation": "Pairs separated by a bridge",
+     "sign": "Subtree size times the rest",
+     "core": true,
+     "id": "cf:1986F",
+     "name": "Non-academic Problem",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1986/F"
+    },
+    {
+     "variation": "Bridge tree",
+     "sign": "Shrink the parts without bridges, then it's a tree problem",
+     "core": true,
+     "id": "cf:1000E",
+     "name": "We Need More Bosses",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1000/E"
+    },
+    {
+     "variation": "Strongly connected components",
+     "sign": "One choice per group that can reach each other",
+     "core": true,
+     "id": "cf:427C",
+     "name": "Checkposts",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/427/C"
+    },
+    {
+     "variation": "DP on the condensed graph",
+     "sign": "Collect values while walking freely",
+     "core": true,
+     "id": "cses:1686",
+     "name": "Coin Collector",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1686"
+    },
+    {
+     "variation": "Count sources and sinks",
+     "sign": "\"Fewest new edges so that everything is reachable\"",
+     "core": true,
+     "id": "cf:999E",
+     "name": "Reachability from the Capital",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/999/E"
+    },
+    {
+     "variation": "2-SAT",
+     "sign": "Two options each, with rules about pairs",
+     "core": true,
+     "id": "cses:1684",
+     "name": "Giant Pizza",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1684"
+    },
+    {
+     "variation": "Direct all edges",
+     "sign": "Possible without bridges",
+     "core": false,
+     "id": "cses:2177",
+     "name": "Strongly Connected Edges",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2177"
+    },
+    {
+     "variation": "Use every edge once",
+     "sign": "Euler circuit: even degrees",
+     "core": false,
+     "id": "cses:1691",
+     "name": "Mail Delivery",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1691"
+    },
+    {
+     "variation": "Values that shrink inside a component",
+     "sign": "Walk around until nothing is left",
+     "core": false,
+     "id": "cf:894E",
+     "name": "Ralph and Mushrooms",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/894/E"
+    }
+   ],
+   "tasks": [
+    "Solve ACPC 2026 I, once the core problems are done"
+   ],
+   "returns": [
+    {
+     "id": "cf:2132F",
+     "due": "2027-06-06",
+     "weeks": 3,
+     "name": "Rada and the Chamomile Valley",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/2132/F"
+    },
+    {
+     "id": "ac:abc357_e",
+     "due": "2027-07-11",
+     "weeks": 8,
+     "name": "Reachability in Functional Graph",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc357/tasks/abc357_e"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Greedy with proof",
+   "block": "D. Ideas and proofs",
+   "start": "2027-05-24",
+   "end": "2027-06-06",
+   "why": "Write the proof or a brute force each time.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Greedy Algorithms with Sorting",
+      "https://usaco.guide/silver/greedy-sorting"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Exchange Arguments",
+      "https://youkn0wwho.academy/topic-list/exchange_arguments"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Swap two neighbours",
+     "sign": "The order matters: compare ab with ba",
+     "core": true,
+     "id": "cf:632C",
+     "name": "The Smallest String Concatenation",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/632/C"
+    },
+    {
+     "variation": "Fix the order, then DP",
+     "sign": "After sorting by one key, only the choice is left",
+     "core": true,
+     "id": "ac:dp_x",
+     "name": "Tower",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_x"
+    },
+    {
+     "variation": "Intervals with several helpers",
+     "sign": "Earliest end first, latest free helper",
+     "core": true,
+     "id": "cses:1632",
+     "name": "Movie Festival II",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1632"
+    },
+    {
+     "variation": "Order doesn't change the total",
+     "sign": "Show which part is constant",
+     "core": true,
+     "id": "cses:1630",
+     "name": "Tasks and Deadlines",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1630"
+    },
+    {
+     "variation": "Take it, regret it later",
+     "sign": "Heap: throw out the worst choice so far",
+     "core": true,
+     "id": "cf:1526C2",
+     "name": "Potions (Hard Version)",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/1526/C2"
+    },
+    {
+     "variation": "Buy early, use late",
+     "sign": "Heap with the same idea over time",
+     "core": true,
+     "id": "cf:1974G",
+     "name": "Money Buys Less Happiness Now ",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1974/G"
+    },
+    {
+     "variation": "Work outwards from the middle",
+     "sign": "The condition compares with every prefix",
+     "core": true,
+     "id": "cf:1779C",
+     "name": "Least Prefix Sum",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/1779/C"
+    },
+    {
+     "variation": "Win the cheapest first",
+     "sign": "Then check one special opponent",
+     "core": true,
+     "id": "cf:1783C",
+     "name": "Yet Another Tournament",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1783/C"
+    },
+    {
+     "variation": "Split into gains and losses",
+     "sign": "Gains by need, losses by what they leave",
+     "core": false,
+     "id": "cf:1203F1",
+     "name": "Complete the Projects (easy version)",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1203/F1"
+    },
+    {
+     "variation": "Two plans, take the better one",
+     "sign": "Match weak with weak, or strong with strong",
+     "core": false,
+     "id": "cf:321B",
+     "name": "Ciel and Duel",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/321/B"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1661C",
+     "due": "2027-06-27",
+     "weeks": 3,
+     "name": "Water the Trees",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1661/C"
+    },
+    {
+     "id": "ac:abc366_f",
+     "due": "2027-08-01",
+     "weeks": 8,
+     "name": "Maximum Composition",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc366/tasks/abc366_f"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Constructive and interactive",
+   "block": "D. Ideas and proofs",
+   "start": "2027-06-07",
+   "end": "2027-06-13",
+   "why": "ACPC 2025 C was interactive.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Interactive and Communication Problems",
+      "https://usaco.guide/adv/interactive"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Basic Constructive Algorithms",
+      "https://youkn0wwho.academy/topic-list/constructive_algorithms"
+     ],
+     [
+      "Invariants and Monovariants",
+      "https://youkn0wwho.academy/topic-list/invariants_and_monovariants"
+     ],
+     [
+      "Interactive Problems",
+      "https://youkn0wwho.academy/topic-list/interactive_problems"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Build a move that changes one thing",
+     "sign": "Any target within 2n or 3n moves",
+     "core": true,
+     "id": "cf:1381A2",
+     "name": "Prefix Flip (Hard Version)",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1381/A2"
+    },
+    {
+     "variation": "What never changes?",
+     "sign": "Parity of inversions, or sums of some positions",
+     "core": true,
+     "id": "cf:1983D",
+     "name": "Swap Dilemma",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1983/D"
+    },
+    {
+     "variation": "Interactive binary search",
+     "sign": "One bit of information per question",
+     "core": true,
+     "id": "cf:1486C1",
+     "name": "Guessing the Greatest (easy version)",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/1486/C1"
+    },
+    {
+     "variation": "Two questions, one sure value",
+     "sign": "Compare both answers",
+     "core": true,
+     "id": "cf:1407C",
+     "name": "Chocolate Bunny",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/1407/C"
+    },
+    {
+     "variation": "Rebuild a tree from distances",
+     "sign": "Ask only from the smaller side",
+     "core": true,
+     "id": "cf:1534D",
+     "name": "Lost Tree",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1534/D"
+    },
+    {
+     "variation": "Use the answer to choose the next question",
+     "sign": "Count ones after subtracting",
+     "core": true,
+     "id": "cf:1780D",
+     "name": "Bit Guessing Game",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1780/D"
+    },
+    {
+     "variation": "AND and OR give the sum",
+     "sign": "Three sums give three values",
+     "core": false,
+     "id": "cf:1556D",
+     "name": "Take a Guess",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1556/D"
+    },
+    {
+     "variation": "Keep half the bits fixed",
+     "sign": "Two questions of fixed size",
+     "core": false,
+     "id": "cf:1207E",
+     "name": "XOR Guessing",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1207/E"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1621C",
+     "due": "2027-07-04",
+     "weeks": 3,
+     "name": "Hidden Permutations",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1621/C"
+    },
+    {
+     "id": "ac:abc178_f",
+     "due": "2027-08-08",
+     "weeks": 8,
+     "name": "Contrast",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc178/tasks/abc178_f"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Combinations and contributions",
+   "block": "E. Counting",
+   "start": "2027-07-12",
+   "end": "2027-07-18",
+   "why": "ACPC 2025 G; the base for all counting.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Modular Arithmetic",
+      "https://usaco.guide/gold/modular"
+     ],
+     [
+      "Combinatorics",
+      "https://usaco.guide/gold/combo"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Permutations, Combinations and Basic Counting Problems",
+      "https://youkn0wwho.academy/topic-list/permutations_and_combinations"
+     ],
+     [
+      "Stars and Bars",
+      "https://youkn0wwho.academy/topic-list/stars_and_bars"
+     ],
+     [
+      "Contribution Technique",
+      "https://youkn0wwho.academy/topic-list/contribution_technique"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "binomial-coefficients",
+      "https://cp-algorithms.com/combinatorics/binomial-coefficients.html"
+     ],
+     [
+      "stars-and-bars",
+      "https://cp-algorithms.com/combinatorics/stars_and_bars.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Binomials modulo a prime",
+     "sign": "Factorials and inverse factorials",
+     "core": true,
+     "id": "cses:1079",
+     "name": "Binomial Coefficients",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1079"
+    },
+    {
+     "variation": "Stars and bars",
+     "sign": "Split n equal things among k people",
+     "core": true,
+     "id": "cses:1716",
+     "name": "Distributing Apples",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1716"
+    },
+    {
+     "variation": "Contribution of each element",
+     "sign": "Sum over all subarrays: in how many is it the maximum?",
+     "core": true,
+     "id": "cf:817D",
+     "name": "Imbalanced Array",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/817/D"
+    },
+    {
+     "variation": "Each prime's exponents separately",
+     "sign": "Number of ways to write M as a product",
+     "core": true,
+     "id": "ac:abc110_d",
+     "name": "Factorization",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc110/tasks/abc110_d"
+    },
+    {
+     "variation": "Increasing sequences",
+     "sign": "Same as choosing a multiset",
+     "core": true,
+     "id": "cf:57C",
+     "name": "Array",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/57/C"
+    },
+    {
+     "variation": "How many of each kind",
+     "sign": "Fix the count, check it, then choose places",
+     "core": true,
+     "id": "cf:300C",
+     "name": "Beautiful Numbers",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/300/C"
+    },
+    {
+     "variation": "Count per level",
+     "sign": "Every assignment is a random one",
+     "core": false,
+     "id": "cf:1777D",
+     "name": "Score of a Tree",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1777/D"
+    },
+    {
+     "variation": "Paths through Pascal's triangle",
+     "sign": "Sums along a row or diagonal",
+     "core": false,
+     "id": "cf:1696E",
+     "name": "Placing Jinas",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1696/E"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1931G",
+     "due": "2027-08-08",
+     "weeks": 3,
+     "name": "One-Dimensional Puzzle",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1931/G"
+    },
+    {
+     "id": "ac:abc156_e",
+     "due": "2027-09-12",
+     "weeks": 8,
+     "name": "Roaming",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc156/tasks/abc156_e"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Inclusion-exclusion, Catalan, derangements",
+   "block": "E. Counting",
+   "start": "2027-07-19",
+   "end": "2027-08-01",
+   "why": "Modular counting scares teams off, so it wins places.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Inclusion-Exclusion Principle",
+      "https://usaco.guide/plat/PIE"
+     ],
+     [
+      "Catalan Numbers",
+      "https://usaco.guide/adv/catalan"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Principle of Inclusion and Exclusion (PIE)",
+      "https://youkn0wwho.academy/topic-list/principle_of_inclusion_and_exclusion"
+     ],
+     [
+      "Catalan Numbers",
+      "https://youkn0wwho.academy/topic-list/catalan_numbers"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "inclusion-exclusion",
+      "https://cp-algorithms.com/combinatorics/inclusion-exclusion.html"
+     ],
+     [
+      "catalan-numbers",
+      "https://cp-algorithms.com/combinatorics/catalan-numbers.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Multiples of some primes",
+     "sign": "Add single ones, subtract pairs",
+     "core": true,
+     "id": "cses:2185",
+     "name": "Prime Multiples",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2185"
+    },
+    {
+     "variation": "Numbers sharing a factor",
+     "sign": "Subsets of the primes of one number",
+     "core": true,
+     "id": "cf:1750D",
+     "name": "Count GCD",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1750/D"
+    },
+    {
+     "variation": "gcd exactly g",
+     "sign": "From large g to small, subtract the multiples",
+     "core": true,
+     "id": "cf:803F",
+     "name": "Coprime Subsequences",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/803/F"
+    },
+    {
+     "variation": "Nobody gets their own",
+     "sign": "Derangements",
+     "core": true,
+     "id": "cses:1717",
+     "name": "Christmas Party",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1717"
+    },
+    {
+     "variation": "Grid paths around holes",
+     "sign": "Subtract by the first hole you touch",
+     "core": true,
+     "id": "ac:dp_y",
+     "name": "Grid 2",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_y"
+    },
+    {
+     "variation": "Never below zero",
+     "sign": "Reflection; Catalan numbers",
+     "core": true,
+     "id": "ac:abc205_e",
+     "name": "White and Black Balls",
+     "rating": null,
+     "level": "hard",
+     "url": "https://atcoder.jp/contests/abc205/tasks/abc205_e"
+    },
+    {
+     "variation": "Exactly k of n conditions",
+     "sign": "Weights with binomials",
+     "core": true,
+     "id": "ac:abc423_f",
+     "name": "Loud Cicada",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc423/tasks/abc423_f"
+    },
+    {
+     "variation": "Count tree shapes",
+     "sign": "DP over the size of the left part",
+     "core": true,
+     "id": "cf:9D",
+     "name": "How many trees?",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/9/D"
+    },
+    {
+     "variation": "Almost sorted permutations",
+     "sign": "Choose who moves, then derange them",
+     "core": false,
+     "id": "cf:888D",
+     "name": "Almost Identity Permutations",
+     "rating": 1600,
+     "url": "https://codeforces.com/problemset/problem/888/D"
+    },
+    {
+     "variation": "Equal up to rotation",
+     "sign": "Burnside: average over the rotations",
+     "core": false,
+     "id": "cses:2209",
+     "name": "Counting Necklaces",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2209"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:2037G",
+     "due": "2027-08-22",
+     "weeks": 3,
+     "name": "Natlan Exploring",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/2037/G"
+    },
+    {
+     "id": "ac:abc246_f",
+     "due": "2027-09-26",
+     "weeks": 8,
+     "name": "typewriter",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc246/tasks/abc246_f"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Probability and expected value",
+   "block": "E. Counting",
+   "start": "2027-08-02",
+   "end": "2027-08-15",
+   "why": "Nearly always linearity: one element or pair at a time.",
+   "links": {
+    "YouKn0wWho": [
+     [
+      "Probabilities and Expected Values",
+      "https://youkn0wwho.academy/topic-list/probabilities_and_expected_values"
+     ],
+     [
+      "Expected Value Powers Technique",
+      "https://youkn0wwho.academy/topic-list/expected_value_powers_technique"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "One indicator at a time",
+     "sign": "\"Expected number of pairs or events\"",
+     "core": true,
+     "id": "cses:1728",
+     "name": "Inversion Probability",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1728"
+    },
+    {
+     "variation": "Neighbours only",
+     "sign": "Each event depends on two neighbours",
+     "core": true,
+     "id": "cf:621C",
+     "name": "Wet Shark and Flowers",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/621/C"
+    },
+    {
+     "variation": "Expected maximum",
+     "sign": "Sum of P(max >= k)",
+     "core": true,
+     "id": "cses:1727",
+     "name": "Candy Lottery",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1727"
+    },
+    {
+     "variation": "Waiting for the first success",
+     "sign": "1/p tries on average",
+     "core": true,
+     "id": "ac:abc194_d",
+     "name": "Journey",
+     "rating": null,
+     "level": "easy",
+     "url": "https://atcoder.jp/contests/abc194/tasks/abc194_d"
+    },
+    {
+     "variation": "The state may not change",
+     "sign": "Move E(state) to one side",
+     "core": true,
+     "id": "ac:dp_j",
+     "name": "Sushi",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_j"
+    },
+    {
+     "variation": "DP over counts",
+     "sign": "Who is left: (a, b) or (a, b, c)",
+     "core": true,
+     "id": "cf:148D",
+     "name": "Bag of mice",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/148/D"
+    },
+    {
+     "variation": "Squares and higher powers",
+     "sign": "Keep E(L) and E(L^2) together",
+     "core": true,
+     "id": "cf:235B",
+     "name": "Let's Play Osu!",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/235/B"
+    },
+    {
+     "variation": "Sets of survivors",
+     "sign": "At most 18 or so",
+     "core": true,
+     "id": "cf:16E",
+     "name": "Fish",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/16/E"
+    },
+    {
+     "variation": "XOR states",
+     "sign": "Values are small: DP over all of them",
+     "core": false,
+     "id": "cf:2020E",
+     "name": "Expected Power",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/2020/E"
+    },
+    {
+     "variation": "Capacity can go negative",
+     "sign": "Shift the index; clip what doesn't matter",
+     "core": false,
+     "id": "cf:167B",
+     "name": "Wizards and Huge Prize",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/167/B"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1612E",
+     "due": "2027-09-05",
+     "weeks": 3,
+     "name": "Messages",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/1612/E"
+    },
+    {
+     "id": "cf:1525E",
+     "due": "2027-10-10",
+     "weeks": 8,
+     "name": "Assimilation IV",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1525/E"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Knapsack, LIS and linear DP",
+   "block": "F. Dynamic programming and strings",
+   "start": "2027-08-16",
+   "end": "2027-08-29",
+   "why": "ACPC 2025 M.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Knapsack DP",
+      "https://usaco.guide/gold/knapsack"
+     ],
+     [
+      "Longest Increasing Subsequence",
+      "https://usaco.guide/gold/lis"
+     ],
+     [
+      "Bitsets",
+      "https://usaco.guide/plat/bitsets"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Knapsack and Basic Dynamic Programming",
+      "https://youkn0wwho.academy/topic-list/knapsack"
+     ],
+     [
+      "Knapsack and Subset Sum Optimizations",
+      "https://youkn0wwho.academy/topic-list/subset_sum_in_sqrt"
+     ],
+     [
+      "Longest Increasing Subsequence (LIS)",
+      "https://youkn0wwho.academy/topic-list/lis"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "knapsack",
+      "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+     ],
+     [
+      "longest-increasing-subsequence",
+      "https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Each item once",
+     "sign": "Go through the capacity downwards",
+     "core": true,
+     "id": "cses:1158",
+     "name": "Book Shop",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1158"
+    },
+    {
+     "variation": "Items again and again, order ignored",
+     "sign": "Loop over items outside",
+     "core": true,
+     "id": "cses:1636",
+     "name": "Coin Combinations II",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1636"
+    },
+    {
+     "variation": "Huge capacity, small values",
+     "sign": "Swap the two: least weight per value",
+     "core": true,
+     "id": "ac:dp_e",
+     "name": "Knapsack 2",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_e"
+    },
+    {
+     "variation": "Speed up with prefix sums",
+     "sign": "Each state sums over a range",
+     "core": true,
+     "id": "ac:dp_m",
+     "name": "Candies",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_m"
+    },
+    {
+     "variation": "LIS in n log n",
+     "sign": "Longest chain in one order",
+     "core": true,
+     "id": "cses:1145",
+     "name": "Increasing Subsequence",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1145"
+    },
+    {
+     "variation": "Sort, then knapsack",
+     "sign": "Only the largest chosen item matters",
+     "core": true,
+     "id": "cf:1954D",
+     "name": "Colored Balls",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1954/D"
+    },
+    {
+     "variation": "Expand the square",
+     "sign": "The total is fixed, so only one sum is free",
+     "core": true,
+     "id": "cf:1637D",
+     "name": "Yet Another Minimization Problem",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1637/D"
+    },
+    {
+     "variation": "Follow values, not positions",
+     "sign": "dp[value] from dp[value - 1]",
+     "core": true,
+     "id": "cf:977F",
+     "name": "Consecutive Subsequence",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/977/F"
+    },
+    {
+     "variation": "Reachable pairs of sums",
+     "sign": "Second dimension for the subset's sum",
+     "core": false,
+     "id": "cf:687C",
+     "name": "The Values You Can Make",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/687/C"
+    },
+    {
+     "variation": "Zeros at the end",
+     "sign": "Count twos for each number of fives",
+     "core": false,
+     "id": "cf:837D",
+     "name": "Round Subset",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/837/D"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:148E",
+     "due": "2027-09-19",
+     "weeks": 3,
+     "name": "Porcelain",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/148/E"
+    },
+    {
+     "id": "cf:1989D",
+     "due": "2027-10-24",
+     "weeks": 8,
+     "name": "Smithing Skill",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1989/D"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Bitmask DP and digit DP",
+   "block": "F. Dynamic programming and strings",
+   "start": "2027-08-30",
+   "end": "2027-09-12",
+   "why": "ACPC 2026 N and F.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Bitmask DP",
+      "https://usaco.guide/gold/dp-bitmasks"
+     ],
+     [
+      "Digit DP",
+      "https://usaco.guide/gold/digit-dp"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Bitmask DP",
+      "https://youkn0wwho.academy/topic-list/bitmask_dp"
+     ],
+     [
+      "Digit DP",
+      "https://youkn0wwho.academy/topic-list/digit_dp"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Order of a small set",
+     "sign": "dp[set][last]",
+     "core": true,
+     "id": "cf:580D",
+     "name": "Kefa and Dishes",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/580/D"
+    },
+    {
+     "variation": "Match people one by one",
+     "sign": "The size of the set says whose turn it is",
+     "core": true,
+     "id": "ac:dp_o",
+     "name": "Matching",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_o"
+    },
+    {
+     "variation": "Best pair as the value",
+     "sign": "(rides, weight of the last one)",
+     "core": true,
+     "id": "cses:1653",
+     "name": "Elevator Rides",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1653"
+    },
+    {
+     "variation": "Split into groups",
+     "sign": "Subsets of subsets: 3^n",
+     "core": true,
+     "id": "ac:dp_u",
+     "name": "Grouping",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_u"
+    },
+    {
+     "variation": "Always serve the first one left",
+     "sign": "Removes useless orders",
+     "core": true,
+     "id": "cf:8C",
+     "name": "Looking for Order",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/8/C"
+    },
+    {
+     "variation": "Digits under a limit",
+     "sign": "(position, still equal to the limit?, property)",
+     "core": true,
+     "id": "ac:dp_s",
+     "name": "Digit Sum",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_s"
+    },
+    {
+     "variation": "No two equal neighbours",
+     "sign": "Leading zeros need their own state",
+     "core": true,
+     "id": "cses:2220",
+     "name": "Counting Numbers",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2220"
+    },
+    {
+     "variation": "Divisible by its own digit sum",
+     "sign": "Fix the sum first",
+     "core": true,
+     "id": "ac:abc336_e",
+     "name": "Digit Sum Divisible",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc336/tasks/abc336_e"
+    },
+    {
+     "variation": "Few digits that matter",
+     "sign": "List them all, then search",
+     "core": false,
+     "id": "cf:1036C",
+     "name": "Classy Numbers",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1036/C"
+    },
+    {
+     "variation": "Sums over subsets",
+     "sign": "\"For every mask, all its submasks\"",
+     "core": false,
+     "id": "cses:1654",
+     "name": "SOS Bit Problem",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1654"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1950G",
+     "due": "2027-10-03",
+     "weeks": 3,
+     "name": "Shuffling Songs",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1950/G"
+    },
+    {
+     "id": "cf:509C",
+     "due": "2027-11-07",
+     "weeks": 8,
+     "name": "Sums of Digits",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/509/C"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "title": "String matching",
+   "block": "F. Dynamic programming and strings",
+   "start": "2027-09-13",
+   "end": "2027-09-26",
+   "why": "ACPC 2025 A used KMP inside a DP.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Hashing",
+      "https://usaco.guide/gold/hashing"
+     ],
+     [
+      "String Searching",
+      "https://usaco.guide/adv/string-search"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "String Hashing",
+      "https://youkn0wwho.academy/topic-list/string_hashing"
+     ],
+     [
+      "Knuth Morris Pratt (KMP) and Prefix Automaton",
+      "https://youkn0wwho.academy/topic-list/kmp"
+     ],
+     [
+      "Z Algorithm",
+      "https://youkn0wwho.academy/topic-list/z_algorithm"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "string-hashing",
+      "https://cp-algorithms.com/string/string-hashing.html"
+     ],
+     [
+      "prefix-function",
+      "https://cp-algorithms.com/string/prefix-function.html"
+     ],
+     [
+      "z-function",
+      "https://cp-algorithms.com/string/z-function.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Find a pattern",
+     "sign": "KMP or Z, plain",
+     "core": true,
+     "id": "cses:1753",
+     "name": "String Matching",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1753"
+    },
+    {
+     "variation": "Borders and periods",
+     "sign": "Follow the prefix function back",
+     "core": true,
+     "id": "cses:1733",
+     "name": "Finding Periods",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1733"
+    },
+    {
+     "variation": "Count every border",
+     "sign": "How often does each prefix occur?",
+     "core": true,
+     "id": "cf:432D",
+     "name": "Prefixes and Suffixes",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/432/D"
+    },
+    {
+     "variation": "Match up to a constant",
+     "sign": "Compare differences or ratios",
+     "core": true,
+     "id": "cf:471D",
+     "name": "MUH and Cube Walls",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/471/D"
+    },
+    {
+     "variation": "Prefix, suffix and somewhere inside",
+     "sign": "Z or KMP, second longest border",
+     "core": true,
+     "id": "cf:126B",
+     "name": "Password",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/126/B"
+    },
+    {
+     "variation": "Overlapping copies must agree",
+     "sign": "Check with borders, count free places",
+     "core": true,
+     "id": "cf:535D",
+     "name": "Tavas and Malekas",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/535/D"
+    },
+    {
+     "variation": "KMP states inside a DP",
+     "sign": "\"Strings that contain or avoid p\"",
+     "core": true,
+     "id": "cses:1112",
+     "name": "Required Substring",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1112"
+    },
+    {
+     "variation": "Hash big things",
+     "sign": "Compare modulo large primes",
+     "core": true,
+     "id": "ac:abc339_f",
+     "name": "Product Equality",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc339/tasks/abc339_f"
+    },
+    {
+     "variation": "Longest palindrome",
+     "sign": "Manacher, or hash with binary search",
+     "core": true,
+     "id": "cses:1111",
+     "name": "Longest Palindrome",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1111"
+    },
+    {
+     "variation": "Palindrome at both ends",
+     "sign": "Cut equal ends, then one palindrome",
+     "core": false,
+     "id": "cf:1326D2",
+     "name": "Prefix-Suffix Palindrome (Hard version)",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1326/D2"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:2010C2",
+     "due": "2027-10-17",
+     "weeks": 3,
+     "name": "Message Transmission Error (hard version)",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/2010/C2"
+    },
+    {
+     "id": "cf:835D",
+     "due": "2027-11-21",
+     "weeks": 8,
+     "name": "Palindromic characteristics",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/835/D"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Trie and Aho-Corasick",
+   "block": "G. Share with the team: skip what a teammate owns",
+   "start": "2027-09-27",
+   "end": "2027-10-03",
+   "why": "ACPC 2024 H.",
+   "links": {
+    "USACO Guide": [
+     [
+      "String Searching",
+      "https://usaco.guide/adv/string-search"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Trie on Strings and Bits",
+      "https://youkn0wwho.academy/topic-list/trie",
+      true
+     ],
+     [
+      "Aho Corasick",
+      "https://youkn0wwho.academy/topic-list/aho_corasick",
+      true
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "aho-corasick",
+      "https://cp-algorithms.com/string/aho_corasick.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Words inside a DP",
+     "sign": "Walk the trie from each position",
+     "core": true,
+     "id": "cses:1731",
+     "name": "Word Combinations",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1731"
+    },
+    {
+     "variation": "Largest XOR with a number",
+     "sign": "Trie of bits, always try the opposite",
+     "core": true,
+     "id": "cf:706D",
+     "name": "Vasiliy's Multiset",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/706/D"
+    },
+    {
+     "variation": "Count XOR below a limit",
+     "sign": "Walk along the limit, add whole branches",
+     "core": true,
+     "id": "cf:817E",
+     "name": "Choosing The Commander",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/817/E"
+    },
+    {
+     "variation": "Different substrings",
+     "sign": "Insert every start, count the nodes",
+     "core": true,
+     "id": "cf:271D",
+     "name": "Good Substrings",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/271/D"
+    },
+    {
+     "variation": "Many patterns at once",
+     "sign": "Aho-Corasick",
+     "core": true,
+     "id": "cses:2102",
+     "name": "Finding Patterns",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2102"
+    },
+    {
+     "variation": "Subarrays with a large XOR",
+     "sign": "Prefix XOR plus a trie",
+     "core": false,
+     "id": "cf:665E",
+     "name": "Beautiful Subarrays",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/665/E"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1792D",
+     "due": "2027-10-24",
+     "weeks": 3,
+     "name": "Fixed Prefix Permutations",
+     "rating": 1700,
+     "url": "https://codeforces.com/problemset/problem/1792/D"
+    },
+    {
+     "id": "cf:2093G",
+     "due": "2027-11-28",
+     "weeks": 8,
+     "name": "Shorten the Array",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/2093/G"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Matching, flows, assignment",
+   "block": "G. Share with the team: skip what a teammate owns",
+   "start": "2027-10-04",
+   "end": "2027-10-17",
+   "why": "Bipartite matching is in half of ACPC contests and almost no national one.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Maximum Flow",
+      "https://usaco.guide/adv/max-flow"
+     ],
+     [
+      "Minimum Cut",
+      "https://usaco.guide/adv/min-cut"
+     ],
+     [
+      "Minimum Cost Flow",
+      "https://usaco.guide/adv/min-cost-flow"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Bipartite Matching (HopCroft Karp Algorithm and Kuhn's Algorithm)",
+      "https://youkn0wwho.academy/topic-list/bipartite_matching"
+     ],
+     [
+      "Maximum Flow / Minimum Cut",
+      "https://youkn0wwho.academy/topic-list/max_flow"
+     ],
+     [
+      "Hungarian Algorithm / Bipartite Weighted Matching",
+      "https://youkn0wwho.academy/topic-list/hungarian_algorithm"
+     ],
+     [
+      "Min Cost Max Flow (MCMF)",
+      "https://youkn0wwho.academy/topic-list/min_cost_max_flow"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "kuhn-maximum-bipartite-matching",
+      "https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html"
+     ],
+     [
+      "dinic",
+      "https://cp-algorithms.com/graph/dinic.html"
+     ],
+     [
+      "hungarian-algorithm",
+      "https://cp-algorithms.com/graph/hungarian-algorithm.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Pairs from two sides",
+     "sign": "Bipartite matching",
+     "core": true,
+     "id": "cses:1696",
+     "name": "School Dance",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1696"
+    },
+    {
+     "variation": "Rows against columns",
+     "sign": "Each cell joins one row and one column: fewest lines to cover all",
+     "core": true,
+     "id": "cses:1709",
+     "name": "Coin Grid",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1709"
+    },
+    {
+     "variation": "Dominoes on a grid",
+     "sign": "Colour it like a chessboard",
+     "core": false,
+     "id": "ac:abc285_g",
+     "name": "Tatami",
+     "rating": null,
+     "level": "hard",
+     "url": "https://atcoder.jp/contests/abc285/tasks/abc285_g"
+    },
+    {
+     "variation": "Cheapest way to cut",
+     "sign": "Minimum cut equals maximum flow",
+     "core": true,
+     "id": "cses:1695",
+     "name": "Police Chase",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1695"
+    },
+    {
+     "variation": "Paths that share no edge",
+     "sign": "Capacity 1",
+     "core": true,
+     "id": "cses:1711",
+     "name": "Distinct Routes",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1711"
+    },
+    {
+     "variation": "Assign each one task",
+     "sign": "Hungarian, or flow with costs",
+     "core": true,
+     "id": "cses:2129",
+     "name": "Task Assignment",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2129"
+    },
+    {
+     "variation": "Pairs (odd, even)",
+     "sign": "The index parity gives two sides; one flow per prime",
+     "core": true,
+     "id": "cf:498C",
+     "name": "Array and Operations",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/498/C"
+    },
+    {
+     "variation": "Pay for a tool, earn from projects",
+     "sign": "Closure: minimum cut",
+     "core": false,
+     "id": "ac:abc326_g",
+     "name": "Unlock Achievement",
+     "rating": null,
+     "level": "hard",
+     "url": "https://atcoder.jp/contests/abc326/tasks/abc326_g"
+    },
+    {
+     "variation": "Letters with costs",
+     "sign": "Small flow with costs",
+     "core": false,
+     "id": "cf:237E",
+     "name": "Build String",
+     "rating": 2000,
+     "url": "https://codeforces.com/problemset/problem/237/E"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1423B",
+     "due": "2027-11-07",
+     "weeks": 3,
+     "name": "Valuable Paper",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/1423/B"
+    },
+    {
+     "id": "ac:abc274_g",
+     "due": "2027-11-29",
+     "weeks": 8,
+     "name": "Security Camera 3",
+     "rating": null,
+     "level": "hard",
+     "url": "https://atcoder.jp/contests/abc274/tasks/abc274_g"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Matrix exponentiation",
+   "block": "G. Share with the team: skip what a teammate owns",
+   "start": "2027-10-18",
+   "end": "2027-10-24",
+   "why": "ACPC 2024 F.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Matrix Exponentiation",
+      "https://usaco.guide/plat/matrix-expo"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Matrix Exponentiation",
+      "https://youkn0wwho.academy/topic-list/matrix_exponentiation"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "binary-exp",
+      "https://cp-algorithms.com/algebra/binary-exp.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Linear recurrence, huge n",
+     "sign": "Each term from a few before it",
+     "core": true,
+     "id": "cses:1096",
+     "name": "Throwing Dice",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1096"
+    },
+    {
+     "variation": "Paths with exactly k edges",
+     "sign": "Power of the adjacency matrix",
+     "core": true,
+     "id": "ac:dp_r",
+     "name": "Walk",
+     "rating": null,
+     "level": null,
+     "url": "https://atcoder.jp/contests/dp/tasks/dp_r"
+    },
+    {
+     "variation": "Shortest path with k edges",
+     "sign": "Same, with min and +",
+     "core": true,
+     "id": "cses:1724",
+     "name": "Graph Paths II",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1724"
+    },
+    {
+     "variation": "Which pairs may be neighbours",
+     "sign": "Build the matrix from the rule",
+     "core": true,
+     "id": "cf:691E",
+     "name": "Xor-sequences",
+     "rating": 1900,
+     "url": "https://codeforces.com/problemset/problem/691/E"
+    },
+    {
+     "variation": "Geometric sum without division",
+     "sign": "The modulus isn't prime",
+     "core": true,
+     "id": "ac:abc293_e",
+     "name": "Geometric Progression",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/abc293/tasks/abc293_e"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:821E",
+     "due": "2027-11-14",
+     "weeks": 3,
+     "name": "Okabe and El Psy Kongroo",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/821/E"
+    },
+    {
+     "id": "cf:1117D",
+     "due": "2027-11-29",
+     "weeks": 8,
+     "name": "Magic Gems",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1117/D"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Games: Nim and Grundy numbers",
+   "block": "G. Share with the team: skip what a teammate owns",
+   "start": "2027-10-25",
+   "end": "2027-10-31",
+   "why": "Cheap to learn, short to code.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Game Theory",
+      "https://usaco.guide/adv/game-theory"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Grundy Number and Basic Game Theory",
+      "https://youkn0wwho.academy/topic-list/grundy_number"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "sprague-grundy-nim",
+      "https://cp-algorithms.com/game_theory/sprague-grundy-nim.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Winning and losing positions",
+     "sign": "Small game: compute them all",
+     "core": true,
+     "id": "cses:1729",
+     "name": "Stick Game",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1729"
+    },
+    {
+     "variation": "Nim",
+     "sign": "Independent heaps: XOR",
+     "core": true,
+     "id": "cses:1730",
+     "name": "Nim Game I",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1730"
+    },
+    {
+     "variation": "At most k per move",
+     "sign": "Heap size modulo k + 1",
+     "core": true,
+     "id": "cses:1098",
+     "name": "Nim Game II",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/1098"
+    },
+    {
+     "variation": "Grundy numbers",
+     "sign": "Heaps that split, or odd rules",
+     "core": true,
+     "id": "cses:2207",
+     "name": "Grundy's Game",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2207"
+    },
+    {
+     "variation": "Find the pattern by brute force",
+     "sign": "Print the first 30 values",
+     "core": true,
+     "id": "cf:2004E",
+     "name": "Not a Nim Problem",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/2004/E"
+    },
+    {
+     "variation": "Each move only once per heap",
+     "sign": "State: heap and used moves",
+     "core": false,
+     "id": "cf:768E",
+     "name": "Game of Stones",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/768/E"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "cf:1396B",
+     "due": "2027-11-21",
+     "weeks": 3,
+     "name": "Stoned Game",
+     "rating": 1800,
+     "url": "https://codeforces.com/problemset/problem/1396/B"
+    },
+    {
+     "id": "ac:arc168_b",
+     "due": "2027-11-29",
+     "weeks": 8,
+     "name": "Arbitrary Nim",
+     "rating": null,
+     "level": "medium",
+     "url": "https://atcoder.jp/contests/arc168/tasks/arc168_b"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Geometry basics and convex hull",
+   "block": "G. Share with the team: skip what a teammate owns",
+   "start": "2027-11-01",
+   "end": "2027-11-07",
+   "why": "Absent in 2025-26, common before. One person should know it.",
+   "links": {
+    "USACO Guide": [
+     [
+      "Geometry Primitives",
+      "https://usaco.guide/plat/geo-pri"
+     ],
+     [
+      "Convex Hull",
+      "https://usaco.guide/plat/convex-hull"
+     ]
+    ],
+    "YouKn0wWho": [
+     [
+      "Points, Vectors, Transformations, Dot Products, Cross Products, Precision Issues and Polar Sort(2D)",
+      "https://youkn0wwho.academy/topic-list/points_and_vectors_2d"
+     ],
+     [
+      "Lines, Segments, Rays, Distance and Relation Between Two Structures, Projections and Reflections(2D)",
+      "https://youkn0wwho.academy/topic-list/lines_and_segments_2d"
+     ],
+     [
+      "Polygons(2D)",
+      "https://youkn0wwho.academy/topic-list/polygons_2d"
+     ],
+     [
+      "Convex Hull(2D)",
+      "https://youkn0wwho.academy/topic-list/convex_hull_2d"
+     ]
+    ],
+    "CP-Algorithms": [
+     [
+      "basic-geometry",
+      "https://cp-algorithms.com/geometry/basic-geometry.html"
+     ],
+     [
+      "convex-hull",
+      "https://cp-algorithms.com/geometry/convex-hull.html"
+     ]
+    ]
+   },
+   "variations": [
+    {
+     "variation": "Left or right of a line",
+     "sign": "Cross product, in integers",
+     "core": true,
+     "id": "cses:2189",
+     "name": "Point Location Test",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2189"
+    },
+    {
+     "variation": "Do two segments meet?",
+     "sign": "Four orientations and the special cases",
+     "core": true,
+     "id": "cses:2190",
+     "name": "Line Segment Intersection",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2190"
+    },
+    {
+     "variation": "Area and lattice points",
+     "sign": "Shoelace and Pick",
+     "core": true,
+     "id": "cses:2193",
+     "name": "Polygon Lattice Points",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2193"
+    },
+    {
+     "variation": "Point in a polygon",
+     "sign": "Count crossings",
+     "core": true,
+     "id": "cses:2192",
+     "name": "Point in Polygon",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2192"
+    },
+    {
+     "variation": "Convex hull",
+     "sign": "Monotone chain",
+     "core": true,
+     "id": "cses:2195",
+     "name": "Convex Hull",
+     "rating": null,
+     "url": "https://cses.fi/problemset/task/2195"
+    },
+    {
+     "variation": "Hull of prefix sums",
+     "sign": "Best averages",
+     "core": false,
+     "id": "cf:1299C",
+     "name": "Water Balance",
+     "rating": 2100,
+     "url": "https://codeforces.com/problemset/problem/1299/C"
+    }
+   ],
+   "tasks": [],
+   "returns": [
+    {
+     "id": "ac:abc275_c",
+     "due": "2027-11-28",
+     "weeks": 3,
+     "name": "Counting Squares",
+     "rating": null,
+     "level": "easy",
+     "url": "https://atcoder.jp/contests/abc275/tasks/abc275_c"
+    },
+    {
+     "id": "ac:abc266_c",
+     "due": "2027-11-29",
+     "weeks": 8,
+     "name": "Convex Quadrilateral",
+     "rating": null,
+     "level": "easy",
+     "url": "https://atcoder.jp/contests/abc266/tasks/abc266_c"
+    }
+   ]
+  }
+ ],
+ "pauses": [
+  {
+   "title": "Catch up, one problem per unit from memory. TCPC if it's in March",
+   "start": "2027-03-29",
+   "end": "2027-04-04"
+  },
+  {
+   "title": "Catch up, one problem per unit from memory",
+   "start": "2027-05-17",
+   "end": "2027-05-23"
+  },
+  {
+   "title": "TCPC if it's in summer: team contests and notebook. Otherwise move everything below forward",
+   "start": "2027-06-14",
+   "end": "2027-07-11"
+  }
+ ]
+}
