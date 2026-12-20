@@ -56,7 +56,10 @@ input[type=checkbox]{display:inline-block;width:1.05rem;height:1.05rem;margin:0;
 label.tick{margin:0}
 label.note{margin-bottom:1rem}
 .next{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-left:4px solid var(--accent);padding:.4rem 0 .4rem 1rem;margin-bottom:1rem}
-tr.done td:nth-child(2){color:var(--dim)}
+tr.done td:nth-child(3),tr.optional td:nth-child(3){color:var(--dim)}
+tr.group th{padding-top:1rem;color:var(--fg);font-weight:bold}
+button.star{padding:0 .2rem;border:0;font-size:1.3rem;line-height:1;color:var(--dim)}
+tr.core button.star{color:var(--accent)}
 button.small{padding:.1rem .5rem;font-size:.8rem;border-color:var(--line);color:var(--dim);white-space:nowrap}
 button.small:hover{color:var(--fg)}
 form.add{display:flex;gap:.6rem;margin:1rem 0}

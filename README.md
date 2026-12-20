@@ -53,8 +53,8 @@ tick everything by hand; solves aren't looked up. The file isn't committed:
  "pauses": [{"title": "Catch up", "start": "2027-01-11", "end": "2027-01-17"}]}
 ```
 
-- A unit is done when its core problems are ticked. You can skip it, make a problem
-  core or optional, and add your own by link.
+- A unit is done when its core problems (★) are ticked. You can skip it, click a star
+  to make a problem core or optional (☆), and add your own by link.
 - `before` marks problems solved earlier: they count until you untick them.
 - Return problems come back `weeks` after you finish the unit, without naming it. If you
   started the unit but didn't finish it, they come on their `due` date.

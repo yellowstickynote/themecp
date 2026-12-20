@@ -196,14 +196,15 @@ const tickBox=p=>`<input type="checkbox" data-tick="${esc(p.id)}" aria-label="${
 function unitBody(u){
   const sites={};
   for(const r of u.reading) (sites[r.site]??=[]).push(`<label class="tick">${tickBox(r)} ${link(r)}</label>`);
-  const row=p=>`<tr${p.done?' class="done"':""}><td>${tickBox(p)}</td>
+  const row=p=>`<tr class="${p.core?"core":"optional"}${p.done?" done":""}"><td>${tickBox(p)}</td>
+    <td><button class="star" data-move="${esc(p.id)}" data-core="${p.core?0:1}" aria-pressed="${p.core}" aria-label="Core: ${esc(p.name)}" title="${p.core?"Core. Click to make it optional":"Optional. Click to make it core"}">${p.core?"★":"☆"}</button></td>
     <td>${p.own?`<span class="dim">Added by you</span>`:`${esc(p.variation)}<br><span class="dim">${esc(p.sign)}</span>`}</td>
     <td>${link(p)}${p.before?` <span class="dim" title="Solved before the roadmap started. Redo it only if you can't say how.">solved before</span>`:""}</td><td class="num">${size(p)}</td>
-    <td class="num"><button class="small" data-move="${esc(p.id)}" data-core="${p.core?0:1}">${p.core?"Make optional":"Make core"}</button>${p.own?` <button class="small" data-remove="${esc(p.id)}">Remove</button>`:""}</td></tr>`;
-  const group=(title,ps)=>ps.length?`<tr><th></th><th>${title}</th><th>Problem</th><th class="num">Rating</th><th></th></tr>${ps.map(row).join("")}`:"";
+    <td class="num">${p.own?`<button class="small" data-remove="${esc(p.id)}">Remove</button>`:""}</td></tr>`;
+  const group=(title,ps)=>ps.length?`<tr class="group"><th></th><th></th><th>${title}</th><th>Problem</th><th class="num">Rating</th><th></th></tr>${ps.map(row).join("")}`:"";
   return `<p>${esc(u.why)}</p>
     ${Object.entries(sites).map(([s,l])=>`<p class="ticks"><span class="dim">${esc(s)}</span>${l.join("")}</p>`).join("")}
-    <div class="scroll"><table>${group("Core: what to recognise",u.problems.filter(p=>p.core))}${group("Optional",u.problems.filter(p=>!p.core))}</table></div>
+    <div class="scroll"><table>${group("★ Core: needed to finish the unit",u.problems.filter(p=>p.core))}${group("☆ Optional: extra practice",u.problems.filter(p=>!p.core))}</table></div>
     ${u.tasks.map(t=>`<p class="ticks"><label class="tick">${tickBox(t)} ${esc(t.name)}</label></p>`).join("")}
     <form class="add" data-add="${esc(u.title)}"><input name="url" placeholder="Link to a problem to add" aria-label="Link"><input name="name" placeholder="Its name" aria-label="Name"><button>Add</button></form>
     <p class="buttons">${u.n!==road.current?`<button data-choose="${esc(u.title)}">Work on this unit</button>`:""}
@@ -216,7 +217,7 @@ function nextStep(s){
   const button=s.kind==="unit"?`<button class="primary" data-choose="${esc(s.name)}">Start it</button>`:s.kind==="end"?"":`<button class="primary" data-tick="${esc(s.id)}">Done</button>`;
   return `<div class="next"><div><span class="dim">${what[0]}</span><br><b>${what[1]}</b>${s.sign?`<br><span class="dim">${esc(s.sign)}</span>`:""}</div>${button}</div>`;
 }
-const unitState=u=>u.status==="done"?`<span class="ok">done</span>`:u.status==="skipped"?`<span class="dim">skipped</span>`:`${u.core_done}/${u.core_total}`;
+const unitState=u=>u.status==="done"?`<span class="ok">done</span>`:u.status==="skipped"?`<span class="dim">skipped</span>`:`<span title="Core problems solved">★ ${u.core_done}/${u.core_total}</span>`;
 function drawRoadmap(){
   const d=road;
   if(!d.units.length){$("v-roadmap").innerHTML=`<p class="dim">No roadmap.json yet. The README says what goes in it.</p>`;return}
