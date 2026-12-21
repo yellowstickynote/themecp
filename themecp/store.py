@@ -121,7 +121,7 @@ CREATE TABLE IF NOT EXISTS upsolves (  -- missed problems later solved on Codefo
 CREATE TABLE IF NOT EXISTS roadmap_items (
     id   TEXT PRIMARY KEY,              -- cf:1117C, own:3, read:<link> or task:<text>
     done INTEGER,                       -- NULL until ticked or unticked
-    at   INTEGER,                       -- when that was
+    at   INTEGER,                       -- when that was; NULL if solved before the roadmap
     core INTEGER                        -- NULL: as in roadmap.json
 );
 CREATE TABLE IF NOT EXISTS roadmap_skipped (

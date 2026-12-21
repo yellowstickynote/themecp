@@ -1,5 +1,5 @@
 __pycache__/
 data.json*
 themecp.db*
-roadmap.json
+roadmap.json.*
 .env

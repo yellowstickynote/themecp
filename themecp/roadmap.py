@@ -16,12 +16,15 @@ def load():
 
 
 def build(data, saved, today):
-    """What the page shows. A problem marked "before" counts as solved until it is unticked."""
+    """What the page shows. A problem ticked without a date was solved before the roadmap started:
+    it counts as done, but doesn't start its unit."""
     items, skipped = saved["items"], saved["skipped"]
 
-    def done(i, before=False):
-        tick = items.get(i, {}).get("done")
-        return bool(before if tick is None else tick)
+    def done(i):
+        return bool(items.get(i, {}).get("done"))
+
+    def ticked_at(i):
+        return items[i]["at"] if done(i) else None
 
     units, returns = [], []
     for u in data["units"]:
@@ -31,8 +34,7 @@ def build(data, saved, today):
         for p in u["variations"] + added:
             core = items.get(p["id"], {}).get("core")
             problems.append({**p, "core": p["core"] if core is None else bool(core),
-                             "done": done(p["id"], p.get("before")),
-                             "before": bool(p.get("before")) and items.get(p["id"], {}).get("done") is None})
+                             "done": done(p["id"]), "before": done(p["id"]) and ticked_at(p["id"]) is None})
         reading = []
         for n, (site, links) in enumerate(u["links"].items()):
             for name, link, *star in links:  # the first site is starred, and any link ending in true
@@ -45,7 +47,7 @@ def build(data, saved, today):
         finished = bool(core) and all(p["done"] for p in core)
         status = "skipped" if u["title"] in skipped else "done" if finished else "open"
         docs = [r for r in reading if r["core"]]
-        ticked = any(items.get(x["id"], {}).get("done") for x in problems + reading + tasks)
+        ticked = any(ticked_at(x["id"]) for x in problems + reading + tasks)
         stage = (status if status != "open" else "read" if docs and all(r["done"] for r in docs)
                  else "started" if ticked else "new")
         units.append({**{k: u[k] for k in ("n", "title", "block", "why", "start", "end")},
@@ -55,17 +57,16 @@ def build(data, saved, today):
 
         # Return problems count from the day the unit was finished. A unit that was only started keeps
         # the planned dates; one that was skipped or never touched brings none back.
-        ticks = [items[i]["at"] for i in [x["id"] for x in problems + reading]
-                 if items.get(i, {}).get("done")]
+        ticks = [x for x in problems + reading if ticked_at(x["id"])]
         if status == "skipped" or not (finished or ticks):
             continue
-        last = max((items[p["id"]]["at"] for p in core if items.get(p["id"], {}).get("done")), default=None)
+        last = max((ticked_at(p["id"]) for p in core if ticked_at(p["id"])), default=None)
         for p in u["returns"]:
             due = p["due"]
             if finished and last:
                 due = min(date.fromtimestamp(last) + timedelta(weeks=p["weeks"]),
                           date.fromisoformat(data["units"][-1]["end"]) + timedelta(weeks=3)).isoformat()
-            if not done(p["id"], p.get("before")):
+            if not done(p["id"]):
                 returns.append({**{k: p.get(k) for k in ("id", "name", "url", "rating", "level")}, "due": due})
 
     now = today.isoformat()

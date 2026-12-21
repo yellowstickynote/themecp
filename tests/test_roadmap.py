@@ -88,9 +88,7 @@ class RoadmapTest(TempDB):
         self.assertEqual(self.see()["units"][0]["status"], "open")
 
     def test_problems_solved_before_count_until_unticked(self):
-        data = json.loads(json.dumps(DATA))
-        data["units"][0]["variations"][0]["before"] = True
-        config.ROADMAP.write_text(json.dumps(data))
+        store.save_roadmap_item("cf:1A", "done", True)  # no date
         first = self.see()["units"][0]
         self.assertEqual((first["core_done"], first["problems"][0]["before"]), (1, True))
         self.tick("cf:1A", done=False)

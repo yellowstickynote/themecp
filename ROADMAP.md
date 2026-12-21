@@ -2,7 +2,7 @@
 
 26 units towards the Africa & Arab Collegiate Programming Championship (ACPC), one at a time. The order follows what came up at ACPC, at the Tunisian contest (TCPC) and at other national contests.
 
-To track it in ThemeCP, run `cp roadmap.acpc-2027.json roadmap.json` and open the Roadmap page.
+To track it in ThemeCP, open the Roadmap page.
 
 **The order works for a TCPC in March and in summer.** The first nine units are what decides places at TCPC and also serve ACPC. If TCPC is in summer, nothing is lost. If you move faster than the dates, keep going.
 

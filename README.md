@@ -122,7 +122,7 @@ systemctl --user disable --now themecp    # stop it and don't start it again
 ### Updating
 
 Stop the app, run `git pull` in its folder, and start it again. Your data stays. If you downloaded
-the ZIP, extract the new one and copy `.env` (and `roadmap.json`, if you have one) into it.
+the ZIP, extract the new one and copy `.env` (and `roadmap.json`, if you changed it) into it.
 
 ### Uninstalling
 
@@ -187,7 +187,7 @@ submitted. The clock doesn't stop in the meantime.
 | Page | What it's for |
 |---|---|
 | **Play** | Start a round, see the clock and your results |
-| **Roadmap** | Follow a study plan. Only there if you [add one](#roadmap-optional) |
+| **Roadmap** | Follow a study plan. A [ready one](#roadmap-optional) is included |
 | **Profile** | Your estimated rating over time, and how often you solve each rating and topic |
 | **History** | Every round. Hover over a problem for its name and how long you took, or over a performance to see what it's made of |
 | **Upsolve** | Problems you missed. Opening the page checks Codeforces and takes off the ones you've solved since |
@@ -204,13 +204,8 @@ shows one next step, the current unit, a note to yourself, and how far you are i
 ![The Roadmap page: the next step and the first unit](docs/roadmap.png)
 
 **A ready one is included:** 26 units from January to November 2027, towards the Africa & Arab
-Collegiate Programming Championship (ACPC). Read it in [ROADMAP.md](ROADMAP.md), or use it in the app:
-
-```sh
-cp roadmap.acpc-2027.json roadmap.json
-```
-
-Reload the page and Roadmap appears in the menu.
+Collegiate Programming Championship (ACPC). Read it in [ROADMAP.md](ROADMAP.md), or open Roadmap in the
+app, which uses [`roadmap.json`](roadmap.json).
 
 **How to use it**
 
@@ -224,7 +219,7 @@ Reload the page and Roadmap appears in the menu.
 <details>
 <summary><b>Writing your own roadmap</b></summary>
 
-Put a `roadmap.json` next to `server.py`. Git ignores it, so it stays yours. The smallest useful example:
+Edit or replace `roadmap.json`. Delete it to hide the page. The smallest useful example:
 
 ```json
 {"units": [{"n": 1, "title": "Binary search", "block": "A. Basics", "why": "Comes up everywhere.",
@@ -232,7 +227,7 @@ Put a `roadmap.json` next to `server.py`. Git ignores it, so it stays yours. The
             "links": {"Some site": [["Tutorial", "https://example.com/tutorial"]]},
             "variations": [{"id": "cses:1085", "name": "Array Division", "url": "https://cses.fi/problemset/task/1085",
                             "variation": "Smallest maximum", "sign": "How to recognise it",
-                            "core": true, "rating": null, "before": false}],
+                            "core": true, "rating": null}],
             "returns": [{"id": "cf:847E", "name": "Packmen", "url": "https://codeforces.com/problemset/problem/847/E",
                          "rating": 1800, "due": "2027-01-31", "weeks": 3}]}],
  "pauses": [{"title": "Catch up", "start": "2027-01-11", "end": "2027-01-17"}]}
@@ -245,7 +240,6 @@ Put a `roadmap.json` next to `server.py`. Git ignores it, so it stays yours. The
 | `variations` | The unit's problems. Each `id` must be unique |
 | `sign` | What in a problem statement points to this technique |
 | `core` | `true` for ★, `false` for ☆ |
-| `before` | `true` if you had already solved it: it counts until you untick it |
 | `returns` | Return problems. They come `weeks` after you finish the unit. If you only started the unit, they come on their `due` date |
 | `pauses` | Weeks without a unit. Use `[]` for none |
 
