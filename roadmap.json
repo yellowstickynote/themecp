@@ -52,7 +52,7 @@
      "id": "cf:1117C",
      "name": "Magic Ship",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1117/C"
+     "url": "https://codeforces.com/contest/1117/problem/C"
     },
     {
      "variation": "k-th value without listing them",
@@ -70,7 +70,7 @@
      "id": "cf:1486D",
      "name": "Max Median",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1486/D"
+     "url": "https://codeforces.com/contest/1486/problem/D"
     },
     {
      "variation": "Take the best k, with k huge",
@@ -79,7 +79,7 @@
      "id": "cf:1996F",
      "name": "Bomb",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1996/F"
+     "url": "https://codeforces.com/contest/1996/problem/F"
     },
     {
      "variation": "One valley: ternary search",
@@ -88,7 +88,7 @@
      "id": "cf:439D",
      "name": "Devu and his Brother",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/439/D"
+     "url": "https://codeforces.com/contest/439/problem/D"
     },
     {
      "variation": "Averages: subtract the guess",
@@ -107,7 +107,7 @@
      "id": "cf:578C",
      "name": "Weakness and Poorness",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/578/C"
+     "url": "https://codeforces.com/contest/578/problem/C"
     }
    ],
    "tasks": [],
@@ -118,7 +118,7 @@
      "weeks": 3,
      "name": "Packmen",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/847/E"
+     "url": "https://codeforces.com/contest/847/problem/E"
     },
     {
      "id": "cf:1928D",
@@ -126,7 +126,7 @@
      "weeks": 8,
      "name": "Lonely Mountain Dungeons",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1928/D"
+     "url": "https://codeforces.com/contest/1928/problem/D"
     }
    ]
   },
@@ -193,7 +193,7 @@
      "id": "cf:1777C",
      "name": "Quiz Master",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1777/C"
+     "url": "https://codeforces.com/contest/1777/problem/C"
     },
     {
      "variation": "Difference array",
@@ -212,7 +212,7 @@
      "id": "cf:888E",
      "name": "Maximum Subsequence",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/888/E"
+     "url": "https://codeforces.com/contest/888/problem/E"
     },
     {
      "variation": "Sort one side, search in it",
@@ -240,7 +240,7 @@
      "weeks": 8,
      "name": "Xor-Paths",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1006/F"
+     "url": "https://codeforces.com/contest/1006/problem/F"
     }
    ]
   },
@@ -291,7 +291,7 @@
      "id": "cf:1879D",
      "name": "Sum of XOR Functions",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1879/D"
+     "url": "https://codeforces.com/contest/1879/problem/D"
     },
     {
      "variation": "Prefix XOR",
@@ -300,7 +300,7 @@
      "id": "cf:1847C",
      "name": "Vampiric Powers, anyone?",
      "rating": 1400,
-     "url": "https://codeforces.com/problemset/problem/1847/C"
+     "url": "https://codeforces.com/contest/1847/problem/C"
     },
     {
      "variation": "a + b = (a xor b) + 2 (a and b)",
@@ -309,7 +309,7 @@
      "id": "cf:1325D",
      "name": "Ehab the Xorcist",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1325/D"
+     "url": "https://codeforces.com/contest/1325/problem/D"
     },
     {
      "variation": "Moving bits between numbers",
@@ -318,7 +318,7 @@
      "id": "cf:1368D",
      "name": "AND, OR and square sum",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1368/D"
+     "url": "https://codeforces.com/contest/1368/problem/D"
     },
     {
      "variation": "Greedy from the top bit",
@@ -327,7 +327,7 @@
      "id": "cf:484A",
      "name": "Bits",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/484/A"
+     "url": "https://codeforces.com/contest/484/problem/A"
     },
     {
      "variation": "XOR basis",
@@ -346,7 +346,7 @@
      "id": "cf:895C",
      "name": "Square Subsets",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/895/C"
+     "url": "https://codeforces.com/contest/895/problem/C"
     }
    ],
    "tasks": [],
@@ -357,7 +357,7 @@
      "weeks": 3,
      "name": "Sheikh (Easy version)",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1732/C1"
+     "url": "https://codeforces.com/contest/1732/problem/C1"
     },
     {
      "id": "cf:1017D",
@@ -365,7 +365,7 @@
      "weeks": 8,
      "name": "The Wu",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1017/D"
+     "url": "https://codeforces.com/contest/1017/problem/D"
     }
    ]
   },
@@ -420,7 +420,7 @@
      "id": "cf:546D",
      "name": "Soldier and Number Game",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/546/D"
+     "url": "https://codeforces.com/contest/546/problem/D"
     },
     {
      "variation": "Loop over multiples",
@@ -438,7 +438,7 @@
      "id": "cf:1349A",
      "name": "Orac and LCM",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/1349/A"
+     "url": "https://codeforces.com/contest/1349/problem/A"
     },
     {
      "variation": "Adding the same x to everything",
@@ -447,7 +447,7 @@
      "id": "cf:1458A",
      "name": "Row GCD",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/1458/A"
+     "url": "https://codeforces.com/contest/1458/problem/A"
     },
     {
      "variation": "Normal form",
@@ -456,7 +456,7 @@
      "id": "cf:1225D",
      "name": "Power Products",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1225/D"
+     "url": "https://codeforces.com/contest/1225/problem/D"
     },
     {
      "variation": "Counting coprime numbers",
@@ -465,7 +465,7 @@
      "id": "cf:1295D",
      "name": "Same GCDs",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1295/D"
+     "url": "https://codeforces.com/contest/1295/problem/D"
     },
     {
      "variation": "Both gcd and lcm in one equation",
@@ -474,7 +474,7 @@
      "id": "cf:1499D",
      "name": "The Number of Pairs",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1499/D"
+     "url": "https://codeforces.com/contest/1499/problem/D"
     },
     {
      "variation": "Linear congruence, extended Euclid",
@@ -495,7 +495,7 @@
      "weeks": 3,
      "name": "Reducing Fractions",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/222/C"
+     "url": "https://codeforces.com/contest/222/problem/C"
     },
     {
      "id": "cf:1731E",
@@ -503,7 +503,7 @@
      "weeks": 8,
      "name": "Graph Cost",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1731/E"
+     "url": "https://codeforces.com/contest/1731/problem/E"
     }
    ]
   },
@@ -558,7 +558,7 @@
      "id": "cf:1805D",
      "name": "A Wide, Wide Graph",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1805/D"
+     "url": "https://codeforces.com/contest/1805/problem/D"
     },
     {
      "variation": "Each edge counts s * (n - s) times",
@@ -567,7 +567,7 @@
      "id": "cf:1401D",
      "name": "Maximum Distributed Tree",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1401/D"
+     "url": "https://codeforces.com/contest/1401/problem/D"
     },
     {
      "variation": "Diameter plus one more vertex",
@@ -576,7 +576,7 @@
      "id": "cf:1294F",
      "name": "Three Paths on a Tree",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1294/F"
+     "url": "https://codeforces.com/contest/1294/problem/F"
     },
     {
      "variation": "Centroid",
@@ -594,7 +594,7 @@
      "id": "cf:1404B",
      "name": "Tree Tag",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1404/B"
+     "url": "https://codeforces.com/contest/1404/problem/B"
     }
    ],
    "tasks": [],
@@ -605,7 +605,7 @@
      "weeks": 3,
      "name": "Road Improvement",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/638/C"
+     "url": "https://codeforces.com/contest/638/problem/C"
     },
     {
      "id": "cf:734E",
@@ -613,7 +613,7 @@
      "weeks": 8,
      "name": "Anton and Tree",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/734/E"
+     "url": "https://codeforces.com/contest/734/problem/E"
     }
    ]
   },
@@ -661,7 +661,7 @@
      "id": "cf:1213G",
      "name": "Path Queries",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1213/G"
+     "url": "https://codeforces.com/contest/1213/problem/G"
     },
     {
      "variation": "Deletions: go backwards",
@@ -680,7 +680,7 @@
      "id": "cf:766D",
      "name": "Mahmoud and a Dictionary",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/766/D"
+     "url": "https://codeforces.com/contest/766/problem/D"
     },
     {
      "variation": "Weights: differences between elements",
@@ -699,7 +699,7 @@
      "id": "cf:1791F",
      "name": "Range Update Point Query",
      "rating": 1500,
-     "url": "https://codeforces.com/problemset/problem/1791/F"
+     "url": "https://codeforces.com/contest/1791/problem/F"
     },
     {
      "variation": "Small to large",
@@ -729,7 +729,7 @@
      "weeks": 3,
      "name": "Road Reform",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1468/J"
+     "url": "https://codeforces.com/contest/1468/problem/J"
     },
     {
      "id": "cf:468B",
@@ -737,7 +737,7 @@
      "weeks": 8,
      "name": "Two Sets",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/468/B"
+     "url": "https://codeforces.com/contest/468/problem/B"
     }
    ]
   },
@@ -787,7 +787,7 @@
      "id": "cf:1528A",
      "name": "Parsa's Humongous Tree",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/1528/A"
+     "url": "https://codeforces.com/contest/1528/problem/A"
     },
     {
      "variation": "Best two children",
@@ -796,7 +796,7 @@
      "id": "cf:1083A",
      "name": "The Fair Nut and the Best Path",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1083/A"
+     "url": "https://codeforces.com/contest/1083/problem/A"
     },
     {
      "variation": "Count vertices by depth",
@@ -805,7 +805,7 @@
      "id": "cf:161D",
      "name": "Distance in Tree",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/161/D"
+     "url": "https://codeforces.com/contest/161/problem/D"
     },
     {
      "variation": "Cut the tree into equal pieces",
@@ -814,7 +814,7 @@
      "id": "cf:1592C",
      "name": "Bakry and Partitioning",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1592/C"
+     "url": "https://codeforces.com/contest/1592/problem/C"
     },
     {
      "variation": "Rerooting",
@@ -852,7 +852,7 @@
      "id": "cf:461B",
      "name": "Appleman and Tree",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/461/B"
+     "url": "https://codeforces.com/contest/461/problem/B"
     },
     {
      "variation": "Each bit on a tree path",
@@ -861,7 +861,7 @@
      "id": "cf:766E",
      "name": "Mahmoud and a xor trip",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/766/E"
+     "url": "https://codeforces.com/contest/766/problem/E"
     },
     {
      "variation": "Rerooting with sums",
@@ -870,7 +870,7 @@
      "id": "cf:1187E",
      "name": "Tree Painting",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1187/E"
+     "url": "https://codeforces.com/contest/1187/problem/E"
     }
    ],
    "tasks": [],
@@ -881,7 +881,7 @@
      "weeks": 3,
      "name": "Sheriff's Defense",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/2014/F"
+     "url": "https://codeforces.com/contest/2014/problem/F"
     },
     {
      "id": "cf:1324F",
@@ -889,7 +889,7 @@
      "weeks": 8,
      "name": "Maximum White Subtree",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1324/F"
+     "url": "https://codeforces.com/contest/1324/problem/F"
     }
    ]
   },
@@ -978,7 +978,7 @@
      "id": "cf:911D",
      "name": "Inversion Counting",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/911/D"
+     "url": "https://codeforces.com/contest/911/problem/D"
     },
     {
      "variation": "Pairs i < j with a condition on prefix sums",
@@ -987,7 +987,7 @@
      "id": "cf:1042D",
      "name": "Petya and Array",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1042/D"
+     "url": "https://codeforces.com/contest/1042/problem/D"
     },
     {
      "variation": "Triples through the middle",
@@ -996,7 +996,7 @@
      "id": "cf:61E",
      "name": "Enemy is weak",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/61/E"
+     "url": "https://codeforces.com/contest/61/problem/E"
     },
     {
      "variation": "Compare counts from both sides",
@@ -1005,7 +1005,7 @@
      "id": "cf:459D",
      "name": "Pashmak and Parmida's problem",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/459/D"
+     "url": "https://codeforces.com/contest/459/problem/D"
     },
     {
      "variation": "Sort queries by right end",
@@ -1023,7 +1023,7 @@
      "id": "cf:522D",
      "name": "Closest Equals",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/522/D"
+     "url": "https://codeforces.com/contest/522/problem/D"
     },
     {
      "variation": "Cheapest rearrangement",
@@ -1032,7 +1032,7 @@
      "id": "cf:1430E",
      "name": "String Reversal",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1430/E"
+     "url": "https://codeforces.com/contest/1430/problem/E"
     },
     {
      "variation": "Mo's algorithm",
@@ -1041,7 +1041,7 @@
      "id": "cf:220B",
      "name": "Little Elephant and Array",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/220/B"
+     "url": "https://codeforces.com/contest/220/problem/B"
     }
    ],
    "tasks": [],
@@ -1061,7 +1061,7 @@
      "weeks": 8,
      "name": "Tufurama",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/961/E"
+     "url": "https://codeforces.com/contest/961/problem/E"
     }
    ]
   },
@@ -1126,7 +1126,7 @@
      "id": "cf:380C",
      "name": "Sereja and Brackets",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/380/C"
+     "url": "https://codeforces.com/contest/380/problem/C"
     },
     {
      "variation": "Walk down the tree",
@@ -1153,7 +1153,7 @@
      "id": "cf:920F",
      "name": "SUM and REPLACE",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/920/F"
+     "url": "https://codeforces.com/contest/920/problem/F"
     },
     {
      "variation": "One tree per bit",
@@ -1162,7 +1162,7 @@
      "id": "cf:242E",
      "name": "XOR on Segment",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/242/E"
+     "url": "https://codeforces.com/contest/242/problem/E"
     },
     {
      "variation": "Almost all divisible",
@@ -1171,7 +1171,7 @@
      "id": "cf:914D",
      "name": "Bash and a Tough Math Puzzle",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/914/D"
+     "url": "https://codeforces.com/contest/914/problem/D"
     },
     {
      "variation": "Build an array from range rules",
@@ -1180,7 +1180,7 @@
      "id": "cf:482B",
      "name": "Interesting Array",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/482/B"
+     "url": "https://codeforces.com/contest/482/problem/B"
     },
     {
      "variation": "Two lazy operations that mix",
@@ -1210,7 +1210,7 @@
      "weeks": 8,
      "name": "Boring Segments",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1555/E"
+     "url": "https://codeforces.com/contest/1555/problem/E"
     }
    ]
   },
@@ -1283,7 +1283,7 @@
      "id": "cf:832D",
      "name": "Misha, Grisha and Underground",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/832/D"
+     "url": "https://codeforces.com/contest/832/problem/D"
     },
     {
      "variation": "Is a vertex on the path?",
@@ -1292,7 +1292,7 @@
      "id": "cf:1702G2",
      "name": "Passable Paths (hard version)",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1702/G2"
+     "url": "https://codeforces.com/contest/1702/problem/G2"
     },
     {
      "variation": "All of these near one root path",
@@ -1301,7 +1301,7 @@
      "id": "cf:1328E",
      "name": "Tree Queries",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1328/E"
+     "url": "https://codeforces.com/contest/1328/problem/E"
     },
     {
      "variation": "A subtree is an interval",
@@ -1319,7 +1319,7 @@
      "id": "cf:620E",
      "name": "New Year Tree",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/620/E"
+     "url": "https://codeforces.com/contest/620/problem/E"
     },
     {
      "variation": "Add along paths, read once at the end",
@@ -1328,7 +1328,7 @@
      "id": "cf:191C",
      "name": "Fools and Roads",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/191/C"
+     "url": "https://codeforces.com/contest/191/problem/C"
     },
     {
      "variation": "Largest edge on a path",
@@ -1337,7 +1337,7 @@
      "id": "cf:609E",
      "name": "Minimum spanning tree for each edge",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/609/E"
+     "url": "https://codeforces.com/contest/609/problem/E"
     },
     {
      "variation": "Same depth inside a subtree",
@@ -1346,7 +1346,7 @@
      "id": "cf:208E",
      "name": "Blood Cousins",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/208/E"
+     "url": "https://codeforces.com/contest/208/problem/E"
     },
     {
      "variation": "Lifting on an array",
@@ -1355,7 +1355,7 @@
      "id": "cf:1142B",
      "name": "Lynyrd Skynyrd",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1142/B"
+     "url": "https://codeforces.com/contest/1142/problem/B"
     }
    ],
    "tasks": [],
@@ -1366,7 +1366,7 @@
      "weeks": 3,
      "name": "Water Tree",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/343/D"
+     "url": "https://codeforces.com/contest/343/problem/D"
     },
     {
      "id": "cf:519E",
@@ -1374,7 +1374,7 @@
      "weeks": 8,
      "name": "A and B and Lecture Rooms",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/519/E"
+     "url": "https://codeforces.com/contest/519/problem/E"
     }
    ]
   },
@@ -1433,7 +1433,7 @@
      "id": "cf:1272E",
      "name": "Nearest Opposite Parity",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1272/E"
+     "url": "https://codeforces.com/contest/1272/problem/E"
     },
     {
      "variation": "0-1 BFS",
@@ -1442,7 +1442,7 @@
      "id": "cf:1063B",
      "name": "Labyrinth",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1063/B"
+     "url": "https://codeforces.com/contest/1063/problem/B"
     },
     {
      "variation": "Extra state in the vertex",
@@ -1461,7 +1461,7 @@
      "id": "cf:919D",
      "name": "Substring",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/919/D"
+     "url": "https://codeforces.com/contest/919/problem/D"
     },
     {
      "variation": "Direct edges along an order",
@@ -1470,7 +1470,7 @@
      "id": "cf:1385E",
      "name": "Directing Edges",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1385/E"
+     "url": "https://codeforces.com/contest/1385/problem/E"
     },
     {
      "variation": "One cycle with trees on it",
@@ -1479,7 +1479,7 @@
      "id": "cf:1454E",
      "name": "Number of Simple Paths",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1454/E"
+     "url": "https://codeforces.com/contest/1454/problem/E"
     },
     {
      "variation": "Everyone has one next",
@@ -1497,7 +1497,7 @@
      "id": "cf:1093D",
      "name": "Beautiful Graph",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1093/D"
+     "url": "https://codeforces.com/contest/1093/problem/D"
     }
    ],
    "tasks": [],
@@ -1508,7 +1508,7 @@
      "weeks": 3,
      "name": "Nearest Excluded Points",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1651/D"
+     "url": "https://codeforces.com/contest/1651/problem/D"
     },
     {
      "id": "cf:510C",
@@ -1516,7 +1516,7 @@
      "weeks": 8,
      "name": "Fox And Names",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/510/C"
+     "url": "https://codeforces.com/contest/510/problem/C"
     }
    ]
   },
@@ -1580,7 +1580,7 @@
      "id": "cf:1915G",
      "name": "Bicycles",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1915/G"
+     "url": "https://codeforces.com/contest/1915/problem/G"
     },
     {
      "variation": "Floyd, adding vertices one by one",
@@ -1589,7 +1589,7 @@
      "id": "cf:295B",
      "name": "Greg and Graph",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/295/B"
+     "url": "https://codeforces.com/contest/295/problem/B"
     },
     {
      "variation": "One new edge",
@@ -1598,7 +1598,7 @@
      "id": "cf:25C",
      "name": "Roads in Berland",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/25/C"
+     "url": "https://codeforces.com/contest/25/problem/C"
     },
     {
      "variation": "Which edges are needed?",
@@ -1617,7 +1617,7 @@
      "id": "cf:1513D",
      "name": "GCD and MST",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1513/D"
+     "url": "https://codeforces.com/contest/1513/problem/D"
     },
     {
      "variation": "Spanning tree bit by bit",
@@ -1626,7 +1626,7 @@
      "id": "cf:1624G",
      "name": "MinOr Tree",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1624/G"
+     "url": "https://codeforces.com/contest/1624/problem/G"
     },
     {
      "variation": "Counting shortest paths",
@@ -1635,7 +1635,7 @@
      "id": "cf:449B",
      "name": "Jzzhu and Cities",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/449/B"
+     "url": "https://codeforces.com/contest/449/problem/B"
     },
     {
      "variation": "Dijkstra over sets",
@@ -1644,7 +1644,7 @@
      "id": "cf:1846G",
      "name": "Rudolf and CodeVid-23",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1846/G"
+     "url": "https://codeforces.com/contest/1846/problem/G"
     }
    ],
    "tasks": [],
@@ -1655,7 +1655,7 @@
      "weeks": 3,
      "name": "Rendez-vous de Marian et Robin",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/2014/E"
+     "url": "https://codeforces.com/contest/2014/problem/E"
     },
     {
      "id": "cf:1857G",
@@ -1663,7 +1663,7 @@
      "weeks": 8,
      "name": "Counting Graphs",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1857/G"
+     "url": "https://codeforces.com/contest/1857/problem/G"
     }
    ]
   },
@@ -1748,7 +1748,7 @@
      "id": "cf:1986F",
      "name": "Non-academic Problem",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1986/F"
+     "url": "https://codeforces.com/contest/1986/problem/F"
     },
     {
      "variation": "Bridge tree",
@@ -1757,7 +1757,7 @@
      "id": "cf:1000E",
      "name": "We Need More Bosses",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1000/E"
+     "url": "https://codeforces.com/contest/1000/problem/E"
     },
     {
      "variation": "Strongly connected components",
@@ -1766,7 +1766,7 @@
      "id": "cf:427C",
      "name": "Checkposts",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/427/C"
+     "url": "https://codeforces.com/contest/427/problem/C"
     },
     {
      "variation": "DP on the condensed graph",
@@ -1784,7 +1784,7 @@
      "id": "cf:999E",
      "name": "Reachability from the Capital",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/999/E"
+     "url": "https://codeforces.com/contest/999/problem/E"
     },
     {
      "variation": "2-SAT",
@@ -1820,7 +1820,7 @@
      "id": "cf:894E",
      "name": "Ralph and Mushrooms",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/894/E"
+     "url": "https://codeforces.com/contest/894/problem/E"
     }
    ],
    "tasks": [
@@ -1833,7 +1833,7 @@
      "weeks": 3,
      "name": "Rada and the Chamomile Valley",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/2132/F"
+     "url": "https://codeforces.com/contest/2132/problem/F"
     },
     {
      "id": "ac:abc357_e",
@@ -1875,7 +1875,7 @@
      "id": "cf:632C",
      "name": "The Smallest String Concatenation",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/632/C"
+     "url": "https://codeforces.com/contest/632/problem/C"
     },
     {
      "variation": "Fix the order, then DP",
@@ -1912,7 +1912,7 @@
      "id": "cf:1526C2",
      "name": "Potions (Hard Version)",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/1526/C2"
+     "url": "https://codeforces.com/contest/1526/problem/C2"
     },
     {
      "variation": "Buy early, use late",
@@ -1921,7 +1921,7 @@
      "id": "cf:1974G",
      "name": "Money Buys Less Happiness Now ",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1974/G"
+     "url": "https://codeforces.com/contest/1974/problem/G"
     },
     {
      "variation": "Work outwards from the middle",
@@ -1930,7 +1930,7 @@
      "id": "cf:1779C",
      "name": "Least Prefix Sum",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/1779/C"
+     "url": "https://codeforces.com/contest/1779/problem/C"
     },
     {
      "variation": "Win the cheapest first",
@@ -1939,7 +1939,7 @@
      "id": "cf:1783C",
      "name": "Yet Another Tournament",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1783/C"
+     "url": "https://codeforces.com/contest/1783/problem/C"
     },
     {
      "variation": "Split into gains and losses",
@@ -1948,7 +1948,7 @@
      "id": "cf:1203F1",
      "name": "Complete the Projects (easy version)",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1203/F1"
+     "url": "https://codeforces.com/contest/1203/problem/F1"
     },
     {
      "variation": "Two plans, take the better one",
@@ -1957,7 +1957,7 @@
      "id": "cf:321B",
      "name": "Ciel and Duel",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/321/B"
+     "url": "https://codeforces.com/contest/321/problem/B"
     }
    ],
    "tasks": [],
@@ -1968,7 +1968,7 @@
      "weeks": 3,
      "name": "Water the Trees",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1661/C"
+     "url": "https://codeforces.com/contest/1661/problem/C"
     },
     {
      "id": "ac:abc366_f",
@@ -2018,7 +2018,7 @@
      "id": "cf:1381A2",
      "name": "Prefix Flip (Hard Version)",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1381/A2"
+     "url": "https://codeforces.com/contest/1381/problem/A2"
     },
     {
      "variation": "What never changes?",
@@ -2027,7 +2027,7 @@
      "id": "cf:1983D",
      "name": "Swap Dilemma",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1983/D"
+     "url": "https://codeforces.com/contest/1983/problem/D"
     },
     {
      "variation": "Interactive binary search",
@@ -2036,7 +2036,7 @@
      "id": "cf:1486C1",
      "name": "Guessing the Greatest (easy version)",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/1486/C1"
+     "url": "https://codeforces.com/contest/1486/problem/C1"
     },
     {
      "variation": "Two questions, one sure value",
@@ -2045,7 +2045,7 @@
      "id": "cf:1407C",
      "name": "Chocolate Bunny",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/1407/C"
+     "url": "https://codeforces.com/contest/1407/problem/C"
     },
     {
      "variation": "Rebuild a tree from distances",
@@ -2054,7 +2054,7 @@
      "id": "cf:1534D",
      "name": "Lost Tree",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1534/D"
+     "url": "https://codeforces.com/contest/1534/problem/D"
     },
     {
      "variation": "Use the answer to choose the next question",
@@ -2063,7 +2063,7 @@
      "id": "cf:1780D",
      "name": "Bit Guessing Game",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1780/D"
+     "url": "https://codeforces.com/contest/1780/problem/D"
     },
     {
      "variation": "AND and OR give the sum",
@@ -2072,7 +2072,7 @@
      "id": "cf:1556D",
      "name": "Take a Guess",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1556/D"
+     "url": "https://codeforces.com/contest/1556/problem/D"
     },
     {
      "variation": "Keep half the bits fixed",
@@ -2081,7 +2081,7 @@
      "id": "cf:1207E",
      "name": "XOR Guessing",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1207/E"
+     "url": "https://codeforces.com/contest/1207/problem/E"
     }
    ],
    "tasks": [],
@@ -2092,7 +2092,7 @@
      "weeks": 3,
      "name": "Hidden Permutations",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1621/C"
+     "url": "https://codeforces.com/contest/1621/problem/C"
     },
     {
      "id": "ac:abc178_f",
@@ -2174,7 +2174,7 @@
      "id": "cf:817D",
      "name": "Imbalanced Array",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/817/D"
+     "url": "https://codeforces.com/contest/817/problem/D"
     },
     {
      "variation": "Each prime's exponents separately",
@@ -2193,7 +2193,7 @@
      "id": "cf:57C",
      "name": "Array",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/57/C"
+     "url": "https://codeforces.com/contest/57/problem/C"
     },
     {
      "variation": "How many of each kind",
@@ -2202,7 +2202,7 @@
      "id": "cf:300C",
      "name": "Beautiful Numbers",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/300/C"
+     "url": "https://codeforces.com/contest/300/problem/C"
     },
     {
      "variation": "Count per level",
@@ -2211,7 +2211,7 @@
      "id": "cf:1777D",
      "name": "Score of a Tree",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1777/D"
+     "url": "https://codeforces.com/contest/1777/problem/D"
     },
     {
      "variation": "Paths through Pascal's triangle",
@@ -2220,7 +2220,7 @@
      "id": "cf:1696E",
      "name": "Placing Jinas",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1696/E"
+     "url": "https://codeforces.com/contest/1696/problem/E"
     }
    ],
    "tasks": [],
@@ -2231,7 +2231,7 @@
      "weeks": 3,
      "name": "One-Dimensional Puzzle",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1931/G"
+     "url": "https://codeforces.com/contest/1931/problem/G"
     },
     {
      "id": "ac:abc156_e",
@@ -2300,7 +2300,7 @@
      "id": "cf:1750D",
      "name": "Count GCD",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1750/D"
+     "url": "https://codeforces.com/contest/1750/problem/D"
     },
     {
      "variation": "gcd exactly g",
@@ -2309,7 +2309,7 @@
      "id": "cf:803F",
      "name": "Coprime Subsequences",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/803/F"
+     "url": "https://codeforces.com/contest/803/problem/F"
     },
     {
      "variation": "Nobody gets their own",
@@ -2357,7 +2357,7 @@
      "id": "cf:9D",
      "name": "How many trees?",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/9/D"
+     "url": "https://codeforces.com/contest/9/problem/D"
     },
     {
      "variation": "Almost sorted permutations",
@@ -2366,7 +2366,7 @@
      "id": "cf:888D",
      "name": "Almost Identity Permutations",
      "rating": 1600,
-     "url": "https://codeforces.com/problemset/problem/888/D"
+     "url": "https://codeforces.com/contest/888/problem/D"
     },
     {
      "variation": "Equal up to rotation",
@@ -2386,7 +2386,7 @@
      "weeks": 3,
      "name": "Natlan Exploring",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/2037/G"
+     "url": "https://codeforces.com/contest/2037/problem/G"
     },
     {
      "id": "ac:abc246_f",
@@ -2435,7 +2435,7 @@
      "id": "cf:621C",
      "name": "Wet Shark and Flowers",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/621/C"
+     "url": "https://codeforces.com/contest/621/problem/C"
     },
     {
      "variation": "Expected maximum",
@@ -2473,7 +2473,7 @@
      "id": "cf:148D",
      "name": "Bag of mice",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/148/D"
+     "url": "https://codeforces.com/contest/148/problem/D"
     },
     {
      "variation": "Squares and higher powers",
@@ -2482,7 +2482,7 @@
      "id": "cf:235B",
      "name": "Let's Play Osu!",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/235/B"
+     "url": "https://codeforces.com/contest/235/problem/B"
     },
     {
      "variation": "Sets of survivors",
@@ -2491,7 +2491,7 @@
      "id": "cf:16E",
      "name": "Fish",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/16/E"
+     "url": "https://codeforces.com/contest/16/problem/E"
     },
     {
      "variation": "XOR states",
@@ -2500,7 +2500,7 @@
      "id": "cf:2020E",
      "name": "Expected Power",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/2020/E"
+     "url": "https://codeforces.com/contest/2020/problem/E"
     },
     {
      "variation": "Capacity can go negative",
@@ -2509,7 +2509,7 @@
      "id": "cf:167B",
      "name": "Wizards and Huge Prize",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/167/B"
+     "url": "https://codeforces.com/contest/167/problem/B"
     }
    ],
    "tasks": [],
@@ -2520,7 +2520,7 @@
      "weeks": 3,
      "name": "Messages",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/1612/E"
+     "url": "https://codeforces.com/contest/1612/problem/E"
     },
     {
      "id": "cf:1525E",
@@ -2528,7 +2528,7 @@
      "weeks": 8,
      "name": "Assimilation IV",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1525/E"
+     "url": "https://codeforces.com/contest/1525/problem/E"
     }
    ]
   },
@@ -2634,7 +2634,7 @@
      "id": "cf:1954D",
      "name": "Colored Balls",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1954/D"
+     "url": "https://codeforces.com/contest/1954/problem/D"
     },
     {
      "variation": "Expand the square",
@@ -2643,7 +2643,7 @@
      "id": "cf:1637D",
      "name": "Yet Another Minimization Problem",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1637/D"
+     "url": "https://codeforces.com/contest/1637/problem/D"
     },
     {
      "variation": "Follow values, not positions",
@@ -2652,7 +2652,7 @@
      "id": "cf:977F",
      "name": "Consecutive Subsequence",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/977/F"
+     "url": "https://codeforces.com/contest/977/problem/F"
     },
     {
      "variation": "Reachable pairs of sums",
@@ -2661,7 +2661,7 @@
      "id": "cf:687C",
      "name": "The Values You Can Make",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/687/C"
+     "url": "https://codeforces.com/contest/687/problem/C"
     },
     {
      "variation": "Zeros at the end",
@@ -2670,7 +2670,7 @@
      "id": "cf:837D",
      "name": "Round Subset",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/837/D"
+     "url": "https://codeforces.com/contest/837/problem/D"
     }
    ],
    "tasks": [],
@@ -2681,7 +2681,7 @@
      "weeks": 3,
      "name": "Porcelain",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/148/E"
+     "url": "https://codeforces.com/contest/148/problem/E"
     },
     {
      "id": "cf:1989D",
@@ -2689,7 +2689,7 @@
      "weeks": 8,
      "name": "Smithing Skill",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1989/D"
+     "url": "https://codeforces.com/contest/1989/problem/D"
     }
    ]
   },
@@ -2730,7 +2730,7 @@
      "id": "cf:580D",
      "name": "Kefa and Dishes",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/580/D"
+     "url": "https://codeforces.com/contest/580/problem/D"
     },
     {
      "variation": "Match people one by one",
@@ -2768,7 +2768,7 @@
      "id": "cf:8C",
      "name": "Looking for Order",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/8/C"
+     "url": "https://codeforces.com/contest/8/problem/C"
     },
     {
      "variation": "Digits under a limit",
@@ -2806,7 +2806,7 @@
      "id": "cf:1036C",
      "name": "Classy Numbers",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1036/C"
+     "url": "https://codeforces.com/contest/1036/problem/C"
     },
     {
      "variation": "Sums over subsets",
@@ -2826,7 +2826,7 @@
      "weeks": 3,
      "name": "Shuffling Songs",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1950/G"
+     "url": "https://codeforces.com/contest/1950/problem/G"
     },
     {
      "id": "cf:509C",
@@ -2834,7 +2834,7 @@
      "weeks": 8,
      "name": "Sums of Digits",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/509/C"
+     "url": "https://codeforces.com/contest/509/problem/C"
     }
    ]
   },
@@ -2911,7 +2911,7 @@
      "id": "cf:432D",
      "name": "Prefixes and Suffixes",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/432/D"
+     "url": "https://codeforces.com/contest/432/problem/D"
     },
     {
      "variation": "Match up to a constant",
@@ -2920,7 +2920,7 @@
      "id": "cf:471D",
      "name": "MUH and Cube Walls",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/471/D"
+     "url": "https://codeforces.com/contest/471/problem/D"
     },
     {
      "variation": "Prefix, suffix and somewhere inside",
@@ -2929,7 +2929,7 @@
      "id": "cf:126B",
      "name": "Password",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/126/B"
+     "url": "https://codeforces.com/contest/126/problem/B"
     },
     {
      "variation": "Overlapping copies must agree",
@@ -2938,7 +2938,7 @@
      "id": "cf:535D",
      "name": "Tavas and Malekas",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/535/D"
+     "url": "https://codeforces.com/contest/535/problem/D"
     },
     {
      "variation": "KMP states inside a DP",
@@ -2975,7 +2975,7 @@
      "id": "cf:1326D2",
      "name": "Prefix-Suffix Palindrome (Hard version)",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1326/D2"
+     "url": "https://codeforces.com/contest/1326/problem/D2"
     }
    ],
    "tasks": [],
@@ -2986,7 +2986,7 @@
      "weeks": 3,
      "name": "Message Transmission Error (hard version)",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/2010/C2"
+     "url": "https://codeforces.com/contest/2010/problem/C2"
     },
     {
      "id": "cf:835D",
@@ -2994,7 +2994,7 @@
      "weeks": 8,
      "name": "Palindromic characteristics",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/835/D"
+     "url": "https://codeforces.com/contest/835/problem/D"
     }
    ]
   },
@@ -3048,7 +3048,7 @@
      "id": "cf:706D",
      "name": "Vasiliy's Multiset",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/706/D"
+     "url": "https://codeforces.com/contest/706/problem/D"
     },
     {
      "variation": "Count XOR below a limit",
@@ -3057,7 +3057,7 @@
      "id": "cf:817E",
      "name": "Choosing The Commander",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/817/E"
+     "url": "https://codeforces.com/contest/817/problem/E"
     },
     {
      "variation": "Different substrings",
@@ -3066,7 +3066,7 @@
      "id": "cf:271D",
      "name": "Good Substrings",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/271/D"
+     "url": "https://codeforces.com/contest/271/problem/D"
     },
     {
      "variation": "Many patterns at once",
@@ -3084,7 +3084,7 @@
      "id": "cf:665E",
      "name": "Beautiful Subarrays",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/665/E"
+     "url": "https://codeforces.com/contest/665/problem/E"
     }
    ],
    "tasks": [],
@@ -3095,7 +3095,7 @@
      "weeks": 3,
      "name": "Fixed Prefix Permutations",
      "rating": 1700,
-     "url": "https://codeforces.com/problemset/problem/1792/D"
+     "url": "https://codeforces.com/contest/1792/problem/D"
     },
     {
      "id": "cf:2093G",
@@ -3103,7 +3103,7 @@
      "weeks": 8,
      "name": "Shorten the Array",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/2093/G"
+     "url": "https://codeforces.com/contest/2093/problem/G"
     }
    ]
   },
@@ -3225,7 +3225,7 @@
      "id": "cf:498C",
      "name": "Array and Operations",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/498/C"
+     "url": "https://codeforces.com/contest/498/problem/C"
     },
     {
      "variation": "Pay for a tool, earn from projects",
@@ -3244,7 +3244,7 @@
      "id": "cf:237E",
      "name": "Build String",
      "rating": 2000,
-     "url": "https://codeforces.com/problemset/problem/237/E"
+     "url": "https://codeforces.com/contest/237/problem/E"
     }
    ],
    "tasks": [],
@@ -3255,7 +3255,7 @@
      "weeks": 3,
      "name": "Valuable Paper",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/1423/B"
+     "url": "https://codeforces.com/contest/1423/problem/B"
     },
     {
      "id": "ac:abc274_g",
@@ -3331,7 +3331,7 @@
      "id": "cf:691E",
      "name": "Xor-sequences",
      "rating": 1900,
-     "url": "https://codeforces.com/problemset/problem/691/E"
+     "url": "https://codeforces.com/contest/691/problem/E"
     },
     {
      "variation": "Geometric sum without division",
@@ -3352,7 +3352,7 @@
      "weeks": 3,
      "name": "Okabe and El Psy Kongroo",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/821/E"
+     "url": "https://codeforces.com/contest/821/problem/E"
     },
     {
      "id": "cf:1117D",
@@ -3360,7 +3360,7 @@
      "weeks": 8,
      "name": "Magic Gems",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1117/D"
+     "url": "https://codeforces.com/contest/1117/problem/D"
     }
    ]
   },
@@ -3435,7 +3435,7 @@
      "id": "cf:2004E",
      "name": "Not a Nim Problem",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/2004/E"
+     "url": "https://codeforces.com/contest/2004/problem/E"
     },
     {
      "variation": "Each move only once per heap",
@@ -3444,7 +3444,7 @@
      "id": "cf:768E",
      "name": "Game of Stones",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/768/E"
+     "url": "https://codeforces.com/contest/768/problem/E"
     }
    ],
    "tasks": [],
@@ -3455,7 +3455,7 @@
      "weeks": 3,
      "name": "Stoned Game",
      "rating": 1800,
-     "url": "https://codeforces.com/problemset/problem/1396/B"
+     "url": "https://codeforces.com/contest/1396/problem/B"
     },
     {
      "id": "ac:arc168_b",
@@ -3568,7 +3568,7 @@
      "id": "cf:1299C",
      "name": "Water Balance",
      "rating": 2100,
-     "url": "https://codeforces.com/problemset/problem/1299/C"
+     "url": "https://codeforces.com/contest/1299/problem/C"
     }
    ],
    "tasks": [],

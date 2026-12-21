@@ -254,7 +254,7 @@ Edit or replace `roadmap.json`. Delete it to hide the page. The smallest useful 
             "variations": [{"id": "cses:1085", "name": "Array Division", "url": "https://cses.fi/problemset/task/1085",
                             "variation": "Smallest maximum", "sign": "How to recognise it",
                             "core": true, "rating": null}],
-            "returns": [{"id": "cf:847E", "name": "Packmen", "url": "https://codeforces.com/problemset/problem/847/E",
+            "returns": [{"id": "cf:847E", "name": "Packmen", "url": "https://codeforces.com/contest/847/problem/E",
                          "rating": 1800, "due": "2027-01-31", "weeks": 3}]}],
  "pauses": [{"title": "Catch up", "start": "2027-01-11", "end": "2027-01-17"}]}
 ```
