@@ -75,6 +75,7 @@ button.star.on{color:var(--accent)}
 .units details.s-skipped summary .t{color:var(--dim)}
 button.small{padding:.1rem .5rem;font-size:.8rem;border-color:var(--line);color:var(--dim);white-space:nowrap}
 button.small:hover{color:var(--fg)}
+.hint>div{margin-top:.3rem}
 form.add{display:flex;gap:.6rem;margin:1rem 0}
 form.add input{margin:0}
 form.add input[name=name]{max-width:18rem}

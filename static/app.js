@@ -252,18 +252,33 @@ const link=p=>p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${es
 const size=p=>p.rating?rc(p.rating):p.level?`<span class="dim">${esc(p.level)}</span>`:"";
 const tickBox=p=>`<input type="checkbox" data-tick="${esc(p.id)}" aria-label="${esc(p.name)}"${p.done?" checked":""}>`;
 const starBox=(p,what)=>`<button type="button" class="star${p.core?" on":""}" data-move="${esc(p.id)}" data-core="${p.core?0:1}" aria-pressed="${p.core}" aria-label="${what}: ${esc(p.name)}" title="${p.core?`${what}. Click to make it optional`:`Optional. Click to make it ${what.toLowerCase()}`}">${p.core?"★":"☆"}</button>`;
+// Hints name the trick, so they stay hidden until asked for: one at a time, or all of them (remembered in this browser).
+let allHints=localStorage.getItem("hints")==="1";
+const flipped=new Set();  // problems whose hint is not in the state "all" gives it
+const hintShown=id=>allHints!==flipped.has(id);
+const hint=(p,html)=>`<div class="hint"><button type="button" class="small" data-hint="${esc(p.id)}" aria-label="Hint: ${esc(p.name)}" aria-expanded="${hintShown(p.id)}">${hintShown(p.id)?"Hide hint":"Show hint"}</button><div${hintShown(p.id)?"":" hidden"}>${html}</div></div>`;
+const hintsButton=()=>`<button type="button" class="small" data-hints>${allHints?"Hide all hints":"Show all hints"}</button>`;
+// Changes the page in place: a redraw would lose a note or link being typed.
+function updateHints(){
+  for(const b of $("v-roadmap").querySelectorAll("[data-hint]")){
+    const on=hintShown(b.dataset.hint);
+    b.textContent=on?"Hide hint":"Show hint";b.setAttribute("aria-expanded",on);b.nextElementSibling.hidden=!on;
+  }
+  for(const b of $("v-roadmap").querySelectorAll("[data-hints]")) b.outerHTML=hintsButton();
+}
 function unitBody(u){
   const sites={};
   for(const r of u.reading) (sites[r.site]??=[]).push(`<span class="doc${r.core?"":" optional"}${r.done?" done":""}">${tickBox(r)} ${starBox(r,"Must read")} ${link(r)}</span>`);
   const row=p=>`<tr class="${p.core?"core":"optional"}${p.done?" done":""}"><td>${tickBox(p)}</td>
     <td>${starBox(p,"Core")}</td>
-    <td>${p.own?`<span class="dim">Added by you</span>`:`${esc(p.variation)}<br><span class="dim">${esc(p.sign)}</span>`}</td>
+    <td>${p.own?`<span class="dim">Added by you</span>`:hint(p,`${esc(p.variation)}<br><span class="dim">${esc(p.sign)}</span>`)}</td>
     <td>${link(p)}${p.before?` <span class="dim" title="Solved before the roadmap started. Redo it only if you can't say how.">solved before</span>`:""}</td><td class="num">${size(p)}</td>
     <td class="num">${p.own?`<button class="small" data-remove="${esc(p.id)}">Remove</button>`:""}</td></tr>`;
   const group=(title,ps)=>ps.length?`<tr class="group"><th></th><th></th><th>${title}</th><th>Problem</th><th class="num">Rating</th><th></th></tr>${ps.map(row).join("")}`:"";
   return `<p>${esc(u.why)}</p>
     ${u.reading.length?`<p><b>Reading</b> <span class="dim">★ must read: ${u.docs_done}/${u.docs_total} &nbsp; ☆ optional</span></p>`:""}
     ${Object.entries(sites).map(([s,l])=>`<p class="ticks"><span class="dim">${esc(s)}</span>${l.join("")}</p>`).join("")}
+    <p>${hintsButton()}</p>
     <div class="scroll"><table>${group("★ Core: needed to finish the unit",u.problems.filter(p=>p.core))}${group("☆ Optional: extra practice",u.problems.filter(p=>!p.core))}</table></div>
     ${u.tasks.map(t=>`<p class="ticks"><label class="tick">${tickBox(t)} ${esc(t.name)}</label></p>`).join("")}
     <form class="add" data-add="${esc(u.title)}"><input name="url" placeholder="Link to a problem to add" aria-label="Link"><input name="name" placeholder="Its name" aria-label="Name"><button>Add</button></form>
@@ -275,7 +290,7 @@ function nextStep(s){
     solve:["Solve",`${link(s)} ${size(s)}`],task:["Do",esc(s.name||"")],
     unit:["Unit finished. Next",`${s.n}. ${esc(s.name||"")}`],end:["All done","Every unit is finished or skipped."]}[s.kind];
   const button=s.kind==="unit"?`<button class="primary" data-choose="${esc(s.name)}">Start it</button>`:s.kind==="end"?"":`<button class="primary" data-tick="${esc(s.id)}">Done</button>`;
-  return `<div class="next"><div><span class="dim">${what[0]}</span><br><b>${what[1]}</b>${s.sign?`<br><span class="dim">${esc(s.sign)}</span>`:""}</div>${button}</div>`;
+  return `<div class="next"><div><span class="dim">${what[0]}</span><br><b>${what[1]}</b>${s.sign?hint(s,`<span class="dim">${esc(s.sign)}</span>`):""}</div>${button}</div>`;
 }
 const STAGES={new:"not started",started:"started",read:"read",done:"done",skipped:"skipped"};
 const pill=s=>`<span class="pill s-${s}">${STAGES[s]}</span>`;
@@ -306,7 +321,9 @@ const showRoadmap=()=>roadmapCall("");
 $("v-roadmap").addEventListener("click",e=>{
   const b=e.target.closest("button,input[type=checkbox]"),s=b&&b.dataset;
   if(!b) return;
-  if(s.tick) roadmapCall("tick",{id:s.tick,done:b.type==="checkbox"?b.checked:true});
+  if(s.hint){flipped.has(s.hint)?flipped.delete(s.hint):flipped.add(s.hint);updateHints()}
+  else if("hints" in s){allHints=!allHints;flipped.clear();localStorage.setItem("hints",allHints?"1":"0");updateHints()}
+  else if(s.tick) roadmapCall("tick",{id:s.tick,done:b.type==="checkbox"?b.checked:true});
   else if(s.move) roadmapCall("move",{id:s.move,core:s.core==="1"});
   else if(s.remove) roadmapCall("remove",{id:s.remove});
   else if(s.choose) roadmapCall("choose",{unit:s.choose}).then(ok=>ok&&scrollTo(0,0));
