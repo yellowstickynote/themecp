@@ -5,7 +5,7 @@ ThemeCP is a small app for practising competitive programming. It gives you four
 clock. You solve them on Codeforces as usual. The app watches your submissions, scores the round,
 makes the next one harder or easier, and keeps track of how you're doing.
 
-It runs on your own computer and opens in your browser. There is nothing to install besides Python.
+It runs on your own computer and opens in your browser. It needs Python and a free online database.
 
 ![A round in progress: the clock, four problems, two of them solved](docs/round.png)
 
@@ -72,7 +72,20 @@ cd themecp
 Without git: on the [GitHub page](https://github.com/yellowstickynote/themecp), choose
 **Code → Download ZIP**, extract it, and open a terminal in the extracted folder.
 
-### 3. Start it
+### 3. Create the database
+
+Your rounds are saved in a free [Turso](https://turso.tech) database:
+
+1. Create an account and a database there.
+2. On the database's own page, create a token with read and write access.
+3. Put both in a file named `.env` next to `server.py`. Git ignores it:
+
+   ```
+   TURSO_URL=libsql://your-database.turso.io
+   TURSO_TOKEN=your-token
+   ```
+
+### 4. Start it
 
 ```sh
 python3 server.py    # Linux and macOS
@@ -109,7 +122,7 @@ systemctl --user disable --now themecp    # stop it and don't start it again
 ### Updating
 
 Stop the app, run `git pull` in its folder, and start it again. Your data stays. If you downloaded
-the ZIP, extract the new one and copy `themecp.db` (and `roadmap.json`, if you have one) into it.
+the ZIP, extract the new one and copy `.env` (and `roadmap.json`, if you have one) into it.
 
 ### Uninstalling
 
@@ -265,11 +278,12 @@ past rounds.
 
 ## Your data
 
-**It stays on your computer.** The page can only be opened from the same computer. The app talks to
-Codeforces only, and sends it nothing except your handle.
+**It's in your own Turso database.** The page can only be opened from the same computer. Besides
+Turso, the app talks to Codeforces only, and sends it nothing except your handle. Keep `.env`
+private: whoever has the token can read and change your data.
 
-Everything is in one file, `themecp.db`, which git ignores. To back it up, stop the app and copy
-the file. To start over, stop the app and move the file away.
+To back it up with the [Turso command line](https://docs.turso.tech/cli), run
+`turso db shell your-database .dump > backup.sql`.
 
 Several people can use the same copy by logging out and in. Each handle has its own rounds and
 rating, but roadmap progress is shared.
@@ -278,12 +292,7 @@ rating, but roadmap progress is shared.
 finished round, with rating, tags, wrong answers, penalty and times:
 
 ```sh
-sqlite3 themecp.db "SELECT tags, avg(solved), avg(spent_s) / 60 FROM results GROUP BY tags"
-```
-
-```python
-import sqlite3, pandas as pd   # pandas is a separate install
-df = pd.read_sql("SELECT * FROM results", sqlite3.connect("themecp.db"))
+turso db shell your-database "SELECT tags, avg(solved), avg(spent_s) / 60 FROM results GROUP BY tags"
 ```
 
 `submissions` has every submission made during a round. The top of
@@ -329,7 +338,7 @@ open round:
 flowchart LR
     B["Browser<br>static/"] <--> W["Local server<br>web.py, views.py"]
     W <--> R["Rounds<br>rounds.py, judge.py, rating.py"]
-    R <--> S[("themecp.db<br>store.py")]
+    R <--> S[("Turso database<br>store.py, turso.py")]
     R <--> C["Codeforces API<br>cf.py"]
 ```
 
@@ -341,6 +350,7 @@ flowchart LR
 | `themecp/judge.py` | Turns submissions into results and penalties |
 | `themecp/rating.py` | Performance and estimated rating |
 | `themecp/store.py` | The database: tables, reading, writing |
+| `themecp/turso.py` | Talks to Turso over its web API |
 | `themecp/rounds.py` | Logging in, starting and checking rounds, upsolves |
 | `themecp/roadmap.py` | The Roadmap page: progress, next step, actions |
 | `themecp/views.py` | The data each page shows |

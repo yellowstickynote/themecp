@@ -1,9 +1,19 @@
 """Paths, the level table and other fixed settings."""
 import csv
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / "themecp.db"
+
+if (ROOT / ".env").exists():  # settings that must not be in git; real environment variables win
+    for line in (ROOT / ".env").read_text().splitlines():
+        name, eq, value = line.partition("=")
+        if eq and not name.lstrip().startswith("#"):
+            os.environ.setdefault(name.strip(), value.strip().strip("\"'"))
+TURSO_URL = os.environ.get("TURSO_URL", "")
+TURSO_TOKEN = os.environ.get("TURSO_TOKEN", "")
+TEST_DB = None  # the tests put a throwaway SQLite file here, so they never reach Turso
+
 ROADMAP = ROOT / "roadmap.json"  # optional; the Roadmap page is hidden without it
 STATIC = ROOT / "static"
 PORT = 8000

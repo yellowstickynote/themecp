@@ -10,11 +10,11 @@ class TempDB(unittest.TestCase):
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.old_db, config.DB = config.DB, Path(self.tmp.name) / "test.db"
+        config.TEST_DB = Path(self.tmp.name) / "test.db"
         store.init()
 
     def tearDown(self):
-        config.DB = self.old_db
+        config.TEST_DB = None
         self.tmp.cleanup()
 
 

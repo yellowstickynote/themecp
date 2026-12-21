@@ -1,4 +1,4 @@
-"""Saved data, in SQLite (themecp.db).
+"""Saved data, in a Turso database (hosted SQLite).
 
 In memory a round is a dict: its columns from the rounds table, plus
 "problems" (Codeforces metadata, in slot order), "solved" (problem keys),
@@ -10,7 +10,7 @@ import sqlite3
 import threading
 from contextlib import contextmanager
 
-from . import config
+from . import config, turso
 from .cf import key
 
 lock = threading.RLock()  # held by any read-judge-write sequence, so they don't overlap
@@ -156,7 +156,6 @@ SELECT r.handle, r.id AS round_id, r.start_time, r.minutes, r.level, r.topic, r.
   JOIN problems p ON p.contest_id = rp.contest_id AND p.idx = rp.idx
   LEFT JOIN upsolves u ON u.handle = r.handle AND u.contest_id = p.contest_id AND u.idx = p.idx
  WHERE r.finished IS NOT NULL;
-PRAGMA user_version = 1;
 """
 
 # round dict key -> rounds column
@@ -181,9 +180,12 @@ SUBMISSION_COLUMNS = ["at", "verdict", "lang", "testset", "passed", "ms", "bytes
 @contextmanager
 def db():
     """A connection whose changes are committed together when the block ends."""
-    conn = sqlite3.connect(config.DB, timeout=10)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
+    if config.TEST_DB:
+        conn = sqlite3.connect(config.TEST_DB, timeout=10)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")  # Turso's default
+    else:
+        conn = turso.Connection()
     try:
         with conn:
             yield conn
@@ -192,8 +194,9 @@ def db():
 
 
 def init():
+    if not config.TEST_DB and not (config.TURSO_URL and config.TURSO_TOKEN):
+        raise SystemExit("Set TURSO_URL and TURSO_TOKEN in .env first. The README explains how.")
     with db() as c:
-        c.execute("PRAGMA journal_mode = WAL")  # readers don't wait for the judge's writes
         c.executescript(SCHEMA)
 
 
