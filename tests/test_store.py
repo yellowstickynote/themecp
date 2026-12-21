@@ -1,3 +1,4 @@
+import sqlite3
 import unittest
 
 from themecp import store
@@ -36,24 +37,38 @@ class StoreTest(TempDB):
 
     def test_unjudged_round_has_no_stats(self):
         self.new_round()
-        self.assertNotIn("stats", store.open_round())
+        self.assertNotIn("stats", store.open_round("Tester"))
 
     def test_finished_rounds_leave_the_open_slot(self):
         rnd = self.new_round()
         rnd.update(finished=START + 3600, to=4, penalty=0)
         store.save_round(rnd)
-        self.assertIsNone(store.open_round())
+        self.assertIsNone(store.open_round("Tester"))
         self.assertEqual([r["to"] for r in store.finished_rounds("Tester")], [4])
 
-    def test_session_and_users(self):
+    def test_users(self):
         self.assertEqual(store.add_user("Tester", 1500), "Tester")
         self.assertEqual(store.add_user("TESTER", 1700), "Tester")  # keeps the first spelling
-        store.set_session("Tester")
-        self.assertEqual(store.session_handle(), "Tester")
         store.update_user("Tester", level=7)
         self.assertEqual(store.get_user("tester")["level"], 7)
-        store.set_session(None)
-        self.assertIsNone(store.session_handle())
+
+    def test_only_the_first_check_can_close_a_round(self):
+        rnd = self.new_round()
+        rnd.update(finished=START + 3600, to=4, penalty=0)
+        self.assertTrue(store.save_round(rnd))
+        self.assertFalse(store.save_round({**rnd, "to": 9, "finished": START + 3601}))
+        self.assertEqual((store.finished_rounds("Tester")[0]["to"], store.get_user("Tester")["level"]), (4, 4))
+
+    def test_one_open_round_each(self):
+        self.new_round()
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.new_round()
+
+    def test_a_late_answer_does_not_cancel_ending_early(self):
+        rnd = self.new_round()
+        store.save_round({**rnd, "ending": True})
+        store.save_round({**rnd, "ending": False})
+        self.assertTrue(store.open_round("Tester")["ending"])
 
     def test_upsolves_keep_their_first_time(self):
         self.new_round()

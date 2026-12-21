@@ -89,6 +89,12 @@ class Cursor:
         return iter(self.fetchall())
 
     @property
+    def rowcount(self):
+        if self.result is None:
+            self.conn.flush()
+        return self.result["affected_row_count"]
+
+    @property
     def lastrowid(self):
         if self.result is None:
             self.conn.flush()

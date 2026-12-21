@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
+  "regions": ["fra1"],
+  "functions": {"api/index.py": {"maxDuration": 60, "includeFiles": "{static/**,levels.csv,roadmap.json}"}},
+  "rewrites": [{"source": "/(.*)", "destination": "/api/index"}]
+}

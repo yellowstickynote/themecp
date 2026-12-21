@@ -7,13 +7,10 @@ This module is the only place that knows the tables.
 """
 import json
 import sqlite3
-import threading
 from contextlib import contextmanager
 
 from . import config, turso
 from .cf import key
-
-lock = threading.RLock()  # held by any read-judge-write sequence, so they don't overlap
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -22,10 +19,6 @@ CREATE TABLE IF NOT EXISTS users (
     first_rating    INTEGER,  -- Codeforces rating at first login; seeds the estimate
     estimate        INTEGER,  -- current estimated rating
     upsolve_checked INTEGER   -- last time Codeforces was checked for upsolves
-);
-CREATE TABLE IF NOT EXISTS session (  -- who is logged in: at most one row
-    id     INTEGER PRIMARY KEY CHECK (id = 1),
-    handle TEXT NOT NULL COLLATE NOCASE REFERENCES users (handle)
 );
 CREATE TABLE IF NOT EXISTS problems (  -- Codeforces data, one row per problem
     contest_id      INTEGER NOT NULL,
@@ -72,6 +65,7 @@ CREATE TABLE IF NOT EXISTS rounds (
     estimate_after  INTEGER
 );
 CREATE INDEX IF NOT EXISTS rounds_by_user ON rounds (handle, start_time);
+CREATE UNIQUE INDEX IF NOT EXISTS one_open_round ON rounds (handle) WHERE finished IS NULL;
 CREATE TABLE IF NOT EXISTS round_problems (  -- a problem in a round, and how it went
     round_id        INTEGER NOT NULL REFERENCES rounds (id) ON DELETE CASCADE,
     slot            TEXT NOT NULL,      -- A to D
@@ -117,25 +111,30 @@ CREATE TABLE IF NOT EXISTS upsolves (  -- missed problems later solved on Codefo
     solved_at  INTEGER NOT NULL,        -- time of the first accept
     PRIMARY KEY (handle, contest_id, idx)
 );
--- Roadmap progress, ticked by hand. It belongs to the person, not to one handle.
+-- Roadmap progress, ticked by hand. Everyone has their own.
 CREATE TABLE IF NOT EXISTS roadmap_items (
-    id   TEXT PRIMARY KEY,              -- cf:1117C, own:3, read:<link> or task:<text>
+    handle TEXT NOT NULL COLLATE NOCASE REFERENCES users (handle),
+    id   TEXT NOT NULL,                 -- cf:1117C, own:3, read:<link> or task:<text>
     done INTEGER,                       -- NULL until ticked or unticked
     at   INTEGER,                       -- when that was; NULL if solved before the roadmap
-    core INTEGER                        -- NULL: as in roadmap.json
+    core INTEGER,                       -- NULL: as in roadmap.json
+    PRIMARY KEY (handle, id)
 );
 CREATE TABLE IF NOT EXISTS roadmap_skipped (
-    unit TEXT PRIMARY KEY,              -- the unit's title
-    at   INTEGER NOT NULL
+    handle TEXT NOT NULL COLLATE NOCASE REFERENCES users (handle),
+    unit TEXT NOT NULL,                 -- the unit's title
+    at   INTEGER NOT NULL,
+    PRIMARY KEY (handle, unit)
 );
 CREATE TABLE IF NOT EXISTS roadmap_added (  -- problems you added
     id   INTEGER PRIMARY KEY AUTOINCREMENT,  -- never reused, so old ticks can't reappear
+    handle TEXT NOT NULL COLLATE NOCASE REFERENCES users (handle),
     unit TEXT NOT NULL,
     name TEXT NOT NULL,
     url  TEXT NOT NULL
 );
-CREATE TABLE IF NOT EXISTS roadmap_state (  -- at most one row
-    id      INTEGER PRIMARY KEY CHECK (id = 1),
+CREATE TABLE IF NOT EXISTS roadmap_state (
+    handle  TEXT PRIMARY KEY COLLATE NOCASE REFERENCES users (handle),
     current TEXT,                       -- title of the unit you chose
     note    TEXT,
     note_at INTEGER
@@ -200,26 +199,18 @@ def init():
         c.executescript(SCHEMA)
 
 
-# ---------- users and session ----------
-
-
-def session_handle():
-    with db() as c:
-        row = c.execute("SELECT handle FROM session").fetchone()
-    return row and row["handle"]
-
-
-def set_session(handle):
-    with db() as c:
-        c.execute("DELETE FROM session")
-        if handle:
-            c.execute("INSERT INTO session (id, handle) VALUES (1, ?)", (handle,))
+# ---------- users ----------
 
 
 def get_user(handle):
     with db() as c:
         row = c.execute("SELECT * FROM users WHERE handle = ?", (handle,)).fetchone()
     return dict(row) if row else None
+
+
+def handles():
+    with db() as c:
+        return [r["handle"] for r in c.execute("SELECT handle FROM users ORDER BY handle")]
 
 
 def add_user(handle, first_rating):
@@ -239,7 +230,9 @@ def update_user(handle, **fields):
 # ---------- rounds ----------
 
 def save_round(rnd):
-    """Inserts or updates a round with its problems, results and submissions. Sets rnd["id"]."""
+    """Inserts or updates a round with its problems, results and submissions, and moves the user to
+    the level it led to. Sets rnd["id"]. Returns False, saving nothing, if the round was closed
+    meanwhile: two tabs can check the same round at once, and only the first may close it."""
     values = {col: rnd.get(k) for k, col in ROUND_COLUMNS.items()}
     for k in BOOLEANS:
         values[ROUND_COLUMNS[k]] = int(bool(rnd.get(k)))
@@ -249,8 +242,13 @@ def save_round(rnd):
                             tuple(values.values()))
             rnd["id"] = cur.lastrowid
         else:
-            c.execute(f"UPDATE rounds SET {', '.join(f'{k} = ?' for k in values)} WHERE id = ?",
-                      (*values.values(), rnd["id"]))
+            changes = ", ".join(f"{k} = max(ending, ?)" if k == "ending" else f"{k} = ?" for k in values)
+            cur = c.execute(f"UPDATE rounds SET {changes} WHERE id = ? AND finished IS NULL",
+                            (*values.values(), rnd["id"]))
+            if not cur.rowcount:
+                return False
+        if rnd.get("finished") and not rnd.get("hard"):  # hardcore rounds leave the level alone
+            c.execute("UPDATE users SET level = ? WHERE handle = ?", (rnd["to"], rnd["handle"]))
         stats, solved = rnd.get("stats") or {}, set(rnd.get("solved", []))
         for p in rnd["problems"]:
             ident = (p["contestId"], p["index"])
@@ -275,7 +273,7 @@ def save_round(rnd):
                           (id, round_id, contest_id, idx, {', '.join(SUBMISSION_COLUMNS)})
                           VALUES (?, ?, ?, ?, {', '.join('?' * len(SUBMISSION_COLUMNS))})""",
                       (s["id"], rnd["id"], contest_id, idx, *(s.get(k) for k in SUBMISSION_COLUMNS)))
-    return rnd["id"]
+    return True
 
 
 def split_key(k, problems):
@@ -328,11 +326,15 @@ def _load(c, rows, submissions):
     return list(rounds.values())
 
 
-def open_round(handle=None):
-    """The open round of a user, or of anyone when handle is None."""
+def open_rounds():
+    """Everyone's open rounds."""
     with db() as c:
-        rows = c.execute("SELECT * FROM rounds WHERE finished IS NULL AND (? IS NULL OR handle = ?)",
-                         (handle, handle)).fetchall()
+        return _load(c, c.execute("SELECT * FROM rounds WHERE finished IS NULL").fetchall(), submissions=True)
+
+
+def open_round(handle):
+    with db() as c:
+        rows = c.execute("SELECT * FROM rounds WHERE finished IS NULL AND handle = ?", (handle,)).fetchall()
         found = _load(c, rows, submissions=True)
     return found[0] if found else None
 
@@ -380,45 +382,47 @@ def add_upsolves(handle, solved):
 
 # ---------- roadmap ----------
 
-def roadmap():
-    """All saved progress: ticks and moves by item id, skipped units, added problems, choice and note."""
+def roadmap(handle):
+    """A user's progress: ticks and moves by item id, skipped units, added problems, choice and note."""
     with db() as c:
-        state = c.execute("SELECT current, note, note_at FROM roadmap_state").fetchone()
-        return {"items": {r["id"]: dict(r) for r in c.execute("SELECT * FROM roadmap_items")},
-                "skipped": {r["unit"] for r in c.execute("SELECT unit FROM roadmap_skipped")},
-                "added": [dict(r) for r in c.execute("SELECT * FROM roadmap_added ORDER BY id")],
+        rows = lambda table, order: c.execute(f"SELECT * FROM {table} WHERE handle = ? ORDER BY {order}", (handle,))
+        state = rows("roadmap_state", "handle").fetchone()
+        return {"items": {r["id"]: dict(r) for r in rows("roadmap_items", "id")},
+                "skipped": {r["unit"] for r in rows("roadmap_skipped", "unit")},
+                "added": [dict(r) for r in rows("roadmap_added", "id")],
                 **(dict(state) if state else {"current": None, "note": None, "note_at": None})}
 
 
-def save_roadmap_item(item, field, value, at=None):
+def save_roadmap_item(handle, item, field, value, at=None):
     assert field in ("done", "core")
     with db() as c:
-        c.execute("INSERT OR IGNORE INTO roadmap_items (id) VALUES (?)", (item,))
-        c.execute(f"UPDATE roadmap_items SET {field} = ?, at = COALESCE(?, at) WHERE id = ?",
-                  (int(value), at, item))
+        c.execute("INSERT OR IGNORE INTO roadmap_items (handle, id) VALUES (?, ?)", (handle, item))
+        c.execute(f"UPDATE roadmap_items SET {field} = ?, at = COALESCE(?, at) WHERE handle = ? AND id = ?",
+                  (int(value), at, handle, item))
 
 
-def skip_roadmap_unit(unit, skipped, at):
+def skip_roadmap_unit(handle, unit, skipped, at):
     with db() as c:
         if skipped:
-            c.execute("INSERT OR IGNORE INTO roadmap_skipped VALUES (?, ?)", (unit, at))
+            c.execute("INSERT OR IGNORE INTO roadmap_skipped (handle, unit, at) VALUES (?, ?, ?)", (handle, unit, at))
         else:
-            c.execute("DELETE FROM roadmap_skipped WHERE unit = ?", (unit,))
+            c.execute("DELETE FROM roadmap_skipped WHERE handle = ? AND unit = ?", (handle, unit))
 
 
-def save_roadmap_state(**fields):
+def save_roadmap_state(handle, **fields):
     assert set(fields) <= {"current", "note", "note_at"}
     with db() as c:
-        c.execute("INSERT OR IGNORE INTO roadmap_state (id) VALUES (1)")
-        c.execute(f"UPDATE roadmap_state SET {', '.join(f'{k} = ?' for k in fields)}", tuple(fields.values()))
+        c.execute("INSERT OR IGNORE INTO roadmap_state (handle) VALUES (?)", (handle,))
+        c.execute(f"UPDATE roadmap_state SET {', '.join(f'{k} = ?' for k in fields)} WHERE handle = ?",
+                  (*fields.values(), handle))
 
 
-def add_roadmap_problem(unit, name, url):
+def add_roadmap_problem(handle, unit, name, url):
     with db() as c:
-        c.execute("INSERT INTO roadmap_added (unit, name, url) VALUES (?, ?, ?)", (unit, name, url))
+        c.execute("INSERT INTO roadmap_added (handle, unit, name, url) VALUES (?, ?, ?, ?)", (handle, unit, name, url))
 
 
-def remove_roadmap_problem(number):
+def remove_roadmap_problem(handle, number):
     with db() as c:
-        c.execute("DELETE FROM roadmap_added WHERE id = ?", (number,))
-        c.execute("DELETE FROM roadmap_items WHERE id = ?", (f"own:{number}",))
+        c.execute("DELETE FROM roadmap_added WHERE handle = ? AND id = ?", (handle, number))
+        c.execute("DELETE FROM roadmap_items WHERE handle = ? AND id = ?", (handle, f"own:{number}"))

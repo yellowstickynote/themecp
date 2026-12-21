@@ -31,7 +31,7 @@ async function api(path,body){
 }
 
 // ---------- play ----------
-let ready=false,wasRound=false,shownHandle;
+let ready=false,wasRound=false,shownHandle,deadline=null;  // deadline: when the open round ends, by this clock
 function render(s){
   if(!ready){
     for(const [v,t] of [["none","None (any topic)"],["random","Random theme"],...s.topics.map(t=>[t,t])]) $("topic").add(new Option(t,v));
@@ -40,10 +40,10 @@ function render(s){
   if(s.handle!==shownHandle){  // logged in or out
     shownHandle=s.handle;
     $("level").value=s.level||"";
-    for(const n of ["profile","history","upsolve"]) $("n-"+n).hidden=!s.handle;
-    if(!s.handle&&location.hash&&!["#play","#roadmap"].includes(location.hash)) location.hash="#play";
+    for(const n of ["group","profile","history","upsolve"]) $("n-"+n).hidden=!s.handle;
+    if(!s.handle&&location.hash&&location.hash!=="#play") location.hash="#play";
   }
-  $("n-roadmap").hidden=!s.roadmap;
+  $("n-roadmap").hidden=!s.roadmap||!s.handle;
   $("who").hidden=!s.handle;
   if(s.handle) $("who").innerHTML=`${hc(s.handle,s.estimate)}${s.estimate?` ${rc(s.estimate)}`:""} <button id="logout">Log out</button>`;
   $("badge").textContent=s.todo?` (${s.todo})`:"";
@@ -52,13 +52,19 @@ function render(s){
   wasRound=!!r;
   $("login").hidden=!!s.handle;
   $("setup").hidden=!s.handle||!!r;$("round").hidden=!r;$("result").hidden=!s.handle||!l;
+  deadline=r?Date.now()+r.left*1000:null;
   if(r){
-    $("clock").textContent=`${Math.floor(r.left/60)}:${String(r.left%60).padStart(2,"0")}`;
+    drawClock();
     $("info").textContent=`Level ${r.level}. Theme: ${r.topic||"none"}.${r.hard?" Hardcore mode.":""} Penalty: ${r.penalty}.`;
     $("list").innerHTML=r.problems.map((p,i)=>`<li><a href="${esc(p.url)}" target="_blank" rel="noopener">Problem ${"ABCD"[i]}</a><span>${pen(p)} <span class="ok">${p.solved?"Solved":""}</span></span></li>`).join("");
   }
   if(l) $("result").innerHTML=`<h2>${l.busted?"Wrong submission, round over":"Round over"}</h2><p>${l.solved}/4 solved${l.penalty!=null?`, penalty ${l.penalty}`:""}. ${l.hard?" Hardcore round: level and rating unchanged.":` Level ${l.from} is now ${l.to}.`}</p>`+
     (l.performance!=null?`<p>Performance ${rc(l.performance)} <span class="dim">(${parts(l.parts)})</span>. Estimated rating ${delta(l.estimate_before,l.estimate_after)}.</p>`:"")+(l.solved<4?`<p><a class="button" href="#upsolve">Upsolve</a></p>`:"");
+}
+function drawClock(){
+  const left=Math.max(0,Math.round((deadline-Date.now())/1000));
+  $("clock").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;
+  return left;
 }
 async function call(path,body){
   try{render(await api(path,body));if(body!==undefined) say("")}catch(e){say(e.message,true)}
@@ -161,6 +167,58 @@ async function showProfile(){
   }catch(e){say(e.message,true)}
 }
 
+// ---------- group ----------
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()/1000-t)/60));return m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${plural(Math.round(m/1440),"day")} ago`};
+const share=(a,b)=>b?Math.round(100*a/b)+"%":"–";
+function groupGraph(members,color){
+  // everyone's estimated rating over time, each line named at its end
+  const lines=members.filter(m=>m.graph.length>1);
+  if(!lines.length) return `<p class="dim">The graph starts after the first round.</p>`;
+  const W=1000,H=300,L=44,R=170,T=12,B=24,all=lines.flatMap(m=>m.graph);
+  const t0=Math.min(...all.map(p=>p.t)),t1=Math.max(...all.map(p=>p.t),t0+1),v=all.map(p=>p.estimate);
+  const lo=Math.floor((Math.min(...v)-50)/100)*100,hi=Math.ceil((Math.max(...v)+50)/100)*100;
+  const x=t=>L+(t-t0)/(t1-t0)*(W-L-R),y=e=>T+(hi-e)*(H-T-B)/(hi-lo),step=hi-lo>800?200:100;
+  let svg="";
+  for(let e=lo;e<=hi;e+=step) svg+=`<line x1="${L}" x2="${W-R}" y1="${y(e)}" y2="${y(e)}" stroke="var(--line)"/><text x="${L-6}" y="${y(e)+4}" text-anchor="end">${e}</text>`;
+  let floor=-Infinity;  // keeps the names from overlapping
+  for(const m of [...lines].sort((a,b)=>b.graph.at(-1).estimate-a.graph.at(-1).estimate)){
+    const c=color(m.handle),end=m.graph.at(-1),ly=Math.max(y(end.estimate)+4,floor+16);floor=ly;
+    svg+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${m.graph.map(p=>`${x(p.t)},${y(p.estimate)}`).join(" ")}"/>`;
+    svg+=m.graph.map(p=>`<g><title>${esc(m.handle)}\n${when(p.t)}\nEstimated rating ${p.estimate}</title><circle cx="${x(p.t)}" cy="${y(p.estimate)}" r="4" fill="${c}" stroke="var(--panel)" stroke-width="2"/><circle cx="${x(p.t)}" cy="${y(p.estimate)}" r="12" fill="transparent"/></g>`).join("");
+    svg+=`<line x1="${x(end.t)+7}" y1="${y(end.estimate)}" x2="${W-R+14}" y2="${ly-4}" stroke="${c}" opacity=".5"/><text class="name" x="${W-R+18}" y="${ly}">${esc(m.handle)}</text>`;
+  }
+  svg+=`<text x="${L}" y="${H-6}">${day(t0)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${day(t1)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Estimated rating of each member over time">${svg}</svg>`;
+}
+function drawGroup(d){
+  if(!d.members.length){$("v-group").innerHTML=`<p class="dim">Nobody has played yet. Everyone who starts a round shows up here.</p>`;return}
+  const names=d.members.map(m=>m.handle).sort(),color=h=>names.indexOf(h)<3?`var(--s${names.indexOf(h)+1})`:"var(--dim)";
+  const swatch=h=>`<i class="swatch" style="background:${color(h)}"></i>`,est=Object.fromEntries(d.members.map(m=>[m.handle,m.estimate]));
+  const who=h=>hc(h,est[h]);
+  const playing=d.playing.length?`<section class="card"><h2>Playing now</h2>${d.playing.map(p=>`<p>${who(p.handle)}: level ${p.level}${p.topic?`, ${esc(p.topic)}`:""}${p.hard?", hardcore":""}. ${p.solved}/4 solved, ${Math.ceil(p.left/60)} min left.</p>`).join("")}</section>`:"";
+  const table=`<table class="compact"><tr><th>Member</th><th class="num">Est. rating</th><th class="num">Level</th><th class="num">Rounds</th><th class="num">Last 7 days</th><th class="num">Solved</th><th class="num">Rate</th><th class="num">Upsolved</th><th>Last round</th></tr>
+    ${d.members.map(m=>`<tr><td>${swatch(m.handle)}${who(m.handle)}</td><td class="num">${rc(m.estimate)}</td><td class="num">${m.level??"–"}</td><td class="num">${m.rounds}</td><td class="num">${m.week}</td><td class="num">${m.solved}/${m.tried}</td><td class="num">${share(m.solved,m.tried)}</td><td class="num">${m.upsolved}</td><td class="dim">${m.last?ago(m.last):"–"}</td></tr>`).join("")}</table>`;
+  const cell=v=>v?`<td class="num" style="background:color-mix(in oklab,var(--heat) ${Math.round(45*v.solved/v.tried)}%,transparent)">${share(v.solved,v.tried)} <span class="dim">${v.solved}/${v.tried}</span></td>`:`<td class="num dim">–</td>`;
+  const tags=`<table class="compact"><tr><th>Topic</th>${names.map(n=>`<th class="num">${esc(n)}</th>`).join("")}<th class="num">Together</th><th></th></tr>
+    ${d.tags.map(t=>`<tr><td>${esc(t.tag)}</td>${names.map(n=>cell(t.by[n])).join("")}<td class="num">${share(t.solved,t.tried)}</td><td>${t.weak?`<span class="bad">▼ weak</span>`:""}</td></tr>`).join("")}</table>`;
+  const recent=`<table class="compact"><tr><th>When</th><th>Member</th><th class="num">Level</th><th class="num">Solved</th><th class="num">Perf.</th><th>Rating</th></tr>
+    ${d.recent.map(r=>`<tr><td title="${esc(when(r.start))}">${ago(r.start)}</td><td>${who(r.handle)}</td><td class="num">${r.level}</td><td class="num">${r.solved}/4${r.hard?` <span class="dim">hardcore</span>`:""}</td><td class="num">${rc(r.performance)}</td><td>${r.estimate_after!=null?shortDelta(r.estimate_before,r.estimate_after):"–"}</td></tr>`).join("")}</table>`;
+  const missed=d.missed.length?`<table class="compact"><tr><th>Problem</th><th class="num">Rating</th><th>Missed by</th></tr>
+    ${d.missed.map(p=>`<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td class="num">${rc(p.rating)}</td><td>${p.by.map(who).join(", ")}</td></tr>`).join("")}</table>`
+    +(d.missed_total>d.missed.length?`<p class="dim">Showing ${d.missed.length} of ${d.missed_total}, the ones several of you missed first.</p>`:""):`<p class="dim">Nothing open. Every missed problem has been upsolved.</p>`;
+  $("v-group").innerHTML=`${playing}<section class="card"><h2>Members</h2><div class="scroll">${table}</div></section>
+    <section class="card"><h2>Estimated rating</h2><div class="scroll">${groupGraph(d.members,color)}</div></section>
+    <section class="card"><h2>Topics</h2><p class="dim">Share of problems solved in rounds. ▼ weak: everyone who has tried it at least twice solves less than half.</p><div class="scroll">${tags}</div></section>
+    <div class="grid"><section class="card"><h2>Recent rounds</h2><div class="scroll">${recent}</div></section>
+    <section class="card"><h2>Still to upsolve, together</h2><div class="scroll">${missed}</div></section></div>`;
+}
+async function showGroup(){
+  try{
+    drawGroup(await api("/api/group"));
+    drawGroup(await api("/api/group/refresh",{}));  // scores rounds that ended while their player was away
+  }catch(e){say(e.message,true)}
+}
+
 // ---------- upsolve ----------
 let lastUp={todo:[],done:0,checked:null},upBusy=false;
 function drawUpsolve(checking){
@@ -224,7 +282,7 @@ const pill=s=>`<span class="pill s-${s}">${STAGES[s]}</span>`;
 const unitState=u=>`${pill(u.stage)} <span class="count" title="Core problems solved">★ ${u.core_done}/${u.core_total}</span>`;
 function drawRoadmap(){
   const d=road;
-  if(!d.units.length){$("v-roadmap").innerHTML=`<p class="dim">No roadmap.json yet. The README says what goes in it.</p>`;return}
+  if(!d.units.length){$("v-roadmap").innerHTML=`<p class="dim">There is no roadmap.</p>`;return}
   const u=d.units.find(x=>x.n===d.current),left=daysTo(d.today,u.end),gap=d.finished-d.planned;
   const pace=d.today<d.starts?`The calendar starts on ${dm(d.starts)}.`:`${plural(d.finished,"unit")} finished, the calendar says ${d.planned}: ${gap>0?`<span class="ok">${gap} ahead</span>`:gap<0?`<span class="bad">${-gap} behind</span>`:`<span class="ok">on track</span>`}.`;
   const days=u.status!=="open"?"":d.today<u.start?`planned for ${dm(u.start)} to ${dm(u.end)}`:left<0?`planned until ${dm(u.end)}`:left===0?"last day":`${plural(left,"day")} left`;
@@ -269,7 +327,7 @@ $("v-roadmap").addEventListener("toggle",e=>{
 },true);
 
 // ---------- pages ----------
-const views=["play","roadmap","profile","history","upsolve"];
+const views=["play","roadmap","group","profile","history","upsolve"];
 function route(){
   const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"play";
   for(const n of views){
@@ -278,10 +336,27 @@ function route(){
   }
   say("");
   if(v==="roadmap") showRoadmap();
+  if(v==="group") showGroup();
   if(v==="history") showHistory();
   if(v==="profile") showProfile();
   if(v==="upsolve") showUpsolve();
 }
 addEventListener("hashchange",route);
-async function poll(){await call("/api/state");setTimeout(poll,1000)}
-route();poll();
+// During a round: look at Codeforces every 10 seconds, and as soon as time is up or you come back to
+// this tab. Otherwise once a minute, in case a round was started on another device.
+let checked=0,busy=false;
+async function poll(now){
+  if(busy||document.hidden||shownHandle===null&&!now) return;
+  if(!now&&Date.now()-checked<(deadline?1e4:6e4)) return;
+  busy=true;
+  if(deadline) await call("/api/check",{}); else await call("/api/state");
+  checked=Date.now();busy=false;
+}
+let left=null;
+setInterval(()=>{
+  const before=left;
+  left=deadline?drawClock():null;
+  poll(left===0&&before>0);
+},1000);
+document.addEventListener("visibilitychange",()=>poll(!document.hidden));
+(async()=>{await call("/api/state");route();poll(!!deadline)})();

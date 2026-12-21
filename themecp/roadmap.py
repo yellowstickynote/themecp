@@ -4,7 +4,7 @@ roadmap.json holds {"units": [...], "pauses": [...]}; see the README for the fie
 """
 import json
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from urllib.parse import urlparse
 
 from . import config, store
@@ -64,7 +64,7 @@ def build(data, saved, today):
         for p in u["returns"]:
             due = p["due"]
             if finished and last:
-                due = min(date.fromtimestamp(last) + timedelta(weeks=p["weeks"]),
+                due = min(datetime.fromtimestamp(last, config.TZ).date() + timedelta(weeks=p["weeks"]),
                           date.fromisoformat(data["units"][-1]["end"]) + timedelta(weeks=3)).isoformat()
             if not done(p["id"]):
                 returns.append({**{k: p.get(k) for k in ("id", "name", "url", "rating", "level")}, "due": due})
@@ -102,12 +102,12 @@ def next_step(units, unit, due):
     return {"kind": "unit", "n": after["n"], "name": after["title"]} if after else {"kind": "end"}
 
 
-def view():
+def view(handle):
     data = load()
-    return build(data, store.roadmap(), date.today()) if data else {"units": []}
+    return build(data, store.roadmap(handle), datetime.now(config.TZ).date()) if data else {"units": []}
 
 
-# ---------- actions, each with the request body ----------
+# ---------- actions, each with the user and the request body ----------
 
 def _unit(title):
     data = load()
@@ -116,9 +116,9 @@ def _unit(title):
     return title
 
 
-def _item(i):
+def _item(handle, i):
     data = load() or {"units": []}
-    known = {f'own:{a["id"]}' for a in store.roadmap()["added"]}
+    known = {f'own:{a["id"]}' for a in store.roadmap(handle)["added"]}
     for u in data["units"]:
         known |= {p["id"] for p in u["variations"] + u["returns"]} | {"task:" + t for t in u.get("tasks", [])}
         known |= {"read:" + link for links in u["links"].values() for _, link, *_ in links}
@@ -127,42 +127,42 @@ def _item(i):
     return i
 
 
-def tick(body):
-    store.save_roadmap_item(_item(body["id"]), "done", bool(body["done"]), int(time.time()))
+def tick(handle, body):
+    store.save_roadmap_item(handle, _item(handle, body["id"]), "done", bool(body["done"]), int(time.time()))
 
 
-def move(body):
-    store.save_roadmap_item(_item(body["id"]), "core", bool(body["core"]))
+def move(handle, body):
+    store.save_roadmap_item(handle, _item(handle, body["id"]), "core", bool(body["core"]))
 
 
-def skip(body):
-    store.skip_roadmap_unit(_unit(body["unit"]), bool(body["skipped"]), int(time.time()))
+def skip(handle, body):
+    store.skip_roadmap_unit(handle, _unit(body["unit"]), bool(body["skipped"]), int(time.time()))
 
 
-def choose(body):
-    store.save_roadmap_state(current=_unit(body["unit"]))
+def choose(handle, body):
+    store.save_roadmap_state(handle, current=_unit(body["unit"]))
 
 
-def note(body):
+def note(handle, body):
     text = str(body["text"]).strip()[:500]
-    store.save_roadmap_state(note=text, note_at=int(time.time()) if text else None)
+    store.save_roadmap_state(handle, note=text, note_at=int(time.time()) if text else None)
 
 
-def add(body):
+def add(handle, body):
     link, name = str(body["url"]).strip(), str(body["name"]).strip()
     parsed = urlparse(link)
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         raise ValueError("Paste the full link, starting with https://")
     if not name:
         raise ValueError("Give the problem a name.")
-    store.add_roadmap_problem(_unit(body["unit"]), name[:200], link)
+    store.add_roadmap_problem(handle, _unit(body["unit"]), name[:200], link)
 
 
-def remove(body):
-    i = _item(body["id"])
+def remove(handle, body):
+    i = _item(handle, body["id"])
     if not i.startswith("own:"):
         raise ValueError("Only problems you added can be removed.")
-    store.remove_roadmap_problem(int(i[4:]))
+    store.remove_roadmap_problem(handle, int(i[4:]))
 
 
 ACTIONS = {"tick": tick, "move": move, "skip": skip, "choose": choose, "note": note, "add": add, "remove": remove}

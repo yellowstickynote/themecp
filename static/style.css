@@ -1,10 +1,12 @@
 /* Gruvbox, with text tuned to at least 4.5:1 contrast on both background and cards */
 :root{color-scheme:dark;--bg:#1d2021;--panel:#282828;--line:#504945;--fg:#fbf1c7;--dim:#c9b99a;--accent:#fabd2f;--accent-ink:#1d2021;
   --link:#8ec4b8;--ok:#c6c92e;--up:#99d6a0;--bad:#ff6b5b;
-  --r-gray:#b4b4b4;--r-green:#5fd35f;--r-cyan:#3fe0d0;--r-blue:#9aafff;--r-violet:#e683e6;--r-orange:#ffad4d;--r-red:#ff6b6b;--r-black:#fff}
+  --r-gray:#b4b4b4;--r-green:#5fd35f;--r-cyan:#3fe0d0;--r-blue:#9aafff;--r-violet:#e683e6;--r-orange:#ffad4d;--r-red:#ff6b6b;--r-black:#fff;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--heat:#3987e5}
 @media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#fbf1c7;--panel:#f2e5bc;--line:#d5c4a1;--fg:#1d2021;--dim:#4a403a;--accent:#9a3200;--accent-ink:#fbf1c7;
   --link:#055566;--ok:#5c5800;--up:#2f6142;--bad:#8a0005;
-  --r-gray:#606060;--r-green:#006b00;--r-cyan:#00706a;--r-blue:#0000e0;--r-violet:#940094;--r-orange:#8f4c00;--r-red:#c00000;--r-black:#000}}
+  --r-gray:#606060;--r-green:#006b00;--r-cyan:#00706a;--r-blue:#0000e0;--r-violet:#940094;--r-orange:#8f4c00;--r-red:#c00000;--r-black:#000;
+  --s1:#1c5cab;--s2:#b5411a;--s3:#0b7a55;--heat:#1c5cab}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none}
@@ -50,6 +52,8 @@ table.compact td,table.compact th{padding:.35rem 1rem .35rem 0;white-space:nowra
 .stats div{display:flex;flex-direction:column}.stats dt{color:var(--dim);font-size:.85rem}.stats dd{margin:0;font-size:1.15rem}
 .rank{font-size:1rem;margin:0}.big{font-size:1.8rem;margin:.1rem 0 .5rem}
 svg text{fill:var(--dim);font:12px "JetBrains Mono",ui-monospace,monospace}
+svg text.name{fill:var(--fg);font-size:14px}
+.swatch{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.6rem}
 /* roadmap */
 input[type=checkbox]{display:inline-block;width:1.05rem;height:1.05rem;margin:0;padding:0;vertical-align:-.15rem;accent-color:var(--accent)}
 .ticks{margin:.35rem 0;display:flex;flex-wrap:wrap;gap:.2rem 1.25rem}
@@ -80,3 +84,5 @@ summary{display:flex;gap:1rem;padding:.5rem 0;cursor:pointer}
 summary::before{content:"▸";color:var(--dim)}details[open] summary::before{content:"▾"}
 summary .t{flex:1}summary .num{min-width:13rem}
 .now{color:var(--accent)}
+@media(max-width:40rem){main{padding:.75rem}nav{padding:.8rem .75rem;gap:.6rem 1rem}#who{margin-left:0;width:100%}
+  .grid{grid-template-columns:minmax(0,1fr)}svg{min-width:40rem}form.add{flex-wrap:wrap}summary{flex-wrap:wrap}}

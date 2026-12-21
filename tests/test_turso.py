@@ -27,7 +27,7 @@ class FakeTurso:
                     cur = self.db.execute(r["stmt"]["sql"], [turso.decode(a) for a in r["stmt"]["args"]])
                     result = {"cols": [{"name": c[0]} for c in cur.description or []],
                               "rows": [[turso.encode(v) for v in row] for row in cur.fetchall()],
-                              "last_insert_rowid": str(cur.lastrowid)}
+                              "last_insert_rowid": str(cur.lastrowid), "affected_row_count": max(0, cur.rowcount)}
                 closed = closed or r["type"] == "close"
                 out.append({"type": "ok", "response": {"type": r["type"], "result": result}})
             except sqlite3.Error as e:
@@ -39,6 +39,7 @@ class FakeTurso:
 class TursoTest(unittest.TestCase):
     def setUp(self):
         self.fake = FakeTurso()
+        self.addCleanup(self.fake.db.close)
         for target, name, value in [(turso, "post", self.fake.post), (store.config, "TURSO_URL", "x"),
                                     (store.config, "TURSO_TOKEN", "x")]:
             patcher = mock.patch.object(target, name, value)
@@ -58,11 +59,19 @@ class TursoTest(unittest.TestCase):
         self.assertEqual(back["problems"], rnd["problems"])
         self.assertEqual((back["id"], back["minutes"], len(back["submissions"])), (rnd["id"], 60.0, 59))
 
+    def test_a_closed_round_is_not_saved_again(self):
+        store.add_user("Tester", 1500)
+        rnd = {"handle": "Tester", "level": 5, "start": 1000, "end": 4600, "minutes": 60, "to": 6,
+               "problems": [meta(1500, "A", 1000, "A")]}
+        store.save_round(rnd)
+        rnd["finished"] = 4600
+        self.assertEqual([store.save_round(rnd), store.save_round(rnd)], [True, False])
+
     def test_a_failed_statement_undoes_the_whole_block(self):
         with self.assertRaises(sqlite3.IntegrityError):
             with store.db() as c:
                 c.execute("INSERT INTO users (handle) VALUES ('a')")
-                c.execute("INSERT INTO session (id, handle) VALUES (1, 'nobody')")  # no such user
+                c.execute("INSERT INTO roadmap_state (handle) VALUES ('nobody')")  # no such user
                 c.execute("INSERT INTO users (handle) VALUES ('b')")
         self.assertIsNone(store.get_user("a"))
         self.assertIsNone(store.get_user("b"))

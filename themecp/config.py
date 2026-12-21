@@ -1,6 +1,7 @@
 """Paths, the level table and other fixed settings."""
 import csv
 import os
+from datetime import timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +18,8 @@ TEST_DB = None  # the tests put a throwaway SQLite file here, so they never reac
 ROADMAP = ROOT / "roadmap.json"  # optional; the Roadmap page is hidden without it
 STATIC = ROOT / "static"
 PORT = 8000
+TZ = timezone(timedelta(hours=1))  # Tunisia: decides which day it is for the roadmap and "days played"
+HOSTED = bool(os.environ.get("VERCEL"))  # running on Vercel rather than on your own computer
 
 TOPICS = ["greedy", "dp", "math", "constructive algorithms", "data structures",
           "brute force", "binary search", "graphs", "dfs and similar", "trees",

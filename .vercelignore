@@ -1,0 +1,11 @@
+.env
+.env.*
+themecp.db*
+roadmap.json.*
+.git
+tests
+docs
+analyze.py
+server.py
+__pycache__
+*.md
