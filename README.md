@@ -5,7 +5,11 @@ ThemeCP is a small app for practising competitive programming. It gives you four
 clock. You solve them on Codeforces as usual. The app watches your submissions, scores the round,
 makes the next one harder or easier, and keeps track of how you're doing.
 
-It runs on your own computer and opens in your browser. It needs Python and a free online database.
+Put it online for free and a small team can use it by opening a link: everyone has their own rounds and
+roadmap, and a Group page compares you. It also runs on your own computer.
+
+**Invited to a team's ThemeCP?** There is nothing to install. Open the link you got and go to
+[Your first round](#your-first-round).
 
 ![A round in progress: the clock, four problems, two of them solved](docs/round.png)
 
@@ -26,8 +30,7 @@ It runs on your own computer and opens in your browser. It needs Python and a fr
 - **Nothing gets lost.** Problems you miss wait on a list until you solve them.
 
 The idea of ThemeCPs comes from pwned's Codeforces post
-[Train Better with ThemeCPs](https://codeforces.com/blog/entry/136704). This is a separate app
-that runs locally.
+[Train Better with ThemeCPs](https://codeforces.com/blog/entry/136704). This is a separate app.
 
 **New to the words?**
 
@@ -119,6 +122,25 @@ journalctl --user -u themecp -f           # see what it prints
 systemctl --user disable --now themecp    # stop it and don't start it again
 ```
 
+### Put it online for your team
+
+[Vercel](https://vercel.com)'s free Hobby plan is enough. You need [Node.js](https://nodejs.org) for its
+command-line tool. After steps 1 to 3, in the ThemeCP folder:
+
+```sh
+npx vercel login
+npx vercel link
+npx vercel env add TURSO_URL production      # paste the same values as in .env
+npx vercel env add TURSO_TOKEN production
+npx vercel deploy --prod                     # also after every change
+```
+
+It prints the address to share. In `vercel.json`, `regions` is set to Frankfurt (`fra1`): choose the
+[region](https://vercel.com/docs/regions) closest to your database.
+
+**There are no passwords.** Anyone who has the address can log in under any handle, so share it only with
+your team.
+
 ### Updating
 
 Stop the app, run `git pull` in its folder, and start it again. Your data stays. If you downloaded
@@ -178,9 +200,9 @@ free. For example:
 **Hardcore rounds** end at the first wrong submission. They are for practising care: they don't
 change your level, rating or statistics.
 
-**Closing the browser is fine.** The app keeps checking about every 8 seconds while it runs. If the
-app itself was stopped, it catches up when you start it again, because Codeforces records when you
-submitted. The clock doesn't stop in the meantime.
+**Closing the browser is fine.** During a round the page checks Codeforces every 10 seconds. If you leave,
+the round is scored the next time you open the app, or when a teammate opens the Group page. The result is
+the same, because Codeforces records when you submitted. The clock doesn't stop in the meantime.
 
 ## The pages
 
@@ -188,9 +210,12 @@ submitted. The clock doesn't stop in the meantime.
 |---|---|
 | **Play** | Start a round, see the clock and your results |
 | **Roadmap** | Follow a study plan. A [ready one](#roadmap-optional) is included |
+| **Group** | Everyone side by side: ratings, topics, recent rounds, who is playing, and problems left to upsolve |
 | **Profile** | Your estimated rating over time, and how often you solve each rating and topic |
 | **History** | Every round. Hover over a problem for its name and how long you took, or over a performance to see what it's made of |
 | **Upsolve** | Problems you missed. Opening the page checks Codeforces and takes off the ones you've solved since |
+
+![The Group page: members, their ratings over time and topics](docs/group.png)
 
 ![The Profile page: statistics and the rating graph](docs/profile.png)
 
@@ -267,20 +292,19 @@ or from 1400 if you have none.
 
 It's only an estimate, and it never changes your real Codeforces rating. The numbers behind it, in
 [`themecp/rating.py`](themecp/rating.py), were measured on 42,500 results from 17 rated Codeforces
-rounds. After changing them, stop the app and run `python3 server.py --replay` to recompute your
-past rounds.
+rounds. After changing them, stop the app and run `python3 server.py --replay` to recompute
+everyone's past rounds.
 
 ## Your data
 
-**It's in your own Turso database.** The page can only be opened from the same computer. Besides
-Turso, the app talks to Codeforces only, and sends it nothing except your handle. Keep `.env`
+**It's in your own Turso database.** Besides Turso (and Vercel, if you put it
+online), the app talks to Codeforces only, and sends it nothing except your handle. Keep `.env`
 private: whoever has the token can read and change your data.
 
 To back it up with the [Turso command line](https://docs.turso.tech/cli), run
 `turso db shell your-database .dump > backup.sql`.
 
-Several people can use the same copy by logging out and in. Each handle has its own rounds and
-rating, but roadmap progress is shared.
+Each handle has its own rounds, rating and roadmap progress. A cookie remembers who you are in each browser.
 
 **For your own analysis:** it's an SQLite database. The `results` view has one row per problem of every
 finished round, with rating, tags, wrong answers, penalty and times:
@@ -300,6 +324,7 @@ There is no settings page. Restart the app after changing any of these:
 |---|---|
 | How hard a level is | `levels.csv`: `p1` to `p4` are the four ratings, and `performance` decides who starts there |
 | The port (8000) | `PORT` in `themecp/config.py` |
+| When a new day starts | `TZ` in `themecp/config.py`. It is set to Tunisian time |
 | The topics you can choose | `TOPICS` in `themecp/config.py`, with Codeforces tag names |
 | How the rating is estimated | The constants at the top of `themecp/rating.py` |
 
@@ -315,9 +340,8 @@ Add `--dry-run` to only see the result.
 | "Codeforces didn't answer" | Check the spelling of your handle and whether [codeforces.com](https://codeforces.com) opens. It is sometimes down, often around contests |
 | "Not enough unseen problems" | Few problems have that topic at that level. Choose another topic, or none |
 | A solved problem isn't marked | Check that you submitted from the account you logged in with, before time ran out, and that Codeforces has finished testing |
-| "Finish or end the round before logging out" | End the open round first |
 | No Roadmap in the menu | `roadmap.json` must be in the same folder as `server.py` |
-| The page doesn't open under another name or from another device | Use exactly `http://127.0.0.1:8000` or `http://localhost:8000`. Other addresses are refused on purpose |
+| Running it yourself, the page doesn't open under another name or from another device | Use exactly `http://127.0.0.1:8000` or `http://localhost:8000`. Other addresses are refused on purpose |
 
 Still stuck? The terminal shows the details of an error. You can
 [open an issue](https://github.com/yellowstickynote/themecp/issues) with them.
@@ -325,12 +349,12 @@ Still stuck? The terminal shows the details of an error. You can
 ## The code
 
 Plain Python from the standard library on the server, and plain HTML, CSS and JavaScript in the
-browser, without a build step. The browser asks the local server, and a background thread judges the
-open round:
+browser, without a build step. The server judges a round
+when someone looks at it, so nothing has to run in between:
 
 ```mermaid
 flowchart LR
-    B["Browser<br>static/"] <--> W["Local server<br>web.py, views.py"]
+    B["Browser<br>static/"] <--> W["Server<br>web.py, views.py"]
     W <--> R["Rounds<br>rounds.py, judge.py, rating.py"]
     R <--> S[("Turso database<br>store.py, turso.py")]
     R <--> C["Codeforces API<br>cf.py"]
@@ -348,7 +372,8 @@ flowchart LR
 | `themecp/rounds.py` | Logging in, starting and checking rounds, upsolves |
 | `themecp/roadmap.py` | The Roadmap page: progress, next step, actions |
 | `themecp/views.py` | The data each page shows |
-| `themecp/web.py` | The local web server and the background check |
+| `themecp/web.py` | The web server, on Vercel or on your computer |
+| `api/index.py`, `vercel.json` | Running it on Vercel |
 | `static/` | The page itself |
 | `levels.csv`, `analyze.py` | The levels, and the script that rebuilds them |
 | `tests/` | Tests, including a whole round against a fake Codeforces |

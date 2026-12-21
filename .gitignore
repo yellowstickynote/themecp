@@ -4,3 +4,4 @@ themecp.db*
 roadmap.json.*
 .env
 .vercel
+.env*
