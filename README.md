@@ -237,7 +237,8 @@ app, which uses [`roadmap.json`](roadmap.json).
 - You tick everything by hand. The app doesn't look up whether you solved a roadmap problem.
 - ★ means core or must read, ☆ means optional. Click a star to change it.
 - Hints are hidden. Show one with **Show hint**, or all of them with **Show all hints**.
-- A unit is done when its core problems are ticked. You can skip units, work on them in any order,
+- A unit is done when you mark it done, with **Mark this unit done**. Ticking its problems doesn't do that,
+  so finish the reading first. You can skip units, work on them in any order,
   and add your own problems by link.
 - Return problems come back some weeks after you finish a unit, without saying which topic they
   belong to, to see whether you still recognise it.

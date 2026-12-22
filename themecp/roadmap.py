@@ -1,4 +1,5 @@
-"""The study roadmap: units from roadmap.json, progress from the database. Everything is ticked by hand.
+"""The study roadmap: units from roadmap.json, progress from the database. Everything is ticked by hand,
+and a unit is done only when you mark it done: ticking all its problems doesn't do that.
 
 roadmap.json holds {"units": [...], "pauses": [...]}; see the README for the fields.
 """
@@ -18,7 +19,7 @@ def load():
 def build(data, saved, today):
     """What the page shows. A problem ticked without a date was solved before the roadmap started:
     it counts as done, but doesn't start its unit."""
-    items, skipped = saved["items"], saved["skipped"]
+    items, skipped, marked = saved["items"], saved["skipped"], saved["done"]
 
     def done(i):
         return bool(items.get(i, {}).get("done"))
@@ -44,8 +45,8 @@ def build(data, saved, today):
                                 "done": done("read:" + link)})
         tasks = [{"id": "task:" + t, "name": t, "done": done("task:" + t)} for t in u.get("tasks", [])]
         core = [p for p in problems if p["core"]]
-        finished = bool(core) and all(p["done"] for p in core)
-        status = "skipped" if u["title"] in skipped else "done" if finished else "open"
+        status = "skipped" if u["title"] in skipped else "done" if u["title"] in marked else "open"
+        finished = status == "done"
         docs = [r for r in reading if r["core"]]
         ticked = any(ticked_at(x["id"]) for x in problems + reading + tasks)
         stage = (status if status != "open" else "read" if docs and all(r["done"] for r in docs)
@@ -55,16 +56,15 @@ def build(data, saved, today):
                       "core_done": sum(p["done"] for p in core), "core_total": len(core),
                       "docs_done": sum(r["done"] for r in docs), "docs_total": len(docs)})
 
-        # Return problems count from the day the unit was finished. A unit that was only started keeps
+        # Return problems count from the day the unit was marked done. A unit that was only started keeps
         # the planned dates; one that was skipped or never touched brings none back.
         ticks = [x for x in problems + reading if ticked_at(x["id"])]
         if status == "skipped" or not (finished or ticks):
             continue
-        last = max((ticked_at(p["id"]) for p in core if ticked_at(p["id"])), default=None)
         for p in u["returns"]:
             due = p["due"]
-            if finished and last:
-                due = min(datetime.fromtimestamp(last, config.TZ).date() + timedelta(weeks=p["weeks"]),
+            if finished:
+                due = min(datetime.fromtimestamp(marked[u["title"]], config.TZ).date() + timedelta(weeks=p["weeks"]),
                           date.fromisoformat(data["units"][-1]["end"]) + timedelta(weeks=3)).isoformat()
             if not done(p["id"]):
                 returns.append({**{k: p.get(k) for k in ("id", "name", "url", "rating", "level")}, "due": due})
@@ -97,6 +97,8 @@ def next_step(units, unit, due):
     task = next((t for t in unit["tasks"] if not t["done"]), None)
     if task and unit["status"] != "skipped":
         return {"kind": "task", **task}
+    if unit["status"] == "open":
+        return {"kind": "finish", "n": unit["n"], "name": unit["title"]}
     later = [u for u in units if u["status"] == "open"]
     after = next((u for u in later if u["n"] > unit["n"]), later[0] if later else None)
     return {"kind": "unit", "n": after["n"], "name": after["title"]} if after else {"kind": "end"}
@@ -136,7 +138,11 @@ def move(handle, body):
 
 
 def skip(handle, body):
-    store.skip_roadmap_unit(handle, _unit(body["unit"]), bool(body["skipped"]), int(time.time()))
+    store.close_roadmap_unit(handle, _unit(body["unit"]), "skipped", bool(body["skipped"]), int(time.time()))
+
+
+def finish(handle, body):
+    store.close_roadmap_unit(handle, _unit(body["unit"]), "done", bool(body["done"]), int(time.time()))
 
 
 def choose(handle, body):
@@ -165,4 +171,4 @@ def remove(handle, body):
     store.remove_roadmap_problem(handle, int(i[4:]))
 
 
-ACTIONS = {"tick": tick, "move": move, "skip": skip, "choose": choose, "note": note, "add": add, "remove": remove}
+ACTIONS = {"tick": tick, "move": move, "skip": skip, "finish": finish, "choose": choose, "note": note, "add": add, "remove": remove}

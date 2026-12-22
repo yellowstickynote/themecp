@@ -43,15 +43,39 @@ class RoadmapTest(TempDB):
         for i in ids:
             roadmap.tick("Tester", {"id": i, "done": done})
 
-    def test_next_step_goes_from_reading_to_problems_to_tasks_to_the_next_unit(self):
+    def finish(self, n, done=True):
+        roadmap.finish("Tester", {"unit": f"Unit {n}", "done": done})
+
+    def test_next_step_goes_from_reading_to_problems_to_tasks_to_marking_done(self):
         steps = []
-        for _ in range(5):
+        for _ in range(7):
             step = self.see()["next"]
             steps.append((step["kind"], step.get("id", step["name"])))
-            if step["kind"] != "unit":
+            if step["kind"] == "finish":
+                self.finish(step["n"])
+            elif step["kind"] != "unit":
                 self.tick(step["id"])
         self.assertEqual(steps, [("read", "read:https://example.com/read1"), ("solve", "cf:1A"), ("solve", "cf:1B"),
+                                 ("task", "task:Template"), ("finish", "Unit 1"),
                                  ("read", "read:https://example.com/read2"), ("solve", "cf:2A")])
+
+    def test_ticking_everything_never_finishes_a_unit(self):
+        self.tick("cf:1A", "cf:1B", "cf:1C", "task:Template")  # all problems, but nothing read
+        first = self.see()["units"][0]
+        self.assertEqual((first["status"], first["stage"], self.see()["finished"]), ("open", "started", 0))
+        self.finish(1)
+        self.assertEqual((self.see()["units"][0]["status"], self.see()["finished"]), ("done", 1))
+        self.finish(1, done=False)
+        self.assertEqual(self.see()["units"][0]["status"], "open")
+
+    def test_a_unit_is_done_or_skipped_never_both(self):
+        self.finish(1)
+        roadmap.skip("Tester", {"unit": "Unit 1", "skipped": True})
+        self.assertEqual(self.see()["units"][0]["status"], "skipped")
+        self.finish(1)
+        self.assertEqual(self.see()["units"][0]["status"], "done")
+        roadmap.skip("Tester", {"unit": "Unit 1", "skipped": False})  # not skipped: stays done
+        self.assertEqual(self.see()["units"][0]["status"], "done")
 
     def test_a_unit_is_read_only_when_every_starred_document_is(self):
         data = json.loads(json.dumps(DATA))
@@ -68,6 +92,8 @@ class RoadmapTest(TempDB):
         roadmap.move("Tester", {"id": "read:https://e.com/d", "core": False})
         self.assertEqual((stage(), self.see()["next"]["kind"]), ("read", "solve"))
         self.tick("cf:1A", "cf:1B")
+        self.assertEqual(stage(), "read")  # not done until marked
+        self.finish(1)
         self.assertEqual(stage(), "done")
         roadmap.skip("Tester", {"unit": "Unit 1", "skipped": True})
         self.assertEqual(stage(), "skipped")
@@ -75,19 +101,17 @@ class RoadmapTest(TempDB):
     def test_a_chosen_unit_stays_current_after_it_is_finished(self):
         roadmap.choose("Tester", {"unit": "Unit 1"})
         self.tick("cf:1A", "cf:1B")
+        self.finish(1)
         seen = self.see()
         self.assertEqual((seen["current"], seen["next"]["kind"]), (1, "task"))
         self.tick("task:Template")
         self.assertEqual(self.see()["next"], {"kind": "unit", "n": 2, "name": "Unit 2"})
 
-    def test_optional_problems_are_not_needed_and_can_be_moved(self):
+    def test_optional_problems_are_not_counted_and_can_be_moved(self):
         self.tick("cf:1A", "cf:1B")
-        self.assertEqual(self.see()["units"][0]["status"], "done")
+        self.assertEqual(self.see()["units"][0]["core_done"], 2)
         roadmap.move("Tester", {"id": "cf:1C", "core": True})
-        self.assertEqual(self.see()["units"][0]["status"], "open")
-        roadmap.move("Tester", {"id": "cf:1C", "core": False})
-        self.tick("cf:1A", done=False)
-        self.assertEqual(self.see()["units"][0]["status"], "open")
+        self.assertEqual(self.see()["units"][0]["core_total"], 3)
 
     def test_problems_solved_before_count_until_unticked(self):
         store.save_roadmap_item("Tester", "cf:1A", "done", True)  # no date
@@ -105,11 +129,11 @@ class RoadmapTest(TempDB):
         roadmap.skip("Tester", {"unit": "Unit 2", "skipped": False})
         self.assertEqual(self.see()["finished"], 0)
 
-    def test_return_problems_follow_the_day_the_unit_was_finished(self):
+    def test_return_problems_follow_the_day_the_unit_was_marked_done(self):
         self.assertIsNone(self.see()["next_return"])  # nothing started
-        self.tick("cf:1A")
-        self.assertEqual(self.see()["next_return"], "2027-02-01")  # started: the planned date
-        self.tick("cf:1B")
+        self.tick("cf:1A", "cf:1B")
+        self.assertEqual(self.see()["next_return"], "2027-02-01")  # started, not done: the planned date
+        self.finish(1)
         due = datetime.fromtimestamp(time.time(), config.TZ).date() + timedelta(weeks=3)
         latest = date(2027, 1, 24) + timedelta(weeks=3)
         due = min(due, latest)
@@ -140,12 +164,13 @@ class RoadmapTest(TempDB):
                              (roadmap.add, {"unit": "Unit 1", "url": "https://a.b/c", "name": " "}),
                              (roadmap.add, {"unit": "Nope", "url": "https://a.b/c", "name": "x"}),
                              (roadmap.tick, {"id": "cf:9Z", "done": True}),
-                             (roadmap.remove, {"id": "cf:1A"}), (roadmap.choose, {"unit": "Nope"})]:
+                             (roadmap.remove, {"id": "cf:1A"}), (roadmap.choose, {"unit": "Nope"}),
+                             (roadmap.finish, {"unit": "Nope", "done": True})]:
             with self.assertRaises(ValueError):
                 action("Tester", body)
 
     def test_everyone_has_their_own_progress(self):
-        self.tick("cf:1A", "cf:1B")
+        self.finish(1)
         roadmap.skip("Tester", {"unit": "Unit 2", "skipped": True})
         roadmap.note("Tester", {"text": "mine"})
         roadmap.add("Tester", {"unit": "Unit 1", "url": "https://example.com/x", "name": "Mine"})

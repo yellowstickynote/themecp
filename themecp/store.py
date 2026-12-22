@@ -126,6 +126,12 @@ CREATE TABLE IF NOT EXISTS roadmap_skipped (
     at   INTEGER NOT NULL,
     PRIMARY KEY (handle, unit)
 );
+CREATE TABLE IF NOT EXISTS roadmap_done (  -- units you marked done; ticking problems never does it
+    handle TEXT NOT NULL COLLATE NOCASE REFERENCES users (handle),
+    unit TEXT NOT NULL,                 -- the unit's title
+    at   INTEGER NOT NULL,
+    PRIMARY KEY (handle, unit)
+);
 CREATE TABLE IF NOT EXISTS roadmap_added (  -- problems you added
     id   INTEGER PRIMARY KEY AUTOINCREMENT,  -- never reused, so old ticks can't reappear
     handle TEXT NOT NULL COLLATE NOCASE REFERENCES users (handle),
@@ -383,12 +389,13 @@ def add_upsolves(handle, solved):
 # ---------- roadmap ----------
 
 def roadmap(handle):
-    """A user's progress: ticks and moves by item id, skipped units, added problems, choice and note."""
+    """A user's progress: ticks and moves by item id, skipped and done units, added problems, choice and note."""
     with db() as c:
         rows = lambda table, order: c.execute(f"SELECT * FROM {table} WHERE handle = ? ORDER BY {order}", (handle,))
         state = rows("roadmap_state", "handle").fetchone()
         return {"items": {r["id"]: dict(r) for r in rows("roadmap_items", "id")},
                 "skipped": {r["unit"] for r in rows("roadmap_skipped", "unit")},
+                "done": {r["unit"]: r["at"] for r in rows("roadmap_done", "unit")},
                 "added": [dict(r) for r in rows("roadmap_added", "id")],
                 **(dict(state) if state else {"current": None, "note": None, "note_at": None})}
 
@@ -401,12 +408,16 @@ def save_roadmap_item(handle, item, field, value, at=None):
                   (int(value), at, handle, item))
 
 
-def skip_roadmap_unit(handle, unit, skipped, at):
+def close_roadmap_unit(handle, unit, how, on, at):
+    """Marks a unit skipped or done (how), or takes that back. A unit is never both."""
+    table = {"skipped": "roadmap_skipped", "done": "roadmap_done"}[how]
     with db() as c:
-        if skipped:
-            c.execute("INSERT OR IGNORE INTO roadmap_skipped (handle, unit, at) VALUES (?, ?, ?)", (handle, unit, at))
+        if on:
+            for other in ("roadmap_skipped", "roadmap_done"):
+                c.execute(f"DELETE FROM {other} WHERE handle = ? AND unit = ?", (handle, unit))
+            c.execute(f"INSERT INTO {table} (handle, unit, at) VALUES (?, ?, ?)", (handle, unit, at))
         else:
-            c.execute("DELETE FROM roadmap_skipped WHERE handle = ? AND unit = ?", (handle, unit))
+            c.execute(f"DELETE FROM {table} WHERE handle = ? AND unit = ?", (handle, unit))
 
 
 def save_roadmap_state(handle, **fields):

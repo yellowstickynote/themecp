@@ -277,17 +277,19 @@ function unitBody(u){
     ${u.reading.length?`<p><b>Reading</b> <span class="dim">★ must read: ${u.docs_done}/${u.docs_total} &nbsp; ☆ optional</span></p>`:""}
     ${Object.entries(sites).map(([s,l])=>`<p class="ticks"><span class="dim">${esc(s)}</span>${l.join("")}</p>`).join("")}
     <p>${hintsButton()}</p>
-    <div class="scroll"><table>${group("★ Core: needed to finish the unit",u.problems.filter(p=>p.core))}${group("☆ Optional: extra practice",u.problems.filter(p=>!p.core))}</table></div>
+    <div class="scroll"><table>${group("★ Core: solve these before marking the unit done",u.problems.filter(p=>p.core))}${group("☆ Optional: extra practice",u.problems.filter(p=>!p.core))}</table></div>
     ${u.tasks.map(t=>`<p class="ticks"><label class="tick">${tickBox(t)} ${esc(t.name)}</label></p>`).join("")}
     <form class="add" data-add="${esc(u.title)}"><input name="url" placeholder="Link to a problem to add" aria-label="Link"><input name="name" placeholder="Its name" aria-label="Name"><button>Add</button></form>
     <p class="buttons">${u.n!==road.current?`<button data-choose="${esc(u.title)}">Work on this unit</button>`:""}
-    <button data-skip="${esc(u.title)}" data-on="${u.status==="skipped"?0:1}">${u.status==="skipped"?"Reopen this unit":"Skip this unit"}</button></p>`;
+    ${u.status==="open"?`<button data-finish="${esc(u.title)}" data-on="1">Mark this unit done</button> <button data-skip="${esc(u.title)}" data-on="1">Skip this unit</button>`
+      :`<button data-${u.status==="done"?"finish":"skip"}="${esc(u.title)}" data-on="0">Reopen this unit</button>`}</p>`;
 }
 function nextStep(s){
   const what={return:["Return problem, topic hidden on purpose",`${link(s)} ${size(s)}`],read:["Read",`${link(s)} <span class="dim">${esc(s.site||"")}</span>`],
     solve:["Solve",`${link(s)} ${size(s)}`],task:["Do",esc(s.name||"")],
+    finish:["Everything is ticked. When you're ready, finish the unit",`${s.n}. ${esc(s.name||"")}`],
     unit:["Unit finished. Next",`${s.n}. ${esc(s.name||"")}`],end:["All done","Every unit is finished or skipped."]}[s.kind];
-  const button=s.kind==="unit"?`<button class="primary" data-choose="${esc(s.name)}">Start it</button>`:s.kind==="end"?"":`<button class="primary" data-tick="${esc(s.id)}">Done</button>`;
+  const button=s.kind==="finish"?`<button class="primary" data-finish="${esc(s.name)}" data-on="1">Mark done</button>`:s.kind==="unit"?`<button class="primary" data-choose="${esc(s.name)}">Start it</button>`:s.kind==="end"?"":`<button class="primary" data-tick="${esc(s.id)}">Done</button>`;
   return `<div class="next"><div><span class="dim">${what[0]}</span><br><b>${what[1]}</b>${s.sign?hint(s,`<span class="dim">${esc(s.sign)}</span>`):""}</div>${button}</div>`;
 }
 const STAGES={new:"not started",started:"started",read:"read",done:"done",skipped:"skipped"};
@@ -326,6 +328,7 @@ $("v-roadmap").addEventListener("click",e=>{
   else if(s.remove) roadmapCall("remove",{id:s.remove});
   else if(s.choose) roadmapCall("choose",{unit:s.choose}).then(ok=>ok&&scrollTo(0,0));
   else if(s.skip) roadmapCall("skip",{unit:s.skip,skipped:s.on==="1"});
+  else if(s.finish) roadmapCall("finish",{unit:s.finish,done:s.on==="1"});
 });
 $("v-roadmap").addEventListener("submit",async e=>{
   e.preventDefault();
