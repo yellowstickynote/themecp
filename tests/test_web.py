@@ -53,6 +53,14 @@ class WebTest(TempDB):
             self.assertEqual(self.ask("/api/start", {}, cookie)[0], 400)
         self.assertEqual(store.handles(), [])
 
+    def test_profiles_of_other_members(self):
+        cookie = self.ask("/api/login", {"handle": "Ann"})[2]
+        self.ask("/api/login", {"handle": "Bob"})
+        self.assertEqual(self.ask("/api/profile?handle=bob", cookie=cookie)[1]["handle"], "Bob")
+        self.assertEqual(self.ask("/api/profile", cookie=cookie)[1]["handle"], "Ann")
+        self.assertEqual(self.ask("/api/profile?handle=nobody", cookie=cookie)[0], 400)
+        self.assertEqual(self.ask("/api/profile?handle=Bob")[:2], (400, {"error": "Log in first."}))
+
 
 if __name__ == "__main__":
     unittest.main()

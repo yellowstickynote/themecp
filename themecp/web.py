@@ -7,6 +7,7 @@ import re
 import sys
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs
 
 from . import config, roadmap, rounds, store, views
 
@@ -62,12 +63,14 @@ class Handler(BaseHTTPRequestHandler):
             self.send(500, {"error": "Server error. The log has the details."})
 
     def do_GET(self):
-        path = self.path.partition("?")[0]
+        path, _, query = self.path.partition("?")
         if not self.local():
             self.send(403, {})
         elif path in PAGES:
             name, kind = PAGES[path]
             self.send(200, (config.STATIC / name).read_bytes(), kind)
+        elif path == "/api/profile" and "handle" in parse_qs(query):
+            self.guarded(lambda: self.someone(parse_qs(query)["handle"][0]))
         elif path in GETS:
             self.guarded(lambda: self.view(GETS[path], self.user()))
         else:
@@ -77,6 +80,15 @@ class Handler(BaseHTTPRequestHandler):
         if not handle and view is not views.play:
             raise ValueError("Log in first.")
         self.send(200, view(handle), cookie=cookie)
+
+    def someone(self, handle):
+        """Another member's profile, for anyone logged in."""
+        if not self.user():
+            raise ValueError("Log in first.")
+        user = store.get_user(handle)
+        if not user:
+            raise ValueError(f"No member called {handle}.")
+        self.send(200, views.profile(user["handle"]))
 
     def do_POST(self):
         path = self.path.partition("?")[0]

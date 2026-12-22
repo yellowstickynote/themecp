@@ -13,6 +13,8 @@ const RANKS=[[3000,"Legendary Grandmaster","legend"],[2600,"International Grandm
 const rank=n=>RANKS.find(([lo])=>n>=lo);
 const rc=n=>n==null?"–":`<span class="rt-${rank(n)[2]}" title="${rank(n)[1]}">${n}</span>`;  // a rating in its rank color
 const hc=(h,n)=>`<span class="handle${n==null?"":` rt-${rank(n)[2]}`}">${esc(h)}</span>`;
+const profileOf=h=>`#profile/${encodeURIComponent(h)}`;
+const hl=(h,n)=>`<a href="${esc(profileOf(h))}" title="Open ${esc(h)}'s profile" class="handle${n==null?"":` rt-${rank(n)[2]}`}">${esc(h)}</a>`;  // a handle that opens its profile
 // a rating change, from muted near 0 to full green (gain) or red (loss) at ±80 and beyond
 const change=d=>`<span style="color:color-mix(in oklab,var(--${d>=0?"ok":"bad"}) ${Math.round(30+70*Math.min(1,Math.abs(d)/80))}%,var(--dim))">${d>=0?"+":"−"}${Math.abs(d)}</span>`;
 const delta=(a,b)=>`${rc(a)} → ${rc(b)} (${change(b-a)})`;
@@ -45,7 +47,7 @@ function render(s){
   }
   $("n-roadmap").hidden=!s.roadmap||!s.handle;
   $("who").hidden=!s.handle;
-  if(s.handle) $("who").innerHTML=`${hc(s.handle,s.estimate)}${s.estimate?` ${rc(s.estimate)}`:""} <button id="logout">Log out</button>`;
+  if(s.handle) $("who").innerHTML=`${hl(s.handle,s.estimate)}${s.estimate?` ${rc(s.estimate)}`:""} <button id="logout">Log out</button>`;
   $("badge").textContent=s.todo?` (${s.todo})`:"";
   const r=s.round,l=s.last;
   if(wasRound&&!r&&s.level) $("level").value=s.level;  // round just ended: next level
@@ -141,9 +143,9 @@ function graph(points){
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Estimated rating over time">${svg}</svg>
     <p class="dim">Line: estimated rating after each round. Rings: that round's performance.</p>`;
 }
-async function showProfile(){
+async function showProfile(handle){
   try{
-    const d=await api("/api/profile"),pct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
+    const d=await api("/api/profile"+(handle?"?handle="+encodeURIComponent(handle):"")),pct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
     const est=d.estimate,stat=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
     $("v-profile").innerHTML=`<div class="grid"><section class="card">
       <p class="rank ${est!=null?`rt-${rank(est)[2]}`:"dim"}">${est!=null?rank(est)[1]:"Unrated"}</p>
@@ -185,7 +187,7 @@ function groupGraph(members,color){
     const c=color(m.handle),end=m.graph.at(-1),ly=Math.max(y(end.estimate)+4,floor+16);floor=ly;
     svg+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${m.graph.map(p=>`${x(p.t)},${y(p.estimate)}`).join(" ")}"/>`;
     svg+=m.graph.map(p=>`<g><title>${esc(m.handle)}\n${when(p.t)}\nEstimated rating ${p.estimate}</title><circle cx="${x(p.t)}" cy="${y(p.estimate)}" r="4" fill="${c}" stroke="var(--panel)" stroke-width="2"/><circle cx="${x(p.t)}" cy="${y(p.estimate)}" r="12" fill="transparent"/></g>`).join("");
-    svg+=`<line x1="${x(end.t)+7}" y1="${y(end.estimate)}" x2="${W-R+14}" y2="${ly-4}" stroke="${c}" opacity=".5"/><text class="name" x="${W-R+18}" y="${ly}">${esc(m.handle)}</text>`;
+    svg+=`<line x1="${x(end.t)+7}" y1="${y(end.estimate)}" x2="${W-R+14}" y2="${ly-4}" stroke="${c}" opacity=".5"/><a href="${esc(profileOf(m.handle))}"><text class="name" x="${W-R+18}" y="${ly}">${esc(m.handle)}</text></a>`;
   }
   svg+=`<text x="${L}" y="${H-6}">${day(t0)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${day(t1)}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Estimated rating of each member over time">${svg}</svg>`;
@@ -194,7 +196,7 @@ function drawGroup(d){
   if(!d.members.length){$("v-group").innerHTML=`<p class="dim">Nobody has played yet. Everyone who starts a round shows up here.</p>`;return}
   const names=d.members.map(m=>m.handle).sort(),color=h=>names.indexOf(h)<3?`var(--s${names.indexOf(h)+1})`:"var(--dim)";
   const swatch=h=>`<i class="swatch" style="background:${color(h)}"></i>`,est=Object.fromEntries(d.members.map(m=>[m.handle,m.estimate]));
-  const who=h=>hc(h,est[h]);
+  const who=h=>hl(h,est[h]);
   const playing=d.playing.length?`<section class="card"><h2>Playing now</h2>${d.playing.map(p=>`<p>${who(p.handle)}: level ${p.level}${p.topic?`, ${esc(p.topic)}`:""}${p.hard?", hardcore":""}. ${p.solved}/4 solved, ${Math.ceil(p.left/60)} min left.</p>`).join("")}</section>`:"";
   const table=`<table class="compact"><tr><th>Member</th><th class="num">Est. rating</th><th class="num">Level</th><th class="num">Rounds</th><th class="num">Last 7 days</th><th class="num">Solved</th><th class="num">Rate</th><th class="num">Upsolved</th><th>Last round</th></tr>
     ${d.members.map(m=>`<tr><td>${swatch(m.handle)}${who(m.handle)}</td><td class="num">${rc(m.estimate)}</td><td class="num">${m.level??"–"}</td><td class="num">${m.rounds}</td><td class="num">${m.week}</td><td class="num">${m.solved}/${m.tried}</td><td class="num">${share(m.solved,m.tried)}</td><td class="num">${m.upsolved}</td><td class="dim">${m.last?ago(m.last):"–"}</td></tr>`).join("")}</table>`;
@@ -342,7 +344,7 @@ $("v-roadmap").addEventListener("toggle",e=>{
 // ---------- pages ----------
 const views=["play","roadmap","group","profile","history","upsolve"];
 function route(){
-  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"play";
+  const [page,...rest]=location.hash.slice(1).split("/"),v=views.includes(page)?page:"play";
   for(const n of views){
     $("v-"+n).hidden=n!==v;
     n===v?$("n-"+n).setAttribute("aria-current","page"):$("n-"+n).removeAttribute("aria-current");
@@ -351,7 +353,7 @@ function route(){
   if(v==="roadmap") showRoadmap();
   if(v==="group") showGroup();
   if(v==="history") showHistory();
-  if(v==="profile") showProfile();
+  if(v==="profile") showProfile(rest.length?decodeURIComponent(rest.join("/")):null);  // #profile/handle: someone else's
   if(v==="upsolve") showUpsolve();
 }
 addEventListener("hashchange",route);
