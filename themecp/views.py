@@ -139,14 +139,14 @@ def upsolve(handle):
     return {"todo": todo, "done": upsolved, "checked": store.get_user(handle)["upsolve_checked"]}
 
 
-RECENT = 15       # rounds and problems listed on the group page
+RECENT = 15       # rounds listed on the group page
 WEAK = 0.5        # a topic is weak when everyone who knows it solves less than this share
 WEAK_TRIES = 2    # knowing it means having tried at least this many problems
 
 
 def group(handle):
     """Everyone who has played, side by side."""
-    now, members, recent, missed, tags = time.time(), [], [], {}, {}
+    now, members, recent, tags = time.time(), [], [], {}
     for name in store.handles():
         everything, user, done = store.finished_rounds(name), store.get_user(name), store.upsolved(name)
         if not everything and not store.open_round(name):
@@ -158,13 +158,6 @@ def group(handle):
                 row = tags.setdefault(t, {}).setdefault(name, {"tried": 0, "solved": 0})
                 row["tried"] += 1
                 row["solved"] += ok
-        for r in everything:
-            for p in r["problems"]:
-                if key(p) not in r["solved"] and key(p) not in done:
-                    row = missed.setdefault(key(p), {"url": url(p), "name": p["name"], "rating": p["rating"],
-                                                     "by": [], "at": 0})
-                    row["by"] = sorted({*row["by"], name})
-                    row["at"] = max(row["at"], r["start"])
         recent += [{"handle": name, "start": r["start"], "level": r["level"], "topic": r["topic"], "hard": r["hard"],
                     "busted": r["busted"], "solved": len(r["solved"]), "performance": r["performance"],
                     "estimate_before": r["estimate_before"], "estimate_after": r["estimate_after"]}
@@ -188,6 +181,4 @@ def group(handle):
                      "solved": len(r["solved"]), "left": int(r["end"] - now)}
                     for r in store.open_rounds() if r["end"] > now],
         "tags": sorted(rows, key=lambda r: (not r["weak"], -r["tried"], r["tag"])),
-        "recent": sorted(recent, key=lambda r: -r["start"])[:RECENT],
-        "missed": sorted(missed.values(), key=lambda p: (-len(p["by"]), -p["at"]))[:RECENT],
-        "missed_total": len(missed)}
+        "recent": sorted(recent, key=lambda r: -r["start"])[:RECENT]}

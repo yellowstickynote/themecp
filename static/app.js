@@ -203,14 +203,10 @@ function drawGroup(d){
     ${d.tags.map(t=>`<tr><td>${esc(t.tag)}</td>${names.map(n=>cell(t.by[n])).join("")}<td class="num">${share(t.solved,t.tried)}</td><td>${t.weak?`<span class="bad">▼ weak</span>`:""}</td></tr>`).join("")}</table>`;
   const recent=`<table class="compact"><tr><th>When</th><th>Member</th><th class="num">Level</th><th class="num">Solved</th><th class="num">Perf.</th><th>Rating</th></tr>
     ${d.recent.map(r=>`<tr><td title="${esc(when(r.start))}">${ago(r.start)}</td><td>${who(r.handle)}</td><td class="num">${r.level}</td><td class="num">${r.solved}/4${r.hard?` <span class="dim">hardcore</span>`:""}</td><td class="num">${rc(r.performance)}</td><td>${r.estimate_after!=null?shortDelta(r.estimate_before,r.estimate_after):"–"}</td></tr>`).join("")}</table>`;
-  const missed=d.missed.length?`<table class="compact"><tr><th>Problem</th><th class="num">Rating</th><th>Missed by</th></tr>
-    ${d.missed.map(p=>`<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td class="num">${rc(p.rating)}</td><td>${p.by.map(who).join(", ")}</td></tr>`).join("")}</table>`
-    +(d.missed_total>d.missed.length?`<p class="dim">Showing ${d.missed.length} of ${d.missed_total}, the ones several of you missed first.</p>`:""):`<p class="dim">Nothing open. Every missed problem has been upsolved.</p>`;
   $("v-group").innerHTML=`${playing}<section class="card"><h2>Members</h2><div class="scroll">${table}</div></section>
     <section class="card"><h2>Estimated rating</h2><div class="scroll">${groupGraph(d.members,color)}</div></section>
     <section class="card"><h2>Topics</h2><p class="dim">Share of problems solved in rounds. ▼ weak: everyone who has tried it at least twice solves less than half.</p><div class="scroll">${tags}</div></section>
-    <div class="grid"><section class="card"><h2>Recent rounds</h2><div class="scroll">${recent}</div></section>
-    <section class="card"><h2>Still to upsolve, together</h2><div class="scroll">${missed}</div></section></div>`;
+    <section class="card"><h2>Recent rounds</h2><div class="scroll">${recent}</div></section>`;
 }
 async function showGroup(){
   try{

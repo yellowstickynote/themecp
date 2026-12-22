@@ -109,7 +109,6 @@ class RoundTest(TempDB):
         seen = views.group("Tester")
         self.assertEqual({m["handle"] for m in seen["members"]}, {"Tester", "Friend"})
         self.assertEqual([(t["tag"], t["tried"], t["weak"]) for t in seen["tags"]], [("dp", 8, True)])
-        self.assertEqual(seen["missed"][0]["by"], ["Friend", "Tester"])  # the same problems for both
         self.assertEqual((len(seen["recent"]), seen["members"][0]["week"]), (2, 1))
 
 
