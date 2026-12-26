@@ -12,7 +12,8 @@ from urllib.parse import parse_qs
 from . import config, roadmap, rounds, store, views
 
 PAGES = {"/": ("index.html", "text/html"), "/static/style.css": ("style.css", "text/css"),
-         "/static/app.js": ("app.js", "text/javascript")}
+         "/static/app.js": ("app.js", "text/javascript"),
+         "/static/codeforces.png": ("codeforces.png", "image/png")}
 GETS = {"/api/state": views.play, "/api/history": views.history,
         "/api/upsolve": views.upsolve, "/api/profile": views.profile,
         "/api/roadmap": roadmap.view, "/api/group": views.group}

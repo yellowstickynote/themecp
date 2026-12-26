@@ -211,7 +211,7 @@ the same, because Codeforces records when you submitted. The clock doesn't stop 
 | **Play** | Start a round, see the clock and your results |
 | **Roadmap** | Follow a study plan. A [ready one](#roadmap-optional) is included |
 | **Group** | Everyone side by side: ratings, topics, recent rounds and who is playing. Click a handle to open their profile |
-| **Profile** | Your estimated rating over time, and how often you solve each rating and topic |
+| **Profile** | Your estimated rating over time, and how often you solve each rating and topic. The logo next to the name opens the Codeforces profile |
 | **History** | Every round. Hover over a problem for its name and how long you took, or over a performance to see what it's made of |
 | **Upsolve** | Problems you missed. Opening the page checks Codeforces and takes off the ones you've solved since |
 

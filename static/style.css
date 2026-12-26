@@ -52,6 +52,7 @@ table.compact td,table.compact th{padding:.35rem 1rem .35rem 0;white-space:nowra
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem 1rem;margin:0}
 .stats div{display:flex;flex-direction:column}.stats dt{color:var(--dim);font-size:.85rem}.stats dd{margin:0;font-size:1.15rem}
 .rank{font-size:1rem;margin:0}.big{font-size:1.8rem;margin:.1rem 0 .5rem}
+.cf{display:inline-block;margin-left:.2rem}.cf img{display:block;width:1.5rem;height:1.5rem}
 svg text{fill:var(--dim);font:12px "JetBrains Mono",ui-monospace,monospace}
 svg text.name{fill:var(--fg);font-size:14px}
 .swatch{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.6rem}

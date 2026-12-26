@@ -61,6 +61,12 @@ class WebTest(TempDB):
         self.assertEqual(self.ask("/api/profile?handle=nobody", cookie=cookie)[0], 400)
         self.assertEqual(self.ask("/api/profile?handle=Bob")[:2], (400, {"error": "Log in first."}))
 
+    def test_every_static_file_is_served(self):
+        for path, (name, kind) in web.PAGES.items():
+            with urllib.request.urlopen(self.url + path) as r:
+                self.assertEqual(r.headers.get_content_type(), kind)
+                self.assertEqual(r.read(), (config.STATIC / name).read_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()

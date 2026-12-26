@@ -149,7 +149,7 @@ async function showProfile(handle){
     const est=d.estimate,stat=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
     $("v-profile").innerHTML=`<div class="grid"><section class="card">
       <p class="rank ${est!=null?`rt-${rank(est)[2]}`:"dim"}">${est!=null?rank(est)[1]:"Unrated"}</p>
-      <h2 class="big">${hc(d.handle,est)}</h2>
+      <h2 class="big">${hc(d.handle,est)} <a class="cf" href="https://codeforces.com/profile/${encodeURIComponent(d.handle)}" target="_blank" rel="noopener" title="Open ${esc(d.handle)} on Codeforces"><img src="/static/codeforces.png" alt="Codeforces profile"></a></h2>
       <p>Estimated rating: ${rc(est)} <span class="dim">(max ${rc(d.max_estimate)})</span><br>
       Codeforces rating: ${rc(d.cf_rating)}${d.cf_max_rating?` <span class="dim">(max ${rc(d.cf_max_rating)})</span>`:""}<br>
       Level: ${d.level??"–"}${d.max_level?` <span class="dim">(highest fully solved ${d.max_level})</span>`:""}</p></section>
