@@ -3,7 +3,8 @@
 Timed practice rounds for competitive programming. A round is four unseen Codeforces problems at the
 player's level. People submit on Codeforces as usual; the app reads their submissions through the public
 API, scores the round, moves their level up or down and estimates a rating. There is also a study roadmap,
-a group page comparing members, and an upsolve list. A small team shares one deployment.
+a group page comparing members, and an upsolve list. **A small team uses one deployment, hosted on Vercel**, with
+its data in Turso. That is the live app; running it locally is only for development.
 
 `README.md` is the user documentation (rules, setup, settings, roadmap format). This file is for working
 on the code.
@@ -18,7 +19,6 @@ python3 server.py                                # http://127.0.0.1:8000, uses t
 python3 server.py --replay                       # recompute everyone's estimates after tuning rating.py
 python3 analyze.py --dry-run                     # preview levels.csv; without --dry-run it overwrites the file
 npx vercel deploy --prod                         # deploy; only when asked
-systemctl --user restart themecp                 # if the systemd service is installed, after a code change
 ```
 
 There is no build step, linter or package manager.
@@ -35,7 +35,7 @@ There is no build step, linter or package manager.
   python3 -c "from themecp import config, store, web; config.TEST_DB='/path/to/scratch.db'; store.init(); web.serve()"
   ```
 
-  Codeforces calls are still real there. Port 8000 may be taken by the running service. If you change
+  Codeforces calls are still real there. Port 8000 may already be taken by another copy. If you change
   `config.PORT`, do it before `serve()`: the Host check uses it too.
 - Never commit or print `.env*`, `themecp.db*`, `data.json*` or `roadmap.json.*`. They hold secrets or
   personal data and are gitignored. The local `themecp.db*` files are leftovers and backups from before
@@ -55,7 +55,11 @@ There is no build step, linter or package manager.
 | Path | Role |
 |---|---|
 | `server.py` | Local entry point, and `--replay` |
-| `api/index.py`, `vercel.json` | Vercel entry point: every path is rewritten to one function |
+| `api/index.py` | Vercel entry point: runs `store.init()` and reuses `web.Handler` |
+| `vercel.json` | Vercel settings: rewrites every path to that function, region, time limit, bundled files |
+| `.vercelignore` | What `vercel deploy` doesn't upload |
+| `public/.gitkeep` | Keeps `public/` in git: the empty output directory named in `vercel.json`. Static files go in `static/` |
+| `themecp.service` | Optional systemd unit for running a copy at home (README). Not how the team's app runs |
 | `themecp/config.py` | `.env` loading, paths, port, time zone, topics, the level table |
 | `themecp/cf.py` | Codeforces API client, cached problem and contest lists, problem keys and URLs |
 | `themecp/judge.py` | Submissions to results and penalties. **Pure** |
@@ -66,12 +70,15 @@ There is no build step, linter or package manager.
 | `themecp/turso.py` | Imitates the parts of `sqlite3` that `store.py` uses, over Turso's web API |
 | `themecp/views.py` | Builds the JSON each page reads |
 | `themecp/web.py` | Routes, cookie, request handler, local server |
-| `static/` | `index.html`, `app.js`, `style.css`: the whole frontend |
+| `static/` | `index.html`, `app.js`, `style.css`, `codeforces.png`: the whole frontend |
 | `levels.csv` | 109 levels: `performance` and the four problem ratings `p1` to `p4` |
 | `analyze.py` | Standalone script that rebuilds `levels.csv` from Codeforces data |
 | `roadmap.json` | The roadmap the app reads. Optional: without it the page is hidden |
 | `ROADMAP.md` | The same roadmap for reading. No generator in the repo, so keep the two in step |
 | `docs/` | README screenshots, showing an invented account |
+| `tests/` | Unit tests, see below |
+| `.env` | `TURSO_URL` and `TURSO_TOKEN` for local runs. Not in git |
+| `.env.local`, `.vercel/` | Made by the Vercel CLI (token, project link). Not in git, and the app doesn't read them |
 
 Keep `judge.py` and `rating.py` free of network and storage, and keep SQL out of everything but `store.py`.
 
@@ -201,10 +208,30 @@ There are no frontend tests, so look at the page in a browser after changing it.
 
 ## Deploying
 
-Vercel isn't connected to Git: pushing doesn't deploy. `vercel.json` lists the extra files bundled with the
-function (`static/`, `levels.csv`, `roadmap.json`), so a new data file read at run time must be added to
-`includeFiles`. `.vercelignore` keeps tests, docs and private files out. `TURSO_URL` and `TURSO_TOKEN` are set
-as environment variables in Vercel.
+```
+browser -> Vercel: vercel.json rewrites every path -> api/index.py (web.Handler) -> Turso, Codeforces API
+```
+
+- **Deploying is manual**, from this folder: `npx vercel deploy --prod`. Vercel isn't connected to Git, so
+  committing or pushing changes nothing on the live app, and deploying doesn't push. After finishing a change, say
+  that it isn't live until deployed.
+- The CLI uploads the **working folder**, not a commit. Before deploying, run the tests and check that
+  `git status` is clean, or unfinished edits go live.
+- There is no build. One Python function (`api/index.py`) serves everything, static files included: they are read
+  from the bundle by `web.PAGES`, not served from `public/`.
+- `includeFiles` in `vercel.json` bundles `static/**`, `levels.csv` and `roadmap.json`. Any other data file read at
+  run time must be added there. Editing the roadmap or the levels also needs a deploy.
+- `.vercelignore` keeps tests, docs, `server.py`, `analyze.py` and private files out of the upload. A new private or
+  local-only file belongs there as well as in `.gitignore`.
+- `TURSO_URL` and `TURSO_TOKEN` are set in Vercel for **Production only**. `store.init()` stops without them, so a
+  preview deployment (`vercel deploy` without `--prod`) doesn't work. Don't give previews the live database.
+- Vercel sets `VERCEL`, which makes `config.HOSTED` true and turns off the local `Host` check.
+- `store.init()` runs at each cold start, so new tables in `SCHEMA` reach the live database with the first request
+  after a deploy. Changes to existing tables need their migration first (see Data).
+- The function runs in Frankfurt (`fra1`) and may take 60 seconds (`maxDuration`). Codeforces calls are two seconds
+  apart, so a request that makes many of them can run out of time.
+- Read-only checks: `npx vercel ls` (deployments), `npx vercel env ls` (names only), `npx vercel logs <deployment>`.
+  Their output shows the deployment's address: keep it out of the repo.
 
 ## Conventions
 
